@@ -58,6 +58,10 @@
   .reader .vn{font-size:.72em;color:var(--burgundy);vertical-align:super;margin-right:.25em;font-weight:500}
   .reader i{font-style:italic;color:var(--ink-soft)}
   .added-mark{color:var(--gold)}
+  :root{--prophecy:#5b2c83}
+  .reader p.pr{color:var(--prophecy)}
+  .reader p.pr .vn{color:var(--prophecy)}
+  .prophecy-mark{color:var(--prophecy);font-weight:600}
   ol.plan li.added .ref::before{content:"✦ ";color:var(--gold)}
   .reader .ch{font-size:1.1rem;color:var(--burgundy);margin:1rem 0 .4rem;font-weight:500}
   .reader .ch:first-of-type{margin-top:0}
@@ -97,8 +101,10 @@
 <section class="panel intro">
 <h2>About this plan</h2>
 <p>The text is the <strong>King James Version</strong> (the Authorized Version of 1611, in the standard 1769 text), with 1 and 2 Maccabees from the Apocrypha of the same Bible. Every reading is printed in full on this page: open a reading with <em>Read</em>, or open them all at once and print the whole plan as a book.</p>
+<p>The reading opens with Genesis 1:1, and then, before the second verse, the vision of Jeremiah 4:23–26 — the earth without form and void, the mountains trembling, and the birds of the heavens fled — which the prophet was shown of the ruin that lay between the first verse and the second. The six days follow.</p>
 <p>The order follows the course of history rather than the order of the books. Job is read in the age of the patriarchs. Leviticus and the first chapters of Numbers are read in the order the events took place at Sinai. From Samuel onward the books of Chronicles are read beside Samuel and Kings, and the Psalms are set where their titles place them — in the cave, in the wilderness of Judah, after Nathan came, when the Assyrian stood before Jerusalem, by the rivers of Babylon — with the psalms of no stated occasion gathered in the days of David, the days of Solomon, and the days of the return. Each prophet is read inside the reign of the kings he preached under, so that Isaiah is heard beside Hezekiah and Jeremiah beside Josiah and Zedekiah.</p>
-<p>Four books outside the Hebrew canon are set into their places and marked with a <span class="added-mark">✦</span>. <strong>1 Enoch</strong>, which Jude quotes, is woven through Genesis 5 and 6: the heavenly calendar after creation, the Parables and the Epistle at Enoch's walk with God, the birth of Noah, the Watchers at Genesis 6, and the Dream Visions after the flood. <strong>2 Enoch</strong>, the Slavonic book of Enoch's ascent through the heavens, is read at his translation. <strong>3 Maccabees</strong> and the interleaved <strong>1 and 2 Maccabees</strong> fill the years between Malachi and the Gospel. Each of these readings carries a note on its source.</p>
+<p>Four books outside the Hebrew canon are set into their places and marked with a <span class="added-mark">✦</span>. <strong>1 Enoch</strong>, which Jude quotes, is read in the days of Enoch himself, at Genesis 5:21–24 — the Watchers, his journeys, the Parables, the courses of the sun and moon, the Dream Visions, and the Epistle — because that is when he was shown these things, whatever ages they speak of; only the birth of Noah, which Methuselah brought to him, is read at Genesis 5:25–32. <strong>2 Enoch</strong>, the Slavonic book of Enoch's ascent through the heavens, is read at his translation. <strong>3 Maccabees</strong> and the interleaved <strong>1 and 2 Maccabees</strong> fill the years between Malachi and the Gospel. Each of these readings carries a note on its source.</p>
+<p><span class="prophecy-mark">Prophecy is shown in purple.</span> Wherever God or His prophet foretells what is to come — from the first promise in Eden to the last word of Malachi, and the visions of Enoch and Daniel — the verses are printed in purple so that the prophetic word stands out from the history around it.</p>
 <div class="source">The plan has <span id="count"></span> readings. Tick each one as you finish it; your place is remembered on this device and, when you are signed in, in your student record.</div>
 </section>
 
@@ -111,7 +117,7 @@
   <span class="msg" id="msg"></span>
 </div>
 <div class="progress" id="progress"></div>
-<p class="intro" style="max-width:var(--measure);color:var(--ink-soft)">Shaded lines are Psalms; readings marked <span class="added-mark">✦</span> are from Enoch and the Maccabees. Readings are numbered in order; read one or several a day, as you are able.</p>
+<p class="intro" style="max-width:var(--measure);color:var(--ink-soft)">Shaded lines are Psalms; readings marked <span class="added-mark">✦</span> are from Enoch and the Maccabees; <span class="prophecy-mark">prophecy is in purple</span>. Readings are numbered in order; read one or several a day, as you are able.</p>
 <div id="plan"></div>
 </section>
 </main>
@@ -140,7 +146,7 @@ function renderText(e){
   let html='<h4>'+e.ref+'</h4>';
   const srcs=new Set();
   e.sections.forEach(s=>{ srcs.add(s.src); if(e.sections.length>1) html+='<div class="ch">'+s.label+'</div>';
-    html+=s.text.map(([v,t])=> v==='c' ? '<div class="ch">'+t+'</div>' : '<p><span class="vn">'+v+'</span>'+t+'</p>').join(''); });
+    html+=s.text.map(([v,t,p])=> v==='c' ? '<div class="ch">'+t+'</div>' : '<p'+(p?' class="pr"':'')+'><span class="vn">'+v+'</span>'+t+'</p>').join(''); });
   const notes=[...new Set(e.sections.map(s=>s.book))].filter(b=>NOTES[b]).map(b=>NOTES[b]);
   if(notes.length) html+='<div class="srcnote">'+notes.join(' ')+'</div>';
   html+='<div class="kjv">'+[...srcs].join(' · ')+'</div>';

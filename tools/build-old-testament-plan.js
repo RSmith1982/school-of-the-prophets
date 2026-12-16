@@ -50,6 +50,36 @@ function label(seg) {
   if (seg.c1 === seg.c2) return seg.v1 === seg.v2 ? `${name} ${seg.c1}:${seg.v1}` : `${name} ${seg.c1}:${seg.v1}–${seg.v2}`;
   return `${name} ${seg.c1}:${seg.v1}–${seg.c2}:${seg.v2}`;
 }
+// ---- Prophecy (shown in purple on the page). Whole books, or passages as "Book c:v-v" segments.
+const PROPHETIC_BOOKS = ['Isaiah', 'Jeremiah', 'Ezekiel', 'Hosea', 'Joel', 'Amos', 'Obadiah', 'Micah', 'Nahum', 'Habakkuk', 'Zephaniah', 'Haggai', 'Zechariah', 'Malachi', '1 Enoch', '2 Enoch'];
+const PROPHETIC_PASSAGES = `
+Genesis 3:14-19; Genesis 6:3; Genesis 6:13-17; Genesis 9:25-27; Genesis 12:1-3; Genesis 13:14-17; Genesis 15:13-21; Genesis 16:10-12; Genesis 17:4-8; Genesis 17:16; Genesis 17:19-21; Genesis 18:10; Genesis 18:14; Genesis 22:16-18; Genesis 25:23; Genesis 26:2-5; Genesis 27:27-29; Genesis 27:39-40; Genesis 28:13-15; Genesis 35:10-12; Genesis 37:5-11; Genesis 40:12-19; Genesis 41:25-32; Genesis 46:3-4; Genesis 48:19-20; Genesis 49:1-27; Genesis 50:24
+Exodus 3:16-22; Exodus 4:21-23; Exodus 7:1-5; Exodus 11:4-8; Exodus 12:12-13; Exodus 23:20-31; Exodus 34:10-11
+Leviticus 26:3-45
+Numbers 14:28-35; Numbers 23:7-10; Numbers 23:18-24; Numbers 24:3-9; Numbers 24:15-24
+Deuteronomy 4:25-31; Deuteronomy 18:15-19; Deuteronomy 28:1-68; Deuteronomy 29:22-28; Deuteronomy 30:1-10; Deuteronomy 31:16-21; Deuteronomy 31:29; Deuteronomy 32:1-43; Deuteronomy 33:1-29
+Joshua 6:26; Judges 13:3-5; 1 Samuel 2:27-36; 1 Samuel 3:11-14; 1 Samuel 8:11-18; 1 Samuel 10:1-7; 1 Samuel 13:13-14; 1 Samuel 15:28; 1 Samuel 28:16-19
+2 Samuel 7:8-16; 2 Samuel 12:10-14; 2 Samuel 23:1-7; 1 Chronicles 17:7-14
+1 Kings 9:3-9; 1 Kings 11:29-39; 1 Kings 13:1-3; 1 Kings 14:7-16; 1 Kings 16:1-4; 1 Kings 17:1; 1 Kings 17:14; 1 Kings 20:13-14; 1 Kings 20:22; 1 Kings 20:28; 1 Kings 20:36; 1 Kings 20:42; 1 Kings 21:19-24; 1 Kings 22:17-28
+2 Kings 1:3-4; 2 Kings 1:6; 2 Kings 1:16; 2 Kings 2:21; 2 Kings 3:16-19; 2 Kings 4:16; 2 Kings 5:27; 2 Kings 7:1-2; 2 Kings 8:10-13; 2 Kings 9:6-10; 2 Kings 10:30; 2 Kings 13:17-19; 2 Kings 19:20-34; 2 Kings 20:5-6; 2 Kings 20:16-18; 2 Kings 21:10-15; 2 Kings 22:15-20
+2 Chronicles 7:12-22; 2 Chronicles 12:5-8; 2 Chronicles 15:1-7; 2 Chronicles 16:7-9; 2 Chronicles 18:16-27; 2 Chronicles 19:2-3; 2 Chronicles 20:14-17; 2 Chronicles 21:12-15; 2 Chronicles 24:20; 2 Chronicles 25:7-9; 2 Chronicles 25:15-16; 2 Chronicles 34:23-28; 2 Chronicles 36:21
+Job 19:25-27
+Psalm 2:1-12; Psalm 16:8-11; Psalm 22:1-31; Psalm 40:6-8; Psalm 41:9; Psalm 45:1-17; Psalm 68:18; Psalm 69:1-36; Psalm 72:1-20; Psalm 89:19-37; Psalm 102:25-27; Psalm 110:1-7; Psalm 118:22-26; Psalm 132:11-18
+Daniel 2:31-45; Daniel 4:10-27; Daniel 5:25-28; Daniel 7:1-28; Daniel 8:1-27; Daniel 9:1-27; Daniel 10:1-21; Daniel 11:1-45; Daniel 12:1-13
+Jonah 3:4
+`.split(/[\n;]/).map(s => s.trim()).filter(Boolean).map(parseSeg);
+function isProphecy(book, ch, v) {
+  if (PROPHETIC_BOOKS.includes(book)) return true;
+  for (const p of PROPHETIC_PASSAGES) {
+    if (p.book !== book || ch < p.c1 || ch > p.c2) continue;
+    if (p.v1 == null) return true;
+    if (p.c1 === p.c2) { if (v >= p.v1 && v <= p.v2) return true; }
+    else if (ch === p.c1) { if (v >= p.v1) return true; }
+    else if (ch === p.c2) { if (v <= p.v2) return true; }
+    else return true;
+  }
+  return false;
+}
 function textFor(seg) {
   const B = BOOKS[seg.book]; const out = [];
   for (let ch = seg.c1; ch <= seg.c2; ch++) {
@@ -60,7 +90,7 @@ function textFor(seg) {
       else if (ch === seg.c2) vs = vs.filter(([v]) => v <= seg.v2);
     }
     if (seg.c1 !== seg.c2) out.push(['c', `${seg.book === 'Psalm' ? 'Psalm' : B.label} ${ch}`]);
-    out.push(...vs);
+    out.push(...vs.map(([v, t]) => isProphecy(seg.book, ch, v) ? [v, t, 1] : [v, t]));
   }
   return out;
 }
