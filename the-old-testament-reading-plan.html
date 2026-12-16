@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="images/logo-64.png">
+<link rel="apple-touch-icon" href="images/logo-180.png">
+<title>The Old Testament Reading Plan — The School of The Prophets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#14213D;--navy-deep:#0E1830;--burgundy:#6B1F2E;--gold:#C9A24C;--gold-soft:#E4CE8E;--parchment:#F5EFE1;--parchment-dark:#E8DFC8;--ink:#221A14;--ink-soft:#5A4E42;--measure:42rem}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"EB Garamond",Georgia,serif;font-size:1.15rem;line-height:1.65;color:var(--ink);background:var(--parchment-dark)}
+  a{color:var(--burgundy)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  h1,h2,h3{font-weight:500;line-height:1.25;margin:0}
+  .wrap{width:min(100% - 2.5rem,62rem);margin-inline:auto}
+  header{background:var(--navy);color:var(--parchment);border-bottom:3px solid var(--gold)}
+  .top{display:flex;align-items:center;gap:.8rem;padding:1rem 0}
+  .top img{width:44px;height:44px;flex:none}
+  .top .name{font-size:1.25rem;font-weight:500}
+  .top .motto{font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft)}
+  .top a{color:var(--gold-soft);margin-left:auto;text-decoration:none}
+  .hero{background:var(--navy);color:var(--parchment);padding:3rem 0 2.5rem;text-align:center;background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(201,162,76,.16),transparent 70%),var(--navy)}
+  .hero h1{font-size:clamp(2.2rem,6vw,3.6rem);color:#fff}
+  .hero h1 em{font-style:italic;font-weight:400}
+  .hero .sub{font-size:clamp(1.1rem,3vw,1.5rem);color:var(--gold-soft);font-style:italic;margin-top:.3rem}
+  .hero .rule{width:8rem;height:1px;background:var(--gold);margin:1.2rem auto}
+  .hero p{max-width:var(--measure);margin:0 auto;color:var(--gold-soft);font-size:1.1rem}
+  .panel{background:var(--parchment);border:1px solid var(--gold);margin:2rem 0;padding:2rem clamp(1.2rem,4vw,3rem);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .panel h2{font-size:1.8rem;color:var(--navy);margin-bottom:1rem}
+  .panel h3{font-size:1.4rem;color:var(--burgundy);margin:2.2rem 0 .8rem;padding-bottom:.3rem;border-bottom:1px solid var(--gold)}
+  .intro p{max-width:var(--measure)}
+  .source{font-size:.98rem;color:var(--ink-soft);border-left:3px solid var(--gold);padding:.5rem 1rem;max-width:var(--measure)}
+  .toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:0 0 1.2rem}
+  .btn{font:inherit;font-size:.95rem;padding:.35rem .8rem;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:2px;cursor:pointer;text-decoration:none;white-space:nowrap}
+  .btn.ghost{background:transparent;color:var(--navy)}
+  .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy-deep)}
+  .toolbar .btn{font-size:1rem;padding:.5rem 1rem}
+  .toolbar .msg{font-size:.95rem;color:var(--ink-soft)}
+  /* plan list */
+  ol.plan{list-style:none;margin:0;padding:0}
+  ol.plan li{display:grid;grid-template-columns:3rem 1.4rem 1fr auto;gap:.5rem .9rem;align-items:baseline;padding:.6rem 0;border-top:1px solid var(--parchment-dark)}
+  ol.plan li .num{color:var(--gold);font-size:1.15rem;text-align:right}
+  ol.plan li.ps{background:#EFE6CF}
+  ol.plan li.done .ref{color:var(--ink-soft)}
+  ol.plan li.done .num{color:var(--ink-soft)}
+  ol.plan input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:var(--burgundy);margin:0;position:relative;top:.15rem;cursor:pointer}
+  ol.plan .ref{font-weight:500;color:var(--navy);font-size:1.15rem}
+  ol.plan .note{display:block;font-size:.98rem;color:var(--ink-soft);font-style:italic}
+  ol.plan .tools{display:flex;gap:.4rem}
+  .reader{grid-column:1 / -1;background:#FBF7EC;border:1px solid var(--gold);padding:1.2rem clamp(1rem,3vw,2rem);margin:.3rem 0 .6rem}
+  .reader h4{margin:0 0 .8rem;font-weight:500;color:var(--navy);font-size:1.3rem;letter-spacing:.02em}
+  .reader p{margin:0 0 .45rem;max-width:var(--measure);text-align:justify;hyphens:auto}
+  .reader .vn{font-size:.72em;color:var(--burgundy);vertical-align:super;margin-right:.25em;font-weight:500}
+  .reader i{font-style:italic;color:var(--ink-soft)}
+  .added-mark{color:var(--gold)}
+  ol.plan li.added .ref::before{content:"✦ ";color:var(--gold)}
+  .reader .ch{font-size:1.1rem;color:var(--burgundy);margin:1rem 0 .4rem;font-weight:500}
+  .reader .ch:first-of-type{margin-top:0}
+  .reader .srcnote{font-size:.95rem;color:var(--ink-soft);margin:.8rem 0 0;border-top:1px solid var(--parchment-dark);padding-top:.6rem}
+  .reader .kjv{font-size:.9rem;color:var(--ink-soft);margin-top:.8rem;font-style:italic}
+  @media (max-width:600px){ol.plan li{grid-template-columns:2.4rem 1.2rem 1fr}ol.plan .tools{grid-column:3}}
+  .progress{font-size:1rem;color:var(--ink-soft);margin:.4rem 0 1rem}
+  .progress b{color:var(--burgundy)}
+  footer{padding:2rem 0;text-align:center;color:var(--gold-soft);background:var(--navy-deep);font-size:.95rem}
+  @media print{
+    header,.toolbar,ol.plan .tools,.progress,input[type=checkbox],.source{display:none!important}
+    body{background:#fff;font-size:11pt}
+    .hero{background:#fff;color:#000;padding:0 0 1rem}
+    .hero h1,.hero .sub,.hero p{color:#000}
+    .panel{border:0;box-shadow:none;padding:0;margin:0 0 1.5rem}
+    ol.plan li{break-inside:avoid;grid-template-columns:2.2rem 1fr;background:none}
+    .reader{grid-column:1 / -1;border:0;background:#fff;padding:0 0 .5rem}
+    .reader p{text-align:left}
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<img src="images/logo.svg" alt="" width="44" height="44">
+<div><div class="name">The School of The Prophets</div><div class="motto">Veritas · Fides</div></div>
+<span data-school-account style="margin-left:auto;font-size:.95rem"></span><a href="index.html" style="margin-left:1rem">Home</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+<h1>The Old Testament <em>Reading Plan</em></h1>
+<div class="sub">The Law, the Histories, the Prophets, and the Psalms — in their order of time, in the King James Version</div>
+<div class="rule"></div>
+<p>Begin with creation and walk the whole Old Testament in the order it happened: Job among the patriarchs, the Chronicles beside the Kings, each prophet heard in the reign he preached under, and every psalm sounding at the moment it was written. The Book of Enoch is set into the days before the flood, and the Maccabees carry the story through the silent years to the threshold of the Gospel.</p>
+</div></section>
+
+<main class="wrap">
+<section class="panel intro">
+<h2>About this plan</h2>
+<p>The text is the <strong>King James Version</strong> (the Authorized Version of 1611, in the standard 1769 text), with 1 and 2 Maccabees from the Apocrypha of the same Bible. Every reading is printed in full on this page: open a reading with <em>Read</em>, or open them all at once and print the whole plan as a book.</p>
+<p>The order follows the course of history rather than the order of the books. Job is read in the age of the patriarchs. Leviticus and the first chapters of Numbers are read in the order the events took place at Sinai. From Samuel onward the books of Chronicles are read beside Samuel and Kings, and the Psalms are set where their titles place them — in the cave, in the wilderness of Judah, after Nathan came, when the Assyrian stood before Jerusalem, by the rivers of Babylon — with the psalms of no stated occasion gathered in the days of David, the days of Solomon, and the days of the return. Each prophet is read inside the reign of the kings he preached under, so that Isaiah is heard beside Hezekiah and Jeremiah beside Josiah and Zedekiah.</p>
+<p>Four books outside the Hebrew canon are set into their places and marked with a <span class="added-mark">✦</span>. <strong>1 Enoch</strong>, which Jude quotes, is woven through Genesis 5 and 6: the heavenly calendar after creation, the Parables and the Epistle at Enoch's walk with God, the birth of Noah, the Watchers at Genesis 6, and the Dream Visions after the flood. <strong>2 Enoch</strong>, the Slavonic book of Enoch's ascent through the heavens, is read at his translation. <strong>3 Maccabees</strong> and the interleaved <strong>1 and 2 Maccabees</strong> fill the years between Malachi and the Gospel. Each of these readings carries a note on its source.</p>
+<div class="source">The plan has <span id="count"></span> readings. Tick each one as you finish it; your place is remembered on this device and, when you are signed in, in your student record.</div>
+</section>
+
+<section class="panel">
+<h2>The order of reading</h2>
+<div class="toolbar">
+  <button class="btn gold" type="button" id="openAll">Open every reading on this page</button>
+  <button class="btn ghost" type="button" id="closeAll">Close them</button>
+  <button class="btn ghost" type="button" id="printAll">Print or save as PDF</button>
+  <span class="msg" id="msg"></span>
+</div>
+<div class="progress" id="progress"></div>
+<p class="intro" style="max-width:var(--measure);color:var(--ink-soft)">Shaded lines are Psalms; readings marked <span class="added-mark">✦</span> are from Enoch and the Maccabees. Readings are numbered in order; read one or several a day, as you are able.</p>
+<div id="plan"></div>
+</section>
+</main>
+<footer><div class="wrap">“In the beginning God created the heaven and the earth.” — Genesis 1:1<br>© <span id="year"></span> The School of The Prophets · Bishop Robert P. Smith, Sr.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="school.js?v=6"></script>
+<script src="old-testament-reading-plan-data.js"></script>
+<script>
+const root=document.getElementById('plan');
+const KEY='sotp-old-testament-plan-done';
+let done=new Set(); try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
+const PLAN_ID='old-testament'; let USER=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){} if(USER) School.sb.from('reading_progress').upsert({user_id:USER.id,plan:PLAN_ID,done:[...done],updated_at:new Date().toISOString()}).then(r=>{ if(r.error) console.warn(r.error.message); });}
+async function syncFromServer(){ USER=await School.user(); if(!USER) return; const {data}=await School.sb.from('reading_progress').select('done').eq('user_id',USER.id).eq('plan',PLAN_ID).maybeSingle(); const before=done.size; (data&&data.done||[]).forEach(n=>done.add(n)); document.querySelectorAll('ol.plan li').forEach(li=>{ const n=+li.dataset.n; const c=li.querySelector('input'); if(done.has(n)){ c.checked=true; li.classList.add('done'); } }); progress(); if(done.size!==before || !data) save(); }
+const NOTES={
+ '1EN':'1 Enoch is read in the translation of R. H. Charles (1917). The book was composed in stages between about 300 BC and the first century; Aramaic copies of most of it were found among the Dead Sea Scrolls, and the whole survives in the Ethiopic Bible. Jude 14–15 quotes 1 Enoch 1:9.',
+ '2EN':'2 Enoch is read in the translation of W. R. Morfill and R. H. Charles (1896). It survives only in Old Church Slavonic manuscripts from the fourteenth century onward, in a longer and a shorter form; its date is uncertain. The chapters on Melchizedek found in some manuscripts have no public-domain English translation and are not printed here.',
+ '3MA':'3 Maccabees is read in the translation of Sir Lancelot Brenton (1851). It is a Greek book from Alexandria, written in the first century before or after the Lord Jesus Christ, and is part of the Septuagint and the Orthodox canon but not of the King James Apocrypha. It tells of Ptolemy IV, not of the Maccabees.',
+ '1MA':'1 Maccabees is read from the Apocrypha of the King James Version (1611). Written in Hebrew about 100 BC and preserved in Greek, it is the chief history of the Maccabean revolt.',
+ '2MA':'2 Maccabees is read from the Apocrypha of the King James Version (1611). It is a Greek abridgement of a five-volume history by Jason of Cyrene, written about 124 BC, and covers the same years as 1 Maccabees 1–7 from another hand.'
+};
+function refName(e){ return e.ref; }
+function renderText(e){
+  const d=document.createElement('div'); d.className='reader';
+  let html='<h4>'+e.ref+'</h4>';
+  const srcs=new Set();
+  e.sections.forEach(s=>{ srcs.add(s.src); if(e.sections.length>1) html+='<div class="ch">'+s.label+'</div>';
+    html+=s.text.map(([v,t])=> v==='c' ? '<div class="ch">'+t+'</div>' : '<p><span class="vn">'+v+'</span>'+t+'</p>').join(''); });
+  const notes=[...new Set(e.sections.map(s=>s.book))].filter(b=>NOTES[b]).map(b=>NOTES[b]);
+  if(notes.length) html+='<div class="srcnote">'+notes.join(' ')+'</div>';
+  html+='<div class="kjv">'+[...srcs].join(' · ')+'</div>';
+  d.innerHTML=html; return d;
+}
+let part=null, ol=null;
+DATA.plan.forEach(e=>{
+  if(e.part!==part){part=e.part;const h=document.createElement('h3');h.textContent=part;root.appendChild(h);ol=document.createElement('ol');ol.className='plan';root.appendChild(ol);}
+  const li=document.createElement('li'); li.dataset.n=e.n; if(e.ps) li.classList.add('ps'); if(e.added) li.classList.add('added'); if(done.has(e.n)) li.classList.add('done');
+  li.innerHTML=`<span class="num">${e.n}</span><input type="checkbox" aria-label="Mark reading ${e.n} as read" ${done.has(e.n)?'checked':''}>
+  <div><span class="ref">${refName(e)}</span>${e.note?`<span class="note">${e.note}</span>`:''}</div>
+  <div class="tools"><button class="btn" type="button">Read</button></div>`;
+  const btn=li.querySelector('button');
+  btn.addEventListener('click',()=>toggle(li,e));
+  li.querySelector('input').addEventListener('change',ev=>{ if(ev.target.checked){done.add(e.n);li.classList.add('done')} else {done.delete(e.n);li.classList.remove('done')} save(); progress(); });
+  ol.appendChild(li);
+});
+function toggle(li,e,force){
+  const open=li.querySelector('.reader'); const btn=li.querySelector('.tools button');
+  if(open && force!==true){open.remove();btn.textContent='Read';return;}
+  if(!open){li.appendChild(renderText(e));btn.textContent='Close';}
+}
+const items=[...document.querySelectorAll('ol.plan li')];
+document.getElementById('openAll').addEventListener('click',()=>{items.forEach(li=>toggle(li,DATA.plan[+li.dataset.n-1],true));document.getElementById('msg').textContent='Every reading is open. Use Print to save the whole plan.';});
+document.getElementById('closeAll').addEventListener('click',()=>{items.forEach(li=>{const r=li.querySelector('.reader');if(r){r.remove();li.querySelector('.tools button').textContent='Read';}});document.getElementById('msg').textContent='';});
+document.getElementById('printAll').addEventListener('click',()=>{items.forEach(li=>toggle(li,DATA.plan[+li.dataset.n-1],true));setTimeout(()=>window.print(),300);});
+function progress(){const n=DATA.plan.length,k=[...done].filter(x=>x>=1&&x<=n).length;document.getElementById('progress').innerHTML=`<b>${k}</b> of ${n} readings finished${k===n?' — the whole plan is complete. Begin again with Genesis 1.':''}`;}
+document.getElementById('count').textContent=DATA.plan.length;
+progress();
+document.getElementById('year').textContent=new Date().getFullYear();
+syncFromServer();
+</script>
+</body>
+</html>
