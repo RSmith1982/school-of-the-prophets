@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="A balance scale with a lamp above it, and two broken scoreboards cast aside on the ground."><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F2A44"/><stop offset="1" stop-color="#2E3A57"/></linearGradient></defs>
+<rect width="800" height="450" fill="url(#g1)"/>
+<rect x="0" y="360" width="800" height="90" fill="#3A3024"/>
+<rect x="380" y="150" width="40" height="210" fill="#C9A24C"/><rect x="330" y="350" width="140" height="14" fill="#C9A24C"/>
+<rect x="200" y="150" width="400" height="10" fill="#C9A24C"/>
+<path d="M240 160 L200 250 M240 160 L280 250" stroke="#FFE9A3" stroke-width="3"/><path d="M190 250 Q240 290 290 250Z" fill="#C9A24C"/>
+<path d="M560 160 L520 250 M560 160 L600 250" stroke="#FFE9A3" stroke-width="3"/><path d="M510 250 Q560 290 610 250Z" fill="#C9A24C"/>
+<path d="M400 150 L400 95" stroke="#C9A24C" stroke-width="6"/><path d="M380 95 Q400 60 420 95 Z" fill="#FFE9A3"/><ellipse cx="400" cy="70" rx="14" ry="22" fill="#FFF6D6"/><circle cx="400" cy="70" r="50" fill="#FFE9A3" opacity=".18"/>
+<g transform="translate(95 330) rotate(-18)"><rect x="0" y="0" width="120" height="70" fill="#2B2118" stroke="#8C2F39" stroke-width="3"/><text x="60" y="45" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#8C2F39">10 – 0</text><path d="M0 70 L120 0" stroke="#8C2F39" stroke-width="5"/></g>
+<g transform="translate(600 345) rotate(14)"><rect x="0" y="0" width="120" height="70" fill="#2B2118" stroke="#8C2F39" stroke-width="3"/><text x="60" y="45" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#8C2F39">0 – 10</text><path d="M0 70 L120 0" stroke="#8C2F39" stroke-width="5"/></g>
+<text x="400" y="425" text-anchor="middle" font-family="Georgia,serif" font-size="22" fill="#FFF3C4" font-style="italic">In righteousness shalt thou judge thy neighbour</text></svg>

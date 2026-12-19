@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="images/logo-64.png">
+<link rel="apple-touch-icon" href="images/logo-180.png">
+<title>One Blood, One Body: Keeping Race War Out of the Church — The School of The Prophets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14213D;--navy-deep:#0E1830;--burgundy:#6B1F2E;--gold:#C9A24C;--gold-soft:#E4CE8E;
+    --parchment:#F5EFE1;--parchment-dark:#E8DFC8;--ink:#221A14;--ink-soft:#5A4E42;--green:#2F6B3A;--red:#8C2B2B;
+    --measure:40rem;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"EB Garamond",Garamond,"Times New Roman",serif;font-size:1.125rem;line-height:1.65;color:var(--ink);background:var(--parchment-dark)}
+  a{color:var(--burgundy)}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  h1,h2,h3{font-weight:500;line-height:1.15;margin:0}
+  p{margin:0 0 1em}
+  .wrap{width:min(100% - 2.5rem,60rem);margin-inline:auto}
+
+  header{background:var(--navy);color:var(--parchment);border-bottom:3px solid var(--gold)}
+  .top{display:flex;align-items:center;gap:.8rem;padding:1rem 0}
+  .top img{width:44px;height:44px;flex:none}
+  .top .name{font-size:1.25rem;font-weight:500}
+  .top .motto{font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft)}
+  .top a{color:var(--gold-soft);margin-left:auto;font-size:1rem;text-decoration:none}
+  .top a:hover{text-decoration:underline}
+
+  .progress{list-style:none;margin:0;padding:1.2rem 0;display:flex;justify-content:space-between;gap:.5rem;border-bottom:1px solid var(--gold);counter-reset:s}
+  .progress li{display:flex;align-items:center;gap:.5rem;font-style:italic;color:var(--ink-soft);font-size:1rem}
+  .progress li::before{counter-increment:s;content:counter(s,upper-roman);width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.85rem;background:var(--parchment);border:1px solid var(--gold);color:var(--ink)}
+  .progress li.active::before{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .progress li.done{cursor:pointer}
+  .progress li.done::before{background:var(--gold);color:var(--navy-deep)}
+  @media (max-width:600px){.progress li span{display:none}}
+
+  .panel{background:var(--parchment);border:1px solid var(--gold);margin:2rem 0;padding:2.2rem clamp(1.2rem,4vw,3rem);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .panel[hidden]{display:none}
+  .eyebrow{font-style:italic;color:var(--ink-soft);font-size:1rem}
+  .panel h2{font-size:clamp(1.9rem,4vw,2.5rem);color:var(--navy);margin:.2rem 0 1.2rem}
+  .panel h3{font-size:1.45rem;color:var(--burgundy);margin:1.8rem 0 .5rem}
+  .lesson{max-width:var(--measure)}
+  .lesson p,.lesson li{max-width:var(--measure)}
+  .lesson blockquote{margin:1rem 0;padding:.4rem 1rem;border-left:3px solid var(--gold);font-style:italic;color:var(--ink-soft)}
+  .lesson .ref{font-style:normal;font-size:.95rem}
+
+  .video{max-width:var(--measure);margin:.6rem 0 1rem}
+  .video iframe{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--gold);background:var(--navy)}
+  .video .vlink{font-size:.95rem;color:var(--ink-soft);margin:.4rem 0 0}
+  .ill{margin:.6rem 0 1.2rem;max-width:var(--measure);box-shadow:0 10px 30px rgba(0,0,0,.25);border:1px solid var(--gold)}
+  .ill svg,.ill img{display:block;width:100%;height:auto}
+  .ill figcaption{font-size:.95rem;color:var(--ink-soft);font-style:italic;text-align:center;padding:.5rem .8rem;background:#FBF7EC;border-top:1px solid var(--gold)}
+  .key-points{margin:.6rem 0 .4rem;padding-left:1.2rem}
+  .key-points li{margin:.25rem 0}
+  .verse{margin:.8rem 0 0;padding:.7rem .9rem;background:#FBF7EC;border:1px solid var(--gold);border-radius:2px;font-style:italic}
+  .verse cite{display:block;font-style:normal;font-size:.9rem;color:var(--burgundy);margin-top:.3rem;letter-spacing:.04em}
+  .verse .vh{display:block;font-style:normal;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.3rem}
+  .key{max-width:var(--measure);margin:1.4rem 0 1.2rem;padding:1rem 1.2rem;background:#EFE6CF;border-left:4px solid var(--gold);border-radius:0 2px 2px 0}
+  .key .key-t{font-style:italic;color:var(--burgundy);font-size:1.05rem;margin-bottom:.2rem}
+  .key p{margin:0;font-size:1.05rem}
+  .side{float:right;width:15rem;margin:.3rem 0 1rem 1.5rem;padding:1rem 1.1rem;background:var(--navy);color:var(--parchment);border:1px solid var(--gold);font-size:1rem}
+  .side .key-t{font-style:italic;color:var(--gold-soft);font-size:1.05rem;margin-bottom:.3rem}
+  .side p{margin:0}
+  @media (max-width:640px){.side{float:none;width:auto;margin:1rem 0}}
+  .check{clear:both;max-width:var(--measure);margin:0 0 1rem;padding:1.1rem 1.2rem;background:#fff;border:1px solid var(--gold)}
+  .check .ct{font-size:.85rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.3rem}
+  .check .cq{font-size:1.1rem;margin:0 0 .7rem}
+  .check .co{display:grid;gap:.4rem}
+  .check button{font:inherit;font-size:1.02rem;text-align:left;padding:.5rem .8rem;border:1px solid var(--parchment-dark);background:var(--parchment);color:var(--ink);cursor:pointer;border-radius:2px}
+  .check button:hover{border-color:var(--gold)}
+  .check button.ok{border-color:var(--green);background:#EEF5EE}
+  .check button.no{border-color:var(--red);background:#F8ECEC}
+  .check .cf{margin:.7rem 0 0;font-style:italic;color:var(--ink-soft);font-size:1rem}
+  .check .cf[hidden]{display:none}
+  .toc a{color:var(--burgundy);text-decoration:none}
+  .toc .toc-soon{color:var(--ink-soft);list-style:none}
+  .soon{font-size:.75rem;color:#fff;background:var(--burgundy);padding:.1rem .5rem;border-radius:2px;letter-spacing:.03em;vertical-align:middle}
+  .coming{max-width:var(--measure);margin:2rem 0 0;padding:1.2rem 1.4rem;border:1px dashed var(--gold);color:var(--ink-soft);font-style:italic}
+  .toc a:hover{text-decoration:underline}
+  .panel h3{scroll-margin-top:1rem}
+  .toc{columns:2;column-gap:2rem;padding-left:1.2rem;font-size:1.05rem;margin-bottom:1.5rem}
+  @media (max-width:600px){.toc{columns:1}}
+
+  .btn{display:inline-block;padding:.65rem 1.4rem;border-radius:2px;border:1px solid var(--navy);background:var(--navy);color:#fff;font:inherit;font-size:1.05rem;cursor:pointer;text-decoration:none}
+  .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy-deep)}
+  .btn.ghost{background:transparent;color:var(--navy)}
+  .btn:hover{filter:brightness(1.1)}
+  .btn[hidden]{display:none}
+  .actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--gold)}
+
+  form.enroll{display:grid;gap:1rem;max-width:30rem}
+  label{display:grid;gap:.3rem;font-size:1rem;color:var(--ink-soft)}
+  input,select{font:inherit;padding:.55rem .7rem;border:1px solid var(--gold);background:#fff;color:var(--ink);border-radius:2px}
+
+  .q{padding:1.4rem 0;border-top:1px solid var(--parchment-dark)}
+  .q:first-of-type{border-top:0}
+  .q .label{font-size:.9rem;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft);display:flex;gap:.7rem;align-items:center}
+  .q .tag{font-size:.75rem;letter-spacing:.1em;padding:.1rem .5rem;border-radius:2px;color:#fff}
+  .q .tag.ok{background:var(--green)} .q .tag.no{background:var(--red)}
+  .q p.prompt{font-size:1.15rem;margin:.4rem 0 .7rem;max-width:var(--measure)}
+  .opts{display:grid;gap:.4rem;max-width:var(--measure)}
+  .opts label{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem .8rem;border:1px solid var(--parchment-dark);background:#fff;cursor:pointer;color:var(--ink);font-size:1.05rem}
+  .opts label:hover{border-color:var(--gold)}
+  .opts input{margin-top:.35rem}
+  .opts label.correct{border-color:var(--green);background:#EEF5EE}
+  .opts label.wrong{border-color:var(--red);background:#F8ECEC}
+  .proof{max-width:var(--measure);margin:.8rem 0 .2rem;padding:.6rem .9rem;border-left:3px solid var(--gold);background:#EFE6CF;font-style:italic;font-size:1.02rem}
+  .proof .pr{font-style:normal;color:var(--burgundy);white-space:nowrap}
+  .rev{font-size:.95rem;color:var(--ink-soft);margin:0}
+  .warn{color:var(--red);font-size:1rem;margin-top:1rem}
+  .warn[hidden]{display:none}
+
+  .result{background:#fff;border:1px solid var(--gold);padding:2rem 1.5rem;text-align:center;margin-bottom:2rem}
+  .result .pct{font-size:4rem;line-height:1;color:var(--navy)}
+  .result .sub{font-style:italic;color:var(--ink-soft)}
+  .result .verdict{font-size:1.7rem;margin:.6rem 0 .5rem;color:var(--navy)}
+  .result .msg{font-style:italic;max-width:32rem;margin:0 auto}
+  .bars{display:grid;gap:.6rem;max-width:34rem;margin:1.5rem auto 0;text-align:left;font-size:1rem}
+  .bar{display:grid;grid-template-columns:12rem 1fr 3.5rem;gap:.7rem;align-items:center}
+  .bar i{display:block;height:8px;background:var(--parchment-dark);border-radius:4px;overflow:hidden}
+  .bar i b{display:block;height:100%;background:var(--gold)}
+  .bar span:last-child{text-align:right;color:var(--ink-soft)}
+  @media (max-width:520px){.bar{grid-template-columns:7rem 1fr 3rem}}
+  .analysis{max-width:var(--measure);margin:1.5rem auto 0;text-align:left;font-size:1.05rem}
+
+  .certwrap{container-type:inline-size;width:100%;min-width:0;max-width:44rem;margin:2rem auto 0}
+  .cert{position:relative;aspect-ratio:1086/1448;background:url(images/cert-frame.jpg?v=2) center/100% 100% no-repeat;color:#1C2A55;text-align:center;font-family:"EB Garamond",Georgia,serif;box-shadow:0 20px 50px rgba(0,0,0,.25);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cert .abs{position:absolute;left:0;right:0}
+  .cert .school1{top:18.4%;font-size:6.4cqw;letter-spacing:.07em;text-transform:uppercase;font-weight:600;line-height:1;color:#1C2A55}
+  .cert .school2{top:24.1%;font-size:2.5cqw;letter-spacing:.24em;text-transform:uppercase;color:#6B1F2E;font-weight:600;line-height:1}
+  .cert .school2::before,.cert .school2::after{content:"";display:inline-block;width:6cqw;height:1px;background:#C9A24C;vertical-align:middle;margin:0 1.4cqw}
+  .cert .cname{top:43.2%;font-family:"Pinyon Script","EB Garamond",cursive;font-size:7.2cqw;line-height:1;color:#1C2A55;white-space:nowrap}
+  .cert .ct-course{top:52.5%;font-size:3.4cqw;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.05;color:#1C2A55}
+  .cert .ct-unit{top:55.9%;font-size:2cqw;line-height:1.1;color:#1C2A55;left:12%;right:12%}
+  .cert .ct-body{top:58.9%;left:15%;right:15%;font-size:2cqw;line-height:1.35;color:#221A14}
+  .cert .ct-body strong{color:#6B1F2E}
+  .cert .col{top:65.6%;left:15%;width:21.5%;font-size:1.7cqw;line-height:1.5;color:#1C2A55;right:auto}
+  .cert .col.r{left:62.4%;width:23%}
+  .cert .col h4{margin:0 0 .8cqw;font-size:1.9cqw;letter-spacing:.06em;text-transform:uppercase;color:#6B1F2E;font-weight:600;line-height:1.1}
+  .cert .col .big{font-size:4.6cqw;color:#6B1F2E;font-weight:700;line-height:1.1;margin:.2cqw 0 .8cqw}
+  .cert .col .row{display:flex;justify-content:space-between;gap:1cqw;text-align:left}
+  .cert .col .row span:last-child{white-space:nowrap}
+  .cert .col .tot{margin-top:1cqw;border-top:1px solid #C9A24C;padding-top:.8cqw}
+  .cert .col .st{color:#6B1F2E;font-weight:700;letter-spacing:.04em}
+  .cert .sig{top:84.6%;left:12.5%;width:26%;right:auto;font-family:"Pinyon Script","EB Garamond",cursive;font-size:3.1cqw;line-height:1;color:#1C2A55;border-bottom:1px solid #1C2A55;padding-bottom:.8cqw;white-space:nowrap}
+  .cert .sig.r{left:61.5%}
+  .cert .lab{top:89.2%;left:12.5%;width:26%;right:auto;font-size:1.8cqw;color:#1C2A55}
+  .cert .lab.r{left:61.5%}
+  .fail{max-width:var(--measure);margin:0 auto}
+
+  .lock{border:1px solid var(--burgundy);background:#F8EEE9;padding:1.2rem 1.4rem;margin:1rem 0;max-width:var(--measure)}
+  .lock h3{margin:0 0 .5rem;color:var(--burgundy);font-size:1.3rem}
+  .lock .clock{font-size:1.8rem;color:var(--navy);font-variant-numeric:tabular-nums;margin:.3rem 0}
+  .lock p{margin:.3rem 0}
+  @media print{
+    body{background:#fff}
+    header,.progress,.actions,.result,.analysis,#review,.no-print{display:none!important}
+    .panel{border:0;box-shadow:none;padding:0;margin:0}
+    .certwrap{max-width:100%;margin:0}.cert{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <img src="images/logo.svg" alt="" width="44" height="44">
+    <div><div class="name">The School of The Prophets</div><div class="motto">Veritas · Fides</div></div>
+    <span data-school-account style="margin-left:auto;font-size:.95rem"></span><a href="index.html" style="margin-left:1rem">Home</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <ol class="progress" id="progress">
+    <li class="active"><span>Enrollment</span></li>
+    <li><span>Reading</span></li>
+    <li><span>Assessment</span></li>
+    <li><span>Results</span></li>
+  </ol>
+
+  <!-- ============ I. ENROLLMENT ============ -->
+  <section class="panel" id="s1">
+    <div class="eyebrow">Section I</div>
+    <h2>One Blood, One Body: Keeping Race War Out of the Church</h2>
+    <p class="lesson" style="max-width:var(--measure)">How the enemy uses race to divide, what the Holy Bible says about one blood and one body, and how a church stands together when the nation around it is taking sides. Each section is a reading with a short check. Enter your name as it should appear on your certificate, then begin.</p>
+    <form class="enroll" id="enrollForm">
+      <label>Full name <input id="studentName" type="text" autocomplete="name"></label>
+      <label>Level
+        <select id="studentLevel">
+          <option>Disciple</option><option>Evangelist</option><option>Pastor</option><option>Prophet</option>
+        </select>
+      </label>
+      <p class="warn" id="nameWarn" hidden>Enter your full name so it can appear on your certificate.</p>
+      <div><button class="btn gold" type="button" id="beginBtn">Begin the reading</button></div>
+    </form>
+  </section>
+
+  <!-- ============ II. READING ============ -->
+  <section class="panel" id="s2" hidden>
+    <div class="eyebrow">Section II</div>
+    <h2>Reading</h2>
+    <ol class="toc">
+      <li><a href="#lesson-1">The Hour We Are In</a></li>
+      <li><a href="#lesson-2">One Blood: What God Says About Race</a></li>
+      <li><a href="#lesson-3">The Scoreboard Spirit</a></li>
+      <li><a href="#lesson-4">History Told Honestly, Without Hatred</a></li>
+      <li><a href="#lesson-5">The Blood That Speaks Better Things</a></li>
+      <li><a href="#lesson-6">The Church's Protocol: When It Comes Through the Door</a></li>
+    </ol>
+
+    <div class="lesson">
+<h3 id="lesson-1">1. The Hour We Are In</h3><figure class="ill"><img src="images/one-blood-one-body-1.svg" alt="Two crowds facing each other across a street, with a single cross standing in the gap between them." loading="lazy" width="800" height="450"><figcaption>The enemy does not need to beat the Church. He only needs to split it.</figcaption></figure>
+<p>A man came home from an eleven-hour shift and never made it to his door. A sixteen-year-old ran across a parking lot and did not reach the other side. Within days of each one, before the families had even buried their dead, the pictures were being passed around with captions on them. Not <em>pray for this family</em>. Not <em>weep with them that weep</em>. The captions were a scoreboard. <em>His people got ten million dollars; our people got nothing. Their killer's face was shown; ours was hidden. You marched for him; where were you for us?</em> Grief had been turned into ammunition, and the dead had been turned into pieces on a board, before the funerals were over.</p>
+<p>Understand what you are looking at when you see that. You are not looking at a disagreement about policy. You are looking at a strategy, and it is an old one. The Lord Jesus Christ named it plainly: <em>&quot;And if a kingdom be divided against itself, that kingdom cannot stand. And if a house be divided against itself, that house cannot stand.&quot;</em> The enemy of our souls has never had the power to defeat the Church of the living God head on. The gates of hell shall not prevail against her. So he does not come at the gates. He comes inside, and he sets the household against itself, and he lets us do his work for him.</p>
+<p>Paul told the Corinthians that he forgave a man <em>&quot;lest Satan should get an advantage of us: for we are not ignorant of his devices.&quot;</em> A device is a scheme, a method, a trick that has worked before. Dividing people by blood and skin is one of the oldest devices he has. He used it in Egypt when Pharaoh taught his people to fear the Hebrews. He used it in Persia when Haman persuaded a king that a certain people were not worth keeping alive. He used it in the first churches when Jews and Greeks would not eat at one table. And he is using it now, with better tools than he has ever had: a telephone in every hand, and an algorithm that has learned that nothing holds your eye like a reason to hate your neighbour.</p>
+<p>So let us settle the first thing before we go any further. <em>&quot;For we wrestle not against flesh and blood, but against principalities, against powers, against the rulers of the darkness of this world, against spiritual wickedness in high places.&quot;</em> The young man who threw the punch is not your enemy. The officer who fired is not your enemy. The reporter who buried one story and led with another is not your enemy. The family on the other side of the city, in the other skin, grieving behind their own curtains, is not your enemy. There is an enemy, and he is a spirit, and he is laughing every time a child of God picks up the scoreboard and starts counting.</p>
+<p>A picture has gone round that says it better than a sermon. In the first frame two crowds scream at each other across a street. In the second frame the same street is full of every kind of face, arms around shoulders, a city at peace. The caption says: <em>They want the first picture, because they fear the second.</em> That is exactly right, and the Lord Jesus Christ said why they fear it. He prayed for us the night before He died, <em>&quot;That they all may be one; as thou, Father, art in me, and I in thee, that they also may be one in us: that the world may believe that thou hast sent me.&quot;</em> Our unity is the evidence. A church where the black grandmother and the Chinese chef and the white police officer kneel at one rail and eat one bread is a thing the world cannot explain, and what the world cannot explain, it has to reckon with. The enemy knows that. That is why he wants the first picture.</p>
+<p>This course is not going to tell you that the things people are angry about are imaginary. Some of them are very real, and we will look them in the face. It is not going to tell you to be quiet about injustice; the prophets were not quiet. What it is going to do is teach you to recognise the device when it is being used on you, to know what the Holy Bible actually says about blood and nations and justice, and to lead a congregation so that when the race war comes to the church door, as it will, it finds the door shut and the family inside at one table.</p>
+<p>The thief, the Lord Jesus Christ said, <em>&quot;cometh not, but for to steal, and to kill, and to destroy.&quot;</em> He has killed a chef and a sixteen-year-old. He would now like to kill the fellowship of the saints. He is not going to get it.</p>
+<aside class="key"><div class="key-t">Hold onto this: the division is the device.</div><p>The enemy cannot take the Church by force, so he sets the household against itself and lets grief be turned into a scoreboard.</p><ul class="key-points"><li>A house divided against itself cannot stand; division is the enemy's oldest device.</li><li>We wrestle not against flesh and blood: no person of any colour is the Christian's enemy.</li><li>The unity of the Church is the evidence that the Father sent the Son; that is why the enemy fears it.</li><li>The course will face real injustice honestly while refusing the scoreboard.</li></ul><blockquote class="verse"><span class="vh">From the Holy Bible</span>“That they all may be one; as thou, Father, art in me, and I in thee, that they also may be one in us: that the world may believe that thou hast sent me.”<cite>John 17:21</cite></blockquote></aside>
+<div class="check" data-check="0"></div>
+<h3 id="lesson-2">2. One Blood: What God Says About Race</h3><figure class="ill"><img src="images/one-blood-one-body-2.svg" alt="A single tree with one trunk and many branches of different leaves, over an open Bible." loading="lazy" width="800" height="450"><figcaption>One blood, all nations, one Maker.</figcaption></figure>
+<p>Before you can answer the world about race, you have to know what God has said about it, and the first thing to notice is that the Holy Bible does not use the word the way our century does. Scripture speaks of nations, tongues, peoples and kindreds. It does not divide mankind into a handful of colours and rank them. When Paul stood on Mars' hill before the philosophers of Athens he gave them the doctrine in one sentence: God <em>&quot;hath made of one blood all nations of men for to dwell on all the face of the earth, and hath determined the times before appointed, and the bounds of their habitation.&quot;</em> One blood. Every nation that has ever lived came out of one man and one woman, and <em>&quot;God created man in his own image, in the image of God created he him; male and female created he them.&quot;</em> The image of God is not darker or lighter in one people than in another. It is the same image.</p>
+<p>That settles the matter of worth. There is no such thing in Scripture as a superior blood. The doctrine that there is came into the Church from outside her, and it came in disguised as Scripture. For three hundred years men who owned other men taught that Noah had cursed Ham and that Ham's descendants were therefore made to serve. Read the text. Noah said, <em>&quot;Cursed be Canaan.&quot;</em> Not Ham: Canaan, one of Ham's four sons, whose descendants were the Canaanites that Israel drove out of the land. The curse was fulfilled in Joshua's day, on the people it named. It has nothing to say about Africa, and the men who said it did were not reading the Holy Bible; they were using it. Learn from that. Whenever anyone, of any colour, tells you that God has ranked the peoples, ask them for the chapter and verse, and then read the chapter yourself.</p>
+<p>Now watch how God Himself responds to racial contempt. In the wilderness, <em>&quot;Miriam and Aaron spake against Moses because of the Ethiopian woman whom he had married.&quot;</em> Moses' wife was a Cushite, a woman from the upper Nile, and his own brother and sister used her as a reason to challenge him. The LORD came down in the pillar of the cloud, called the two of them out, and when the cloud departed Miriam was leprous, <em>&quot;white as snow.&quot;</em> Think about that judgment. She despised a dark-skinned woman, and God made her skin the colour of death. Aaron, who had joined her, begged Moses to pray, and Moses did, and she was healed after seven days outside the camp. The whole nation waited for her. God stopped the march of Israel for a week over one act of contempt for a foreign wife.</p>
+<p>When the Gospel came, the first great crisis of the Church was a race crisis. Peter would not go into a Gentile's house. God had to give him the same vision three times, a sheet let down from Heaven full of every creature, and the voice saying, <em>&quot;What God hath cleansed, that call not thou common,&quot;</em> before he would walk to Caesarea. And when he got there and the Holy Ghost fell on the household of Cornelius, he finally said it out loud: <em>&quot;Of a truth I perceive that God is no respecter of persons: But in every nation he that feareth him, and worketh righteousness, is accepted with him.&quot;</em> Note the phrase <em>respecter of persons</em>. It means someone who looks at the face and decides. God does not. And James tells us that if we do, we are not merely rude; <em>&quot;ye commit sin, and are convinced of the law as transgressors.&quot;</em></p>
+<p>Then Paul gives us the great statements of the new creation. <em>&quot;There is neither Jew nor Greek, there is neither bond nor free, there is neither male nor female: for ye are all one in Christ Jesus.&quot;</em> And to the Colossians, <em>&quot;Where there is neither Greek nor Jew, circumcision nor uncircumcision, Barbarian, Scythian, bond nor free: but Christ is all, and in all.&quot;</em> The Scythian was the man the Greeks considered the lowest savage on earth, the one you told stories about to frighten children. Paul puts him in the sentence on purpose. There is no one so far outside that the blood of the Lord Jesus Christ does not bring him in, and once he is in, he is not a second-class member. He is a member.</p>
+<p>And see where it all ends. John looked, and <em>&quot;lo, a great multitude, which no man could number, of all nations, and kindreds, and people, and tongues, stood before the throne, and before the Lamb, clothed with white robes, and palms in their hands.&quot;</em> Heaven is not colourless. The nations are still visible before the throne; God made them and He keeps them. But they are standing together, facing one direction, singing one song. Every church service you ever lead is a rehearsal for that. If your rehearsal has only one kind of face in it by design, or if there is contempt in your heart for a face that is not yours, you are rehearsing the wrong thing.</p>
+<p>So here is the doctrine in a sentence you can carry: one Maker, one blood, one Saviour, one body, one throne. Everything else this course teaches rests on that.</p>
+<aside class="key"><div class="key-t">Hold onto this: one Maker, one blood, one body.</div><p>Scripture gives no superior blood and no ranked peoples; God judged Miriam's contempt for a dark-skinned wife, taught Peter that He is no respecter of persons, and gathers every nation before one throne.</p><ul class="key-points"><li>God made of one blood all nations of men; the image of God is the same in every people.</li><li>Noah cursed Canaan, not Ham; the 'curse of Ham' was a lie told to justify owning men.</li><li>God struck Miriam with leprosy for despising Moses' Ethiopian wife.</li><li>God is no respecter of persons, and to be one is sin; in the Lord Jesus Christ there is neither Jew nor Greek, Barbarian nor Scythian.</li></ul><blockquote class="verse"><span class="vh">From the Holy Bible</span>“And hath made of one blood all nations of men for to dwell on all the face of the earth, and hath determined the times before appointed, and the bounds of their habitation.”<cite>Acts 17:26</cite></blockquote></aside>
+<div class="check" data-check="1"></div>
+<h3 id="lesson-3">3. The Scoreboard Spirit</h3><figure class="ill"><img src="images/one-blood-one-body-3.svg" alt="A balance scale with a lamp above it, and two broken scoreboards cast aside on the ground." loading="lazy" width="800" height="450"><figcaption>Justice weighs; it does not keep score.</figcaption></figure>
+<p>Here is the device up close. One picture, two faces. On the left, an Asian man: <em>killed, remembered, ten million raised.</em> On the right, a black man: <em>killed, nobody says anything, nobody cares.</em> Another video answers from the other direction: <em>you were ready to crucify a brown child, but when a white man kills his whole family you post his wedding picture and call him quiet.</em> And another: <em>the police shot a sixteen-year-old in the back of the head and you are silent.</em> Each of these contains something true. Each of them is made to do one thing: to make you feel that your grief is not being counted, and that the people who are not counting it are the ones across the line.</p>
+<p>Call it what it is: the scoreboard spirit. It never asks <em>what happened</em>. It asks <em>whose</em>. It cannot look at a dead man without first checking his colour and the colour of the man who killed him, because until it knows that, it does not know how to feel. And it keeps a ledger: their marches against our marches, their money against our money, their headlines against ours. There is a reason the ledger never balances. It was never meant to. A balanced ledger would end the game.</p>
+<p>The Lord Jesus Christ was handed a scoreboard once, and watch what He did with it. <em>&quot;There were present at that season some that told him of the Galilaeans, whose blood Pilate had mingled with their sacrifices.&quot;</em> A massacre, by the government, of a despised northern people, in the temple itself. It was a political and ethnic outrage, and they brought it to Him expecting a side. He refused to take one. <em>&quot;Suppose ye that these Galilaeans were sinners above all the Galilaeans, because they suffered such things? I tell you, Nay: but, except ye repent, ye shall all likewise perish.&quot;</em> Then, before they could recover, He brought up the other story, the tower in Siloam that fell and killed eighteen, with no villain at all, and said the same thing. He took both deaths, the one with a perpetrator and the one without, and turned them into one call: repent. He would not let the dead be used as a weapon against the living. He used them as a summons to Heaven.</p>
+<p>That is the first thing a Christian does with any tragedy, whatever the colour of anyone involved: he lets it preach repentance to his own heart. The second thing he does is <em>&quot;weep with them that weep,&quot;</em> and the verse has no colour clause in it. If you can weep for the chef and not for the sixteen-year-old, or for the sixteen-year-old and not for the chef, you have not yet learned to weep like the Lord Jesus Christ; you have learned to weep like a party.</p>
+<p>Now, the scoreboard has a favourite tool, and it is the half-told story. The video that shows you the headline but not the arrest record. The post that gives you the victim's smiling photograph and the suspect's mug shot, or the other way around, depending on who is making the post. Solomon knew this trick three thousand years ago: <em>&quot;He that is first in his own cause seemeth just; but his neighbour cometh and searcheth him.&quot;</em> And again: <em>&quot;He that answereth a matter before he heareth it, it is folly and shame unto him.&quot;</em> Under the law of Moses no man could be condemned on one witness; <em>&quot;at the mouth of two witnesses, or at the mouth of three witnesses, shall the matter be established.&quot;</em> A sixty-second video from a stranger is not two witnesses. It is one witness who has already chosen his side, and you do not know his name. Before you repost, you have a duty to search.</p>
+<p>And the law cuts both ways, which is what makes it God's law and not a party's. <em>&quot;Thou shalt not follow a multitude to do evil; neither shalt thou speak in a cause to decline after many to wrest judgment: Neither shalt thou countenance a poor man in his cause.&quot;</em> Read that last line again. God forbids favouring the rich, and in the same breath He forbids favouring the poor. <em>&quot;Ye shall do no unrighteousness in judgment: thou shalt not respect the person of the poor, nor honour the person of the mighty: but in righteousness shalt thou judge thy neighbour.&quot;</em> Righteous judgment does not ask which side needs the win. It asks what happened. The moment you find yourself wanting a man to be guilty because of what his guilt would prove, you have left the courtroom of God and entered the scoreboard.</p>
+<p>The early Church met this exact spirit in its first months. <em>&quot;There arose a murmuring of the Grecians against the Hebrews, because their widows were neglected in the daily ministration.&quot;</em> An ethnic grievance, inside the church, about resources. It was real; the Greek-speaking widows were being overlooked. Notice what the apostles did not do. They did not say the Grecians were imagining it. They did not say the Hebrews were wicked. They called the whole body together, appointed seven men to oversee the distribution, and every one of the seven has a Greek name. They gave the neglected party the keys to the storehouse. The grievance was heard, the facts were fixed, nobody was made an enemy, and <em>&quot;the word of God increased; and the number of the disciples multiplied in Jerusalem greatly.&quot;</em> That is the pattern. Hear it, fix it, keep the family.</p>
+<p>So when the scoreboard is handed to you, and it will be, hand it back. Say: I will weep for both. I will wait for the witnesses. I will judge the deed and not the face. And I will let every death preach the same sermon to me that the Lord Jesus Christ preached over the Galilaeans: except ye repent, ye shall all likewise perish.</p>
+<aside class="key"><div class="key-t">Hold onto this: judge the deed, not the face, and weep for both.</div><p>The scoreboard spirit asks whose, not what; the Lord Jesus Christ refused it over the Galilaeans, and God's law forbids favouring the mighty and the poor alike.</p><ul class="key-points"><li>Given a massacre to take sides on, the Lord Jesus Christ turned it into a call for everyone to repent.</li><li>Weep with them that weep has no colour clause.</li><li>One video is one witness who has chosen a side; a matter is established by two or three.</li><li>Thou shalt not countenance a poor man in his cause: righteous judgment favours no side.</li><li>Acts 6: hear the grievance, fix the facts, keep the family.</li></ul><blockquote class="verse"><span class="vh">From the Holy Bible</span>“Ye shall do no unrighteousness in judgment: thou shalt not respect the person of the poor, nor honour the person of the mighty: but in righteousness shalt thou judge thy neighbour.”<cite>Leviticus 19:15</cite></blockquote></aside>
+<div class="check" data-check="2"></div>
+<h3 id="lesson-4">4. History Told Honestly, Without Hatred</h3><figure class="ill"><img src="images/one-blood-one-body-4.svg" alt="An old newspaper page and a map beneath a lamp, with a chain broken in two beside an open Bible." loading="lazy" width="800" height="450"><figcaption>Name the sin truly; leave the vengeance to God.</figcaption></figure>
+<p>There is a lie on each side of this fight, and the Church must refuse both. The first lie says the past is invented: that the wrongs people speak of were small, or long ago, or exaggerated for advantage. The second lie says the past is a debt owed by the living: that a man is guilty by his skin for what men of his skin did before he was born. Scripture will not let us hold either one. It tells the truth about sin, and it tells the truth about who answers for it.</p>
+<p>Let us tell the truth, then. In 1922 the National Association for the Advancement of Colored People bought a full page in the newspapers under the heading <em>The Shame of America</em>. It asked whether the reader knew that the United States was the only land on earth where human beings were burned at the stake, and it counted them: twenty-eight people publicly burned by American mobs in four years, three thousand four hundred and thirty-six people lynched between 1889 and 1921, eighty-three of them women, and the lynchers unpunished. The remedy it asked for, a federal law against lynching, was not signed until March of 2022, a hundred years later, after nearly two hundred failed attempts. Those are not feelings. Those are numbers, and the Church of that day largely looked away from them, and some of it blessed them. That must be said from our pulpits as plainly as we say anything, because <em>&quot;he that covereth his sins shall not prosper.&quot;</em></p>
+<p>Tell the rest of it too. In the 1930s the government drew maps of American cities and coloured the neighbourhoods where black families lived in red, regardless of their income, and marked them too risky to lend to. Banks followed the maps. For a generation, white families used federally backed loans to move to new suburbs with new schools and full grocery stores, while black families were locked out of the same loans in the same cities, and the shops and the money followed the loans away from them. Men are still living today in the shapes those red lines drew. And tell the Asian story, which is older than most people know: the Chinese Exclusion Act of 1882, the only law in our history to bar a people by name; the lynching of Chinese miners; the internment of Japanese-American citizens; and in our own decade, elderly Asian men and women struck in the street, a chef beaten to death on his way home, and an ugly habit of treating their suffering as somebody else's turn.</p>
+<p>Why should a minister know all this? Because the prophets knew their nation's sins by name. Amos did not speak in generalities; he named the selling of the righteous for silver and the poor for a pair of shoes. When Nehemiah and Daniel prayed, they confessed the sins of their fathers alongside their own: <em>&quot;we have sinned, and have committed iniquity, and have done wickedly... we and our fathers.&quot;</em> Honest history is not an attack on a nation. It is repentance, and repentance is the only road to healing that God has ever offered a people. A church that cannot say <em>this was done and it was wicked</em> has no standing to say anything else.</p>
+<p>But now hear the other half, which is just as much the Word of God. <em>&quot;The soul that sinneth, it shall die. The son shall not bear the iniquity of the father, neither shall the father bear the iniquity of the son: the righteousness of the righteous shall be upon him, and the wickedness of the wicked shall be upon him.&quot;</em> Ezekiel wrote that to a generation that had a proverb, <em>the fathers have eaten sour grapes, and the children's teeth are set on edge</em>, and God told them to stop saying it. No man born in 1990 lynched anyone. No child born in 2010 drew a red line on a map. To hold a living person guilty for the colour of his skin, because of what men of that colour once did, is the very sin we are condemning, pointed the other way. It is respect of persons. God does not keep a racial ledger of guilt, and His Church is forbidden to keep one for Him.</p>
+<p>So what does the Christian do with real, documented, generational wrong? He does three things. He tells the truth about it, which we have just done. He does justice in his own hands, which is what Micah demands: <em>&quot;He hath shewed thee, O man, what is good; and what doth the LORD require of thee, but to do justly, and to love mercy, and to walk humbly with thy God?&quot;</em> Where there is a present wrong that you can right, right it. Where there is a neighbour still living inside the red lines, go and be a neighbour to him. And third, he leaves the vengeance where it belongs. <em>&quot;Dearly beloved, avenge not yourselves, but rather give place unto wrath: for it is written, Vengeance is mine; I will repay, saith the Lord.&quot;</em> Not because the wrong does not matter, but because it matters so much that only God is qualified to settle it, and He has promised that He will.</p>
+<p>A cartoon from the 1870s shows a Southern man standing over the body of a black child he has just shot, saying, <em>&quot;If I hadn't killed you, you would have grown up to rule me.&quot;</em> It is titled <em>In Self-Defense</em>. Look hard at it, because it shows you where the scoreboard spirit always ends when it is allowed to run. Fear of the other becomes a licence to destroy him before he destroys you. That is the spirit of Cain, and the Holy Bible says of the man who hates his brother that he <em>&quot;is a murderer: and ye know that no murderer hath eternal life abiding in him.&quot;</em> The Church tells the history so that the fear is named and broken, never so that it is passed to the next hand.</p>
+<aside class="key"><div class="key-t">Hold onto this: tell the truth, do justly, leave vengeance to God.</div><p>Scripture names a nation's sins honestly and confesses the sins of the fathers, yet forbids holding the living guilty for them; justice is done in our own hands and vengeance is left to the Lord.</p><ul class="key-points"><li>Lynching, redlining and exclusion are documented sins, and the Church must say so plainly.</li><li>Nehemiah and Daniel confessed the sins of their fathers; honest history is repentance, not attack.</li><li>The son shall not bear the iniquity of the father: no living person is guilty by his skin.</li><li>Do justly, love mercy, walk humbly; avenge not yourselves, for vengeance is the Lord's.</li><li>Whoever hates his brother is a murderer; the Church names fear to break it, not to pass it on.</li></ul><blockquote class="verse"><span class="vh">From the Holy Bible</span>“The soul that sinneth, it shall die. The son shall not bear the iniquity of the father, neither shall the father bear the iniquity of the son: the righteousness of the righteous shall be upon him, and the wickedness of the wicked shall be upon him.”<cite>Ezekiel 18:20</cite></blockquote></aside>
+<div class="check" data-check="3"></div>
+<h3 id="lesson-5">5. The Blood That Speaks Better Things</h3><figure class="ill"><img src="images/one-blood-one-body-5.svg" alt="A broken wall with light pouring through the breach, and a table set on the far side with bread and a cup." loading="lazy" width="800" height="450"><figcaption>He hath broken down the middle wall of partition between us.</figcaption></figure>
+<p>There are two kinds of blood crying out in the earth tonight, and a minister must know the difference. The first is the blood of Abel. God said to Cain, <em>&quot;the voice of thy brother's blood crieth unto me from the ground.&quot;</em> That blood cries for justice, and it has a right to. Every man unjustly killed, in every century, on every side of every line, adds his voice to it, and God hears every one. But Hebrews tells us of another: we are come <em>&quot;to Jesus the mediator of the new covenant, and to the blood of sprinkling, that speaketh better things than that of Abel.&quot;</em> Abel's blood cries <em>avenge</em>. The blood of the Lord Jesus Christ cries <em>forgive</em>, and it cries louder. If the Church lets Abel's blood be the only voice she hears, she will become one more faction in the war. She is called to be the one place on earth where the better blood is heard.</p>
+<p>Paul describes what that blood did to the oldest racial wall in the world. Between Jew and Gentile there was a literal barrier in the temple, with a sign promising death to any Gentile who crossed it. Of the Lord Jesus Christ he writes: <em>&quot;For he is our peace, who hath made both one, and hath broken down the middle wall of partition between us... for to make in himself of twain one new man, so making peace; And that he might reconcile both unto God in one body by the cross, having slain the enmity thereby.&quot;</em> Read the last phrase slowly: <em>having slain the enmity</em>. The hatred between the peoples was not negotiated down. It was killed. It died on the cross with Him. When a Christian picks the enmity back up, he is digging up something that the Lord Jesus Christ put to death, and carrying a corpse around the church.</p>
+<p>From that cross comes our assignment. <em>&quot;And all things are of God, who hath reconciled us to himself by Jesus Christ, and hath given to us the ministry of reconciliation.&quot;</em> Not the ministry of grievance, nor the ministry of defence, nor the ministry of winning the argument online. Reconciliation. We are ambassadors, Paul says, and an ambassador does not take up the quarrels of the country he is sent to. He represents the country he was sent from.</p>
+<p>The Lord Jesus Christ showed us how an ambassador behaves on hostile ground, and He chose, every time, the people His own nation had learned to hate. A lawyer asked Him who his neighbour was, and He answered with a story in which the priest and the Levite walk past the bleeding man and the one who stops is a Samaritan, a man from the race the Jews would not drink after. Then He asked, <em>&quot;Which now of these three, thinkest thou, was neighbour unto him that fell among the thieves?&quot;</em> The lawyer could not even bring himself to say the word Samaritan. He said, <em>&quot;He that shewed mercy on him.&quot;</em> And the Lord Jesus Christ said, <em>&quot;Go, and do thou likewise.&quot;</em> He made the despised man the hero of the story and the hated race the measure of love, and He did it on purpose, to a man who had asked a legal question.</p>
+<p>He sat down by a well in Samaria and asked a Samaritan woman for a drink, and she was so startled she said it out loud: <em>&quot;How is it that thou, being a Jew, askest drink of me, which am a woman of Samaria? for the Jews have no dealings with the Samaritans.&quot;</em> He had dealings. He gave her living water and she brought her whole town to Him. And when ten lepers were cleansed and only one came back to fall at His feet and give thanks, Luke tells us plainly, <em>&quot;and he was a Samaritan.&quot;</em> Over and over, the Lord Jesus Christ took the people on the other side of the line and made them the examples of faith, so that nobody who followed Him could ever again say that God's grace stops at a border.</p>
+<p>And then there is Jonah, who is the warning. God sent him to Nineveh, the capital of the empire that had tortured and deported his people, and Jonah ran the other way, not because he was afraid of Nineveh but because he was afraid God would forgive it. When the city repented and the judgment was lifted, <em>&quot;it displeased Jonah exceedingly, and he was very angry.&quot;</em> He sat outside the city hoping to watch it burn. Here was a prophet of the true God, with real grievances, and his grievances had become more precious to him than the mercy of God. The book ends with God's question still hanging in the air: <em>&quot;And should not I spare Nineveh, that great city, wherein are more than sixscore thousand persons that cannot discern between their right hand and their left hand?&quot;</em> Some of you have a Nineveh. A people you would secretly rather see judged than saved. Jonah is your mirror. Do not end the book sitting under a withered gourd, angry at the mercy of God.</p>
+<p>This is why the Church does not merely <em>tolerate</em> the other race. She forgives, she crosses the road, she asks for the drink, she preaches to Nineveh, because the blood that bought her speaks better things than the blood crying from the ground. Every time she does it, the world sees a wall come down that it had no power to move, and the Father is glorified in the Son.</p>
+<aside class="key"><div class="key-t">Hold onto this: the enmity was slain on the cross; do not dig it up.</div><p>Abel's blood cries for vengeance, but the blood of the Lord Jesus Christ speaks better things; He broke down the middle wall, gave us the ministry of reconciliation, and made the despised Samaritan the measure of love.</p><ul class="key-points"><li>The blood of sprinkling speaks better things than that of Abel; the Church must hear the better voice.</li><li>He broke down the middle wall of partition and slew the enmity on the cross.</li><li>We have been given the ministry of reconciliation, as ambassadors, not partisans.</li><li>The Lord Jesus Christ made the Samaritan the neighbour, the evangelist, and the thankful leper.</li><li>Jonah is the warning: a prophet whose grievance became dearer to him than God's mercy.</li></ul><blockquote class="verse"><span class="vh">From the Holy Bible</span>“For he is our peace, who hath made both one, and hath broken down the middle wall of partition between us.”<cite>Ephesians 2:14</cite></blockquote></aside>
+<div class="check" data-check="4"></div>
+<h3 id="lesson-6">6. The Church's Protocol: When It Comes Through the Door</h3><figure class="ill"><img src="images/one-blood-one-body-6.svg" alt="An open church door with one table inside, set with bread and a cup, and many different hands reaching toward it." loading="lazy" width="800" height="450"><figcaption>One bread, one body.</figcaption></figure>
+<p>It will come through the door. A member will arrive on Sunday having spent the week being told that her people are under attack and the other people do not care. A young man will post something after a shooting that half the congregation reads as righteous and the other half reads as hate. A family will bury a son, and before the week is out somebody will ask the pastor, from one side or the other, <em>why have you not said anything?</em> None of this is hypothetical; it is the ordinary weather of the age we minister in. A church that has no protocol for it will be governed by whoever is loudest that week. So here is a protocol, and every line of it is Scripture.</p>
+<p><strong>First, the pulpit.</strong> The pulpit belongs to the whole counsel of God, not to the news cycle. Preach the texts in this course, and preach them before the next tragedy, not after it, so that when the storm comes the people already know what the house is built on. From the pulpit, no race is ever an enemy, and no race is ever a victim class exempt from the call to repent; the Lord Jesus Christ preached repentance over the Galilaeans and over Siloam alike. Grieve named people by name, whatever their colour, and let the congregation hear you pray for the officer and the family of the man he shot in the same breath, because Paul commanded <em>&quot;supplications, prayers, intercessions, and giving of thanks, be made for all men; For kings, and for all that are in authority.&quot;</em> All men. If your people only ever hear you pray for one kind, they will learn that God only has one kind.</p>
+<p><strong>Second, the table.</strong> The Lord's Supper is the weekly sermon against race war, and it preaches whether or not you say a word. <em>&quot;For we being many are one bread, and one body: for we are all partakers of that one bread.&quot;</em> When Peter stopped eating with the Gentiles in Antioch because men from Jerusalem were watching, Paul <em>&quot;withstood him to the face, because he was to be blamed,&quot;</em> and said in front of everybody that he <em>&quot;walked not uprightly according to the truth of the gospel.&quot;</em> Mark that. Separating at the table along lines of blood is not called bad manners; it is called a denial of the Gospel, and it was corrected publicly, in an apostle. Watch who sits with whom in your fellowship hall, and if the room has sorted itself by colour, go and sit in the wrong place yourself until it stops.</p>
+<p><strong>Third, the grievance.</strong> When a member comes to you angry about something racial, inside the church or outside it, use Acts 6. Hear it fully; <em>&quot;let every man be swift to hear, slow to speak, slow to wrath.&quot;</em> Do not tell him he is imagining it before you have looked. Then search the matter as Solomon says the neighbour must, and establish it by two or three witnesses, not by one video. If a wrong is found, fix it visibly and give the aggrieved party a hand in the fixing, as the apostles gave the Grecians the seven. If no wrong is found, say so kindly and plainly, and do not let the accusation stand unanswered, because an unanswered accusation is a seed. Either way, the person stays family. Nobody leaves the table over this.</p>
+<p><strong>Fourth, the telephone.</strong> Teach your people the law of the fire: <em>&quot;Where no wood is, there the fire goeth out: so where there is no talebearer, the strife ceaseth. As coals are to burning coals, and wood to fire; so is a contentious man to kindle strife.&quot;</em> The repost is wood. The comment is wood. The screenshot sent to the group chat with <em>look at this</em> is wood. Paul told Timothy to refuse <em>&quot;foolish and unlearned questions... knowing that they do gender strifes,&quot;</em> and that is the standard for the saint online: before you share, ask whether this gives wood to the fire or takes it away. A member who will not stop feeding the fire should be spoken to, as you would speak to any other talebearer, because that is what he is.</p>
+<p><strong>Fifth, the spirit.</strong> Some of what comes through the door is not opinion; it is possession. The Lord Jesus Christ said the devil <em>&quot;was a murderer from the beginning,&quot;</em> and John says that <em>&quot;whosoever hateth his brother is a murderer.&quot;</em> When racial hatred has a grip on a person that reason cannot loosen, when they tremble with it, when they cannot speak of the other people without their face changing, you are no longer dealing with a point of view. Minister deliverance as you would for any other murdering spirit, in the name of the Lord Jesus Christ, with the same authority and the same compassion. And remember that this spirit has no favourite colour. It will possess whoever opens the door to it.</p>
+<p><strong>Sixth, the picture.</strong> Keep the second picture before the people: the street full of every face, the city at peace. That is not sentiment; it is prophecy. <em>&quot;Behold, how good and how pleasant it is for brethren to dwell together in unity!... for there the LORD commanded the blessing, even life for evermore.&quot;</em> The blessing is commanded <em>there</em>, in the unity, and nowhere else. A divided church can preach, sing and build, and the blessing will not be commanded on it. A united one of forty people in a storefront can shake a city. The enemy knows which of those he fears. Make sure your people know too.</p>
+<p>Brethren, the nation around us may tear itself to pieces over blood. The Church was bought with blood, one blood, and it was shed for every nation and kindred and people and tongue. Hold the door. Set the table. Weep for all the dead. Judge the deed and not the face. Tell the truth about the past and refuse to hand its hatred to the future. Forgive as you were forgiven. And when they ask you which side you are on, tell them you are on the side of the Lamb that was slain, who is making of all of us one new man, and that there is room at His table for them too.</p>
+<aside class="key"><div class="key-t">Hold onto this: hold the door, set the table, weep for all.</div><p>A church needs a protocol before the storm: a pulpit that prays for all men, a table nobody is separated from, grievances heard and searched and fixed in the family, no wood for the fire online, deliverance where hatred has become a spirit, and the picture of unity kept before the people.</p><ul class="key-points"><li>Pray for all men, kings and all in authority, so the people learn God has only one kind of man.</li><li>Separating at the table by blood is not walking uprightly according to the Gospel; Paul corrected Peter publicly.</li><li>Hear the grievance, search it by two or three witnesses, fix what is found, keep the person at the table.</li><li>Where no wood is, the fire goeth out: the repost is wood.</li><li>Whoever hates his brother is a murderer; where hatred is a spirit, minister deliverance.</li><li>In unity the LORD commanded the blessing; that is what the enemy fears.</li></ul><blockquote class="verse"><span class="vh">From the Holy Bible</span>“For we being many are one bread, and one body: for we are all partakers of that one bread.”<cite>1 Corinthians 10:17</cite></blockquote></aside>
+<div class="check" data-check="5"></div>
+      </div>
+
+    <div class="actions">
+      <button class="btn gold" id="toExam" type="button">Take the assessment</button>
+      <button class="btn ghost" data-goto="1" type="button">Back</button>
+    </div>
+  </section>
+
+  <!-- ============ III. ASSESSMENT ============ -->
+  <section class="panel" id="s3" hidden>
+    <div class="eyebrow">Section III</div>
+    <h2>Assessment</h2>
+    <p class="lesson">Sixteen questions. The passing standard is 80%; 90% or above is awarded with honors. Answer every question, then submit. The questions and their answers are placed in a different order every time.</p>
+    <div class="lock" id="lock" hidden>
+      <h3>Return to the Reading First</h3>
+      <p>The assessment was not passed. Go back through the reading, then come back. The assessment reopens in</p>
+      <div class="clock" id="lockClock">—</div>
+      <p class="lock-note" id="lockNote"></p>
+    </div>
+    <form id="examForm"></form>
+    <p class="warn" id="warn" hidden>Every question needs an answer before you submit.</p>
+    <div class="actions">
+      <button class="btn gold" id="submitExam" type="button">Submit assessment</button>
+      <button class="btn ghost" data-goto="2" type="button">Return to reading</button>
+    </div>
+  </section>
+
+  <!-- ============ IV. RESULTS ============ -->
+  <section class="panel" id="s4" hidden>
+    <div class="eyebrow">Section IV</div>
+    <h2>Assessment Results</h2>
+    <div class="result">
+      <div class="pct" id="pct"></div>
+      <div class="sub" id="sub"></div>
+      <div class="verdict" id="verdict"></div>
+      <p class="msg" id="msg"></p>
+      <div class="bars" id="bars"></div>
+      <div class="analysis" id="analysis"></div>
+    </div>
+
+    <div id="certWrap"></div>
+
+    <h3 id="reviewHead" style="margin-top:2.5rem">Answer Review</h3>
+    <div id="review"></div>
+
+    <div class="actions no-print">
+      <button class="btn" id="printCert" type="button">Print or save certificate</button>
+      <button class="btn ghost" id="retake" type="button">Retake the assessment</button>
+      <a class="btn ghost" href="index.html">Home</a>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="school.js?v=6"></script>
+<script>
+const COURSE = {
+  title: "One Blood, One Body: Keeping Race War Out of the Church",
+  assessment: "One Blood, One Body: Keeping Race War Out of the Church",
+  pass: 80, honors: 90
+};
+
+// Topics used for the score breakdown.
+const T = {"EN":"The enemy's strategy","OB":"One blood, one body","SB":"The scoreboard spirit","HJ":"History and justice","RC":"Reconciliation","PR":"The church's protocol"};
+
+const QUESTIONS = [
+ {"t":"EN","q":"What did the Lord Jesus Christ say becomes of a house that is divided against itself?","o":["It is purified by the conflict","It cannot stand","It grows stronger on both sides","It is spared by its enemies"],"a":1,"v":"Mark 3:25","vt":"And if a house be divided against itself, that house cannot stand.","l":1},
+ {"t":"EN","q":"According to Ephesians, against whom does the believer actually wrestle?","o":["Against flesh and blood, meaning the people who wrong us","Against the government alone","Against principalities, powers, and spiritual wickedness in high places, not flesh and blood","Against no one, since all conflict is sin"],"a":2,"v":"Ephesians 6:12","vt":"For we wrestle not against flesh and blood, but against principalities, against powers, against the rulers of the darkness of this world, against spiritual wickedness in high places.","l":1},
+ {"t":"EN","q":"Why, according to the Lord Jesus Christ's prayer in John 17, does the unity of believers matter to the world?","o":["So that the Church can gain political influence","That the world may believe the Father sent the Son","So that church buildings can be shared","It does not matter to the world at all"],"a":1,"v":"John 17:21","vt":"That they all may be one; as thou, Father, art in me, and I in thee, that they also may be one in us: that the world may believe that thou hast sent me.","l":1},
+ {"t":"OB","q":"Of what did God make all nations of men, according to Paul at Athens?","o":["Of several bloods, ranked by His design","Of one blood","Of the dust of their own lands","Of the nations that were first in the earth"],"a":1,"v":"Acts 17:26","vt":"And hath made of one blood all nations of men for to dwell on all the face of the earth, and hath determined the times before appointed, and the bounds of their habitation.","l":2},
+ {"t":"OB","q":"What did God do when Miriam and Aaron spoke against Moses because of his Ethiopian wife?","o":["He commanded Moses to send the woman away","He said nothing, since it was a family matter","He struck Miriam with leprosy, white as snow, and she was shut out of the camp seven days","He removed Moses from leadership"],"a":2,"v":"Numbers 12:10","vt":"And the cloud departed from off the tabernacle; and, behold, Miriam became leprous, white as snow: and Aaron looked upon Miriam, and, behold, she was leprous.","l":2},
+ {"t":"OB","q":"What did Peter conclude at the house of Cornelius?","o":["That Gentiles could be saved only by first becoming Jews","That God is no respecter of persons, but in every nation he that feareth Him and worketh righteousness is accepted","That the Gospel was for Israel alone","That Cornelius was an exception to the rule"],"a":1,"v":"Acts 10:34-35","vt":"Of a truth I perceive that God is no respecter of persons: But in every nation he that feareth him, and worketh righteousness, is accepted with him.","l":2},
+ {"t":"OB","q":"According to James, what is a believer guilty of if he shows respect of persons?","o":["Poor manners only","Sin, and he is convinced of the law as a transgressor","Nothing, if his intentions are good","A matter between him and his conscience"],"a":1,"v":"James 2:9","vt":"But if ye have respect to persons, ye commit sin, and are convinced of the law as transgressors.","l":2},
+ {"t":"SB","q":"What does God's law say about favouring a poor man in his cause?","o":["It is commanded, to balance the advantages of the rich","It is forbidden, just as honouring the person of the mighty is forbidden","It is permitted when the poor man is of one's own people","The law does not address it"],"a":1,"v":"Exodus 23:3","vt":"Neither shalt thou countenance a poor man in his cause.","l":3},
+ {"t":"SB","q":"By how many witnesses does Scripture say a matter is to be established?","o":["One credible witness","Two or three witnesses","A majority of the congregation","A single recorded video"],"a":1,"v":"Deuteronomy 19:15","vt":"One witness shall not rise up against a man for any iniquity, or for any sin, in any sin that he sinneth: at the mouth of two witnesses, or at the mouth of three witnesses, shall the matter be established.","l":3},
+ {"t":"SB","q":"How did the apostles answer the murmuring of the Grecians that their widows were neglected?","o":["They told the Grecians the complaint was imagined","They separated the Grecians into their own church","They heard it, appointed seven men over the distribution, and gave the neglected party a hand in the fixing","They stopped the daily ministration altogether"],"a":2,"v":"Acts 6:3","vt":"Wherefore, brethren, look ye out among you seven men of honest report, full of the Holy Ghost and wisdom, whom we may appoint over this business.","l":3},
+ {"t":"HJ","q":"What does Ezekiel 18 teach about the guilt of a son for his father's sins?","o":["The son bears the father's iniquity to the third and fourth generation","The son shall not bear the iniquity of the father; the soul that sinneth, it shall die","The son is guilty until he makes restitution","The son's guilt depends on his nation"],"a":1,"v":"Ezekiel 18:20","vt":"The soul that sinneth, it shall die. The son shall not bear the iniquity of the father, neither shall the father bear the iniquity of the son.","l":4},
+ {"t":"HJ","q":"According to Romans 12, what is the believer to do instead of avenging himself?","o":["Take the matter to the civil courts in every case","Give place unto wrath, for vengeance belongs to the Lord, who will repay","Forget that the wrong occurred","Avenge himself only when the wrong is severe"],"a":1,"v":"Romans 12:19","vt":"Dearly beloved, avenge not yourselves, but rather give place unto wrath: for it is written, Vengeance is mine; I will repay, saith the Lord.","l":4},
+ {"t":"RC","q":"What does Hebrews say the blood of the Lord Jesus Christ speaks, compared with the blood of Abel?","o":["The same thing: a cry for vengeance","Better things than that of Abel","Nothing; it is silent","A cry for the destruction of the nations"],"a":1,"v":"Hebrews 12:24","vt":"And to Jesus the mediator of the new covenant, and to the blood of sprinkling, that speaketh better things than that of Abel.","l":5},
+ {"t":"RC","q":"According to Ephesians 2, what did the Lord Jesus Christ do to the enmity between the peoples?","o":["He negotiated it down to a truce","He slew it by the cross, making of twain one new man","He left it in place for the Church to manage","He transferred it to the Gentiles"],"a":1,"v":"Ephesians 2:15-16","vt":"...for to make in himself of twain one new man, so making peace; And that he might reconcile both unto God in one body by the cross, having slain the enmity thereby.","l":5},
+ {"t":"PR","q":"What does Proverbs say happens to strife where there is no talebearer?","o":["It continues on its own","It ceases, as a fire goes out where there is no wood","It moves to another house","It grows quietly"],"a":1,"v":"Proverbs 26:20","vt":"Where no wood is, there the fire goeth out: so where there is no talebearer, the strife ceaseth.","l":6},
+ {"t":"PR","q":"Where does Psalm 133 say the LORD commanded the blessing?","o":["Where the congregation is largest","Where brethren dwell together in unity","Where the offering is greatest","Where the doctrine is most strictly kept"],"a":1,"v":"Psalm 133:1, 3","vt":"Behold, how good and how pleasant it is for brethren to dwell together in unity!... for there the LORD commanded the blessing, even life for evermore.","l":6},
+];
+
+const LEVEL_LABEL = {Pastor:"Pastoral"};
+const LESSONS = ["The Hour We Are In","One Blood: What God Says About Race","The Scoreboard Spirit","History Told Honestly, Without Hatred","The Blood That Speaks Better Things","The Church's Protocol: When It Comes Through the Door"];
+const $ = s => document.querySelector(s);
+const panels = ["s1","s2","s3","s4"];
+let student = { name:"", level:"Disciple" };
+
+$("#progress").addEventListener("click",e=>{const li=e.target.closest("li"); if(!li) return; const i=[...$("#progress").children].indexOf(li); if(li.classList.contains("done")) goto(i+1);});
+function goto(n){
+  panels.forEach((id,i)=>{ $("#"+id).hidden = (i!==n-1); });
+  [...$("#progress").children].forEach((li,i)=>{
+    li.classList.toggle("active", i===n-1);
+    li.classList.toggle("done", i<n-1);
+  });
+  window.scrollTo({top:0, behavior:"instant"});
+}
+document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>goto(+b.dataset.goto)));
+
+function begin(e){
+  if(e) e.preventDefault();
+  const name = $("#studentName").value.trim();
+  if(!name){ $("#nameWarn").hidden=false; $("#studentName").focus(); return; }
+  $("#nameWarn").hidden=true;
+  student.name = name;
+  student.level = $("#studentLevel").value;
+  goto(2);
+}
+$("#beginBtn").addEventListener("click",begin);
+$("#enrollForm").addEventListener("submit",begin);
+$("#toExam").addEventListener("click",async()=>{ goto(3); if(await examGate()) buildExam(); });
+
+
+// ---- Student records: sign-in, server-kept waiting period, shuffled questions ----
+const SLUG = location.pathname.split("/").pop().replace(/\.html$/,"");
+const WAITS = [15, 60, 240, 1440];
+function fmt(ms){ const t=Math.max(0,Math.ceil(ms/1000)); const h=Math.floor(t/3600), m=Math.floor(t%3600/60), s=t%60; return (h?h+"h ":"")+String(m).padStart(2,"0")+"m "+String(s).padStart(2,"0")+"s"; }
+let lockTimer=null;
+function showLock(kind, until, fails){
+  clearInterval(lockTimer);
+  const locked = kind!=="ok";
+  $("#lock").hidden=!locked; $("#examForm").hidden=locked; $("#submitExam").hidden=locked; $("#warn").hidden=true;
+  if(!locked) return true;
+  const h=$("#lock h3"), p=$("#lock p"), clock=$("#lockClock"), note=$("#lockNote");
+  if(kind==="signin"){
+    h.textContent="Sign in to take the assessment"; p.innerHTML='Your results and your certificate are recorded in your student profile. <a href="account.html">Sign in or create your account</a>, then return here and continue from the reading.'; clock.textContent=""; note.textContent="";
+  } else {
+    h.textContent="Return to the reading first"; p.textContent="The assessment was not passed. Go back through the reading, then come back. The assessment reopens in";
+    const nextMins=WAITS[Math.min(fails||1,WAITS.length-1)];
+    note.textContent=`Attempt ${fails} was not passed. Each further attempt that is not passed adds a longer waiting period (the next would be ${nextMins>=60?nextMins/60+" hour"+(nextMins>=120?"s":""):nextMins+" minutes"}).`;
+    const end=new Date(until).getTime();
+    const tick=()=>{ const l=end-Date.now(); clock.textContent=fmt(l); if(l<=0){ clearInterval(lockTimer); examGate().then(ok=>{ if(ok) buildExam(); }); } };
+    tick(); lockTimer=setInterval(tick,1000);
+  }
+  return false;
+}
+async function examGate(){
+  const u = await School.user();
+  if(!u) return showLock("signin");
+  const {data,error} = await School.sb.rpc("exam_gate",{p_course:SLUG});
+  if(error){ alert("Could not reach the student records: "+error.message); return false; }
+  if(data.allowed) return showLock("ok");
+  if(data.reason==="signin") return showLock("signin");
+  return showLock("locked", data.until, data.fails);
+}
+let lastResult=null;
+async function recordResult(correct, total){
+  const {data,error} = await School.sb.rpc("submit_exam",{p_course:SLUG,p_correct:correct,p_total:total,p_pass:COURSE.pass,p_name:student.name,p_level:student.level});
+  if(error){ alert("Your result could not be recorded: "+error.message); return null; }
+  lastResult=data; return data;
+}
+async function fillFromProfile(){
+  const p = await School.profile();
+  if(p){ if(p.name && !$("#studentName").value) $("#studentName").value=p.name; if(p.diploma && $("#studentLevel").querySelector(`option[value="${p.diploma}"]`)) $("#studentLevel").value=p.diploma; }
+}
+fillFromProfile();
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+let EXAM=[];
+function makeExam(){
+  EXAM = shuffle(QUESTIONS.map(q=>{
+    const idx=shuffle(q.o.map((_,j)=>j));
+    return Object.assign({}, q, { o: idx.map(j=>q.o[j]), a: idx.indexOf(q.a) });
+  }));
+}
+
+function buildExam(){
+  makeExam();
+  const f = $("#examForm"); f.innerHTML="";
+  EXAM.forEach((qu,i)=>{
+    const d = document.createElement("div"); d.className="q";
+    d.innerHTML = `<div class="label">Question ${i+1}</div><p class="prompt">${qu.q}</p>
+      <div class="opts">${qu.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"><span>${o}</span></label>`).join("")}</div>`;
+    f.appendChild(d);
+  });
+}
+
+$("#submitExam").addEventListener("click",()=>{
+  const answers = EXAM.map((_,i)=>{ const c=document.querySelector(`input[name=q${i}]:checked`); return c? +c.value : null; });
+  if(answers.includes(null)){ $("#warn").hidden=false; return; }
+  $("#warn").hidden=true;
+  const correct = answers.filter((a,i)=>a===EXAM[i].a).length;
+  recordResult(correct, EXAM.length).then(r=>{ if(r && r.accepted===false){ goto(3); showLock("locked", r.until, r.fails); return; } showResults(answers); goto(4); });
+});
+
+function showResults(answers){
+  const correct = answers.filter((a,i)=>a===EXAM[i].a).length;
+  const pct = Math.round(correct/EXAM.length*100);
+  const passed = pct>=COURSE.pass, honors = pct>=COURSE.honors;
+  $("#pct").textContent = pct+"%";
+  $("#sub").textContent = `${correct} of ${EXAM.length} questions answered correctly`;
+  $("#verdict").textContent = passed ? (honors?"With Honors — Assessment Passed":"Assessment Passed") : "Assessment Not Yet Passed";
+  $("#msg").textContent = passed
+    ? `Congratulations, ${student.name}. You have met the School's standard of ${COURSE.pass}%. Your formal Certificate of Completion is awarded below.`
+    : `${student.name}, the School's standard is ${COURSE.pass}%. Review the topics marked below, return to the reading, and take the assessment again.`;
+
+  // Breakdown by topic
+  const by = {};
+  EXAM.forEach((q,i)=>{ by[q.t] ??= {c:0,n:0}; by[q.t].n++; if(answers[i]===q.a) by[q.t].c++; });
+  $("#bars").innerHTML = Object.entries(by).map(([k,v])=>`
+    <div class="bar"><span>${T[k]}</span><i><b style="width:${v.c/v.n*100}%"></b></i><span>${v.c} / ${v.n}</span></div>`).join("");
+
+  // Analysis
+  const weak = Object.entries(by).filter(([,v])=>v.c<v.n).sort((a,b)=>(a[1].c/a[1].n)-(b[1].c/b[1].n));
+  const strong = Object.entries(by).filter(([,v])=>v.c===v.n).map(([k])=>T[k]);
+  let an = "";
+  if(strong.length) an += `<p>Full marks in ${strong.join(", ")}.</p>`;
+  if(weak.length) {const names=weak.map(([k])=>T[k]); const list=names.length>1?names.slice(0,-1).join(", ")+" and "+names.at(-1):names[0];
+   an += `<p>Return to the reading on <strong>${list}</strong>, where ${weak.length===1?"a question was":"questions were"} missed.</p>`;}
+  else an += `<p>Every topic was answered perfectly.</p>`;
+  $("#analysis").innerHTML = an;
+
+  // Certificate
+  const date = new Date().toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+  $("#certWrap").innerHTML = passed ? `
+    <div class="certwrap" id="cert"><div class="cert">
+      <div class="abs school1">The School</div>
+      <div class="abs school2">of The Prophets</div>
+      <div class="abs cname">${student.name}</div>
+      <div class="abs ct-course">${COURSE.title}</div>
+      <div class="abs ct-unit">${LEVEL_LABEL[student.level]||student.level} level &middot; ${COURSE.assessment}</div>
+      <div class="abs ct-body">attaining a ${honors?"meritorious":"passing"} score of <strong>${pct}%</strong> (${correct} of ${EXAM.length}), and having thereby demonstrated diligent study of the Scriptures and a thorough comprehension of the appointed reading.</div>
+      <div class="abs col"><h4>Score summary</h4><div>Total Score:</div><div class="big">${pct}%</div><div>Passing Mark: ${COURSE.pass}%</div><div>Honors Mark: ${COURSE.honors}%</div><div style="margin-top:.8cqw">Grade: <strong>${honors?"With Honors":"Pass"}</strong></div><div>Status: <span class="st">PASSED</span></div></div>
+      <div class="abs col r"><h4>Assessment summary</h4>${Object.entries(by).map(([k,v])=>`<div class="row"><span>${T[k]}</span><span>${v.c} / ${v.n}</span></div>`).join("")}<div class="row tot"><span>Total Questions:</span><span>${EXAM.length}</span></div><div class="row"><span>Correct Answers:</span><span>${correct}</span></div><div class="row"><span>Accuracy:</span><span>${pct}%</span></div></div>
+      <div class="abs sig">Robert P. Smith, Sr.</div><div class="abs lab">Bishop Robert P. Smith, Sr.</div>
+      <div class="abs sig r">${date}</div><div class="abs lab r">Date</div>
+    </div></div>` : "";
+  $("#printCert").hidden = !passed;
+
+  // Review
+  $("#review").innerHTML = EXAM.map((q,i)=>{
+    const ok = answers[i]===q.a;
+    return `<div class="q"><div class="label">Question ${i+1} <span class="tag ${ok?"ok":"no"}">${ok?"Correct":"Incorrect"}</span></div>
+      <p class="prompt">${q.q}</p>
+      <div class="opts">${q.o.map((o,j)=>`<label class="${j===q.a?"correct":(j===answers[i]?"wrong":"")}"><span>${o}</span></label>`).join("")}</div>
+      <p class="proof"><span class="pv">“${q.vt}”</span> <span class="pr">— ${q.v}</span></p>
+      <p class="rev">Review: Lesson ${q.l}, ${LESSONS[q.l-1]}</p></div>`;
+  }).join("");
+}
+
+
+// Ungraded check questions after each lesson
+const CHECKS = [{"q":"According to the lesson, why does the enemy work to divide the Church along lines of race?","o":["Because racial groups cannot truly worship together","Because he cannot defeat the Church head on, so he sets the household against itself","Because division helps the Church grow faster","Because the Church has no teaching on the subject"],"a":1,"e":"The gates of hell cannot prevail against the Church, so the enemy comes inside and lets a divided house fall on its own."},{"q":"Whom did Noah actually curse in Genesis 9, and why does that matter?","o":["Ham, which is why his descendants were made to serve","Canaan, Ham's son, whose people Israel later drove out; the curse was never about Africa or skin","All of Noah's sons equally","Nobody; the passage contains no curse"],"a":1,"e":"The text says 'Cursed be Canaan.' The so-called curse of Ham was a misuse of Scripture by men who wanted a reason to own other men."},{"q":"When people told the Lord Jesus Christ about the Galilaeans Pilate had killed, what did He do with the story?","o":["He condemned Pilate and called for a protest","He said the Galilaeans deserved it","He refused to take a side and turned both that death and the tower of Siloam into a call for all to repent","He changed the subject to the temple tax"],"a":2,"e":"'Except ye repent, ye shall all likewise perish.' He would not let the dead be used as a weapon; He used them as a summons."},{"q":"How does the lesson say a Christian should hold the real, documented wrongs of history?","o":["Deny them, since bringing them up only causes division","Hold every living member of the offending group responsible until the debt is paid","Tell the truth about them, do justice where he can, and leave vengeance to God, without counting any living person guilty by his skin","Mention them only in private conversation"],"a":2,"e":"Honest history is repentance; but the son shall not bear the iniquity of the father, and vengeance belongs to the Lord."},{"q":"Why did Jonah flee from preaching to Nineveh, and what does his story warn the Church about?","o":["He feared the city would kill him; the warning is to be careful","He feared God would forgive the people who had wronged his nation; the warning is that a grievance can become dearer to us than God's mercy","He did not know the way; the warning is to study geography","He was too busy with Israel; the warning is to set priorities"],"a":1,"e":"'It displeased Jonah exceedingly' that Nineveh was spared. A prophet of the true God sat outside the city hoping to watch it burn."},{"q":"What did Paul call it when Peter stopped eating with the Gentile believers at Antioch?","o":["A reasonable precaution to keep peace with Jerusalem","A private matter not worth raising","Not walking uprightly according to the truth of the Gospel, and he corrected him publicly","A cultural preference Paul chose to respect"],"a":2,"e":"Separation at the table along lines of blood is treated in Scripture as a denial of the Gospel, not a matter of manners."}];
+document.querySelectorAll(".check").forEach((el,idx)=>{
+  const c = CHECKS[idx]; if(!c) return;
+  el.innerHTML = `<div class="ct">Check your understanding</div><p class="cq">${c.q}</p>
+    <div class="co">${c.o.map((o,j)=>`<button type="button" data-i="${j}">${o}</button>`).join("")}</div>
+    <p class="cf" hidden></p>`;
+  const fb = el.querySelector(".cf");
+  el.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+    el.querySelectorAll("button").forEach(x=>x.classList.remove("ok","no"));
+    const i=+b.dataset.i;
+    b.classList.add(i===c.a?"ok":"no");
+    if(i!==c.a) el.querySelector(`button[data-i="${c.a}"]`).classList.add("ok");
+    fb.textContent = (i===c.a?"Correct. ":"Not quite. ") + c.e;
+    fb.hidden=false;
+  }));
+});
+
+$("#printCert").addEventListener("click",()=>window.print());
+$("#retake").addEventListener("click",async()=>{ goto(3); if(await examGate()) buildExam(); });
+</script>
+</body>
+</html>
