@@ -147,6 +147,15 @@
   function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function fmtDate(d){ return d? new Date(d).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):''; }
 
-  window.School = { sb, COURSES, DIPLOMAS, MASTERY, MASTERY_MAX, ROLES, PEOPLE_LEVELS, peopleLevelName, canAddPeople, PRACTICAL_PAGE, PRACTICAL_PARTS, PRACTICAL_NAMES, PRACTICAL_ACTIVITIES, PLANS, ADMIN_EMAIL, requirements, activityParts, masteryTitle, user, profile, authorizedPeople, isAuthorized, pendingForMe, activityName, isAdminUser, mountWidget, escapeHtml, fmtDate };
+  // Time spent on a course page: 30-second ticks while the page is visible; exam time counted separately.
+  function track(slug){
+    if(!slug) return; let acc=0, last=Date.now();
+    const phase=()=>{ const ex=document.getElementById("s3"); return (ex && !ex.hidden) ? "exam" : "reading"; };
+    const send=async(sec)=>{ try{ const u=await user(); if(!u) return; await sb.rpc("course_tick",{p_course:slug,p_phase:phase(),p_seconds:sec}); }catch(e){} };
+    setInterval(()=>{ const now=Date.now(); if(document.visibilityState==="visible") acc+=Math.min(now-last,35000)/1000; last=now; if(acc>=30){ const n=Math.round(acc); acc=0; send(n); } },5000);
+    document.addEventListener("visibilitychange",()=>{ if(document.visibilityState!=="visible" && acc>=5){ const n=Math.round(acc); acc=0; send(n); } });
+  }
+  if(document.getElementById("examForm")) track(location.pathname.split("/").pop().replace(/\.html$/,""));
+  window.School = { track, sb, COURSES, DIPLOMAS, MASTERY, MASTERY_MAX, ROLES, PEOPLE_LEVELS, peopleLevelName, canAddPeople, PRACTICAL_PAGE, PRACTICAL_PARTS, PRACTICAL_NAMES, PRACTICAL_ACTIVITIES, PLANS, ADMIN_EMAIL, requirements, activityParts, masteryTitle, user, profile, authorizedPeople, isAuthorized, pendingForMe, activityName, isAdminUser, mountWidget, escapeHtml, fmtDate };
   document.addEventListener('DOMContentLoaded', mountWidget);
 })();

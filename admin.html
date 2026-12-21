@@ -89,7 +89,7 @@
 </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="school.js?v=8"></script>
+<script src="school.js?v=9"></script>
 <script>
 document.querySelectorAll('input[type=password]').forEach(i=>{ const w=document.createElement('div'); w.className='pw'; i.parentNode.insertBefore(w,i); w.appendChild(i); const b=document.createElement('button'); b.type='button'; b.textContent='Show'; b.setAttribute('aria-label','Show password'); b.onclick=()=>{ const s=i.type==='password'; i.type=s?'text':'password'; b.textContent=s?'Hide':'Show'; }; w.appendChild(b); });
 const S=window.School, sb=S.sb, $=s=>document.querySelector(s), esc=S.escapeHtml;
@@ -103,16 +103,17 @@ async function start(){
   if(!u){ $('#gate').hidden=false; $('#board').hidden=true; $('#pendingPanel').hidden=true; $('#authPanel').hidden=true; return; }
   if(!S.isAdminUser(u)){ $('#gate').hidden=false; $('#board').hidden=true; $('#m').textContent='This page is for the Bishop only. You are signed in as '+u.email+'.'; return; }
   $('#gate').hidden=true; $('#board').hidden=false; $('#navOut').hidden=false;
-  const [st,ap,cp,rp,pr,at,au]=await Promise.all([
+  const [st,ap,cp,rp,pr,at,au,ct]=await Promise.all([
     sb.rpc('admin_students'), sb.from('approvals').select('*'), sb.from('course_progress').select('*'),
     sb.from('reading_progress').select('*'), sb.from('practical_requests').select('*').order('requested_at'), sb.from('exam_attempts').select('*').order('taken_at'),
-    sb.from('authorized').select('*')
+    sb.from('authorized').select('*'), sb.from('course_time').select('*')
   ]);
-  DATA={students:st.data||[],ap:ap.data||[],cp:cp.data||[],rp:rp.data||[],pr:pr.data||[],at:at.data||[],au:au.data||[]};
+  DATA={students:st.data||[],ap:ap.data||[],cp:cp.data||[],rp:rp.data||[],pr:pr.data||[],at:at.data||[],au:au.data||[],ct:ct.data||[]};
   $('#pendingPanel').hidden=false; $('#authPanel').hidden=false;
   if(st.error) $('#list').innerHTML='<p class="msg">'+esc(st.error.message)+'</p>';
   draw();
 }
+function hm(sec){ sec=sec||0; const h=Math.floor(sec/3600), m=Math.round(sec%3600/60); return h?h+"h "+m+"m":m+"m"; }
 function stt(c,t){return `<span class="st ${c}">${t}</span>`;}
 function approveBtn(uid,item,label,extra){
   const a=DATA.ap.find(x=>x.user_id===uid&&x.item===item&&x.approved);
@@ -137,9 +138,12 @@ function draw(){
     const rp=DATA.rp.find(x=>x.user_id===uid&&x.plan===s.plan); const readDone=(rp&&rp.done||[]).filter(n=>n>=1&&n<=plan.total).length;
     const courses=req.courses.map(slug=>{ const c=S.COURSES[slug]; const cp=DATA.cp.find(x=>x.user_id===uid&&x.course===slug);
       const att=DATA.at.filter(x=>x.user_id===uid&&x.course===slug);
-      let status=!c.built?stt('none','Coming soon'):cp&&cp.status==='passed'?stt('passed',`Passed ${cp.best_score}%`):cp?stt('reading',`In progress · best ${cp.best_score}% · ${cp.fails} failed`):stt('none','Not started');
+      const tm=DATA.ct.find(x=>x.user_id===uid&&x.course===slug);
+      let status=!c.built?stt('none','Coming soon'):cp&&cp.status==='passed'?stt('passed',`Passed ${cp.best_score}%`):cp&&cp.attempts>0?stt('none',`Not passed · ${cp.best_score}%`):cp?stt('reading','In progress'):tm?stt('reading','Reading'):stt('none','Not started');
       const hist=att.length?`<div class="note">${att.map(a=>`${a.score}%${a.passed?' ✓':''} ${new Date(a.taken_at).toLocaleDateString()}`).join(' · ')}</div>`:'';
-      return `<tr><td>${esc(c.title)}</td><td>${status}${hist}</td><td>${(cp&&cp.status==='passed')||DATA.ap.find(x=>x.user_id===uid&&x.item==='course:'+slug)?approveBtn(uid,'course:'+slug):''}</td></tr>`; }).join('');
+      const time=tm?`<div class="note" title="Time with the page open and visible">Time: reading ${hm(tm.reading_seconds)} · assessment ${hm(tm.exam_seconds)}${tm.reading_seconds<1200&&cp&&cp.attempts>0?' <strong style="color:var(--red,#8C2F39)">· under 20 minutes of reading</strong>':''}</div>`:'';
+      const retake=(cp&&cp.attempts>0&&c.built)?(DATA.ap.find(x=>x.user_id===uid&&x.item==='retake:'+slug&&x.approved)?`<div>${stt('requested','Retake authorized')} <button class="btn ghost" data-un="${uid}|retake:${slug}">Undo</button></div>`:`<div><button class="btn ghost" data-ok="${uid}|retake:${slug}">Authorize retake</button></div>`):'';
+      return `<tr><td>${esc(c.title)}</td><td>${status}${hist}${time}</td><td>${(cp&&cp.status==='passed')||DATA.ap.find(x=>x.user_id===uid&&x.item==='course:'+slug)?approveBtn(uid,'course:'+slug):''}${retake}</td></tr>`; }).join('');
     const practical=req.practical.map(pr=>{ const level=pr.level, acts=S.PRACTICAL_ACTIVITIES[level]||[];
       const rows=[`<tr><td colspan="${pr.parts.length+1}"><strong>${esc(S.COURSES[S.PRACTICAL_PAGE[level]].title)}</strong> <span class="note">to level ${pr.mastery} of mastery · ${pr.parts.map(n=>n+' '+S.MASTERY[n].stage.toLowerCase()).join(' · ')}</span></td></tr>`];
       acts.forEach(act=>{ const [slug,name]=act; const parts=S.activityParts(act,pr);

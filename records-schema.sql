@@ -371,3 +371,85 @@ alter table public.profiles
   add column if not exists hoped_diploma text not null default '',
   add column if not exists about text not null default '',
   add column if not exists enrolled_at timestamptz;
+
+-- One attempt per assessment, and time spent in each course (December 2026) --------------
+-- Run this block once in the Supabase SQL editor. A student may take a course assessment once;
+-- any further attempt, passed or not, needs the Bishop's authorization (an approval 'retake:<course>'),
+-- which is used up by the next attempt. The waiting periods are no longer used.
+create table if not exists public.course_time (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  course text not null,
+  reading_seconds integer not null default 0,
+  exam_seconds integer not null default 0,
+  first_at timestamptz not null default now(),
+  last_at timestamptz not null default now(),
+  primary key (user_id, course)
+);
+alter table public.course_time enable row level security;
+drop policy if exists "own time read" on public.course_time;
+create policy "own time read" on public.course_time for select using (auth.uid() = user_id or public.is_admin());
+
+create or replace function public.course_tick(p_course text, p_phase text, p_seconds integer)
+returns void language plpgsql security definer set search_path = public as $$
+declare s integer := least(greatest(coalesce(p_seconds,0),0), 120);
+begin
+  if auth.uid() is null then return; end if;
+  insert into public.course_time (user_id, course, reading_seconds, exam_seconds)
+  values (auth.uid(), p_course, case when p_phase = 'exam' then 0 else s end, case when p_phase = 'exam' then s else 0 end)
+  on conflict (user_id, course) do update set
+    reading_seconds = public.course_time.reading_seconds + (case when p_phase = 'exam' then 0 else s end),
+    exam_seconds = public.course_time.exam_seconds + (case when p_phase = 'exam' then s else 0 end),
+    last_at = now();
+end $$;
+grant execute on function public.course_tick(text,text,integer) to authenticated;
+
+create or replace function public.retake_authorized(p_course text) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.approvals where user_id = auth.uid() and item = 'retake:' || p_course and approved);
+$$;
+
+create or replace function public.exam_gate(p_course text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare r public.course_progress;
+begin
+  if auth.uid() is null then return jsonb_build_object('allowed', false, 'reason', 'signin'); end if;
+  select * into r from public.course_progress where user_id = auth.uid() and course = p_course;
+  if r.user_id is null or r.attempts = 0 then return jsonb_build_object('allowed', true, 'fails', 0); end if;
+  if public.retake_authorized(p_course) then
+    return jsonb_build_object('allowed', true, 'fails', r.fails, 'status', r.status, 'best', r.best_score, 'authorized', true);
+  end if;
+  return jsonb_build_object('allowed', false, 'reason', 'authorize', 'status', r.status, 'best', r.best_score,
+    'attempts', r.attempts, 'last', r.last_attempt_at);
+end $$;
+
+create or replace function public.submit_exam(p_course text, p_correct integer, p_total integer, p_pass integer, p_name text, p_level text)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare r public.course_progress; pct integer; ok boolean;
+begin
+  if auth.uid() is null then raise exception 'sign in first'; end if;
+  select * into r from public.course_progress where user_id = auth.uid() and course = p_course;
+  if r.user_id is not null and r.attempts > 0 and not public.retake_authorized(p_course) then
+    return jsonb_build_object('accepted', false, 'reason', 'authorize', 'best', r.best_score, 'attempts', r.attempts);
+  end if;
+  pct := round(p_correct::numeric / greatest(p_total,1) * 100);
+  ok := pct >= p_pass;
+  insert into public.exam_attempts (user_id, course, score, correct, total, passed)
+  values (auth.uid(), p_course, pct, p_correct, p_total, ok);
+  if r.user_id is null then
+    insert into public.course_progress (user_id, course, status, best_score, attempts, fails, last_attempt_at, student_name, level)
+    values (auth.uid(), p_course, 'reading', 0, 0, 0, now(), p_name, p_level);
+  end if;
+  -- the authorization is used by this attempt
+  delete from public.approvals where user_id = auth.uid() and item = 'retake:' || p_course;
+  if ok then
+    update public.course_progress set status = 'passed', best_score = greatest(best_score, pct), attempts = attempts + 1,
+      lock_until = null, passed_at = coalesce(passed_at, now()), last_attempt_at = now(), student_name = p_name, level = p_level
+      where user_id = auth.uid() and course = p_course;
+    return jsonb_build_object('accepted', true, 'passed', true, 'score', pct);
+  else
+    update public.course_progress set best_score = greatest(best_score, pct), attempts = attempts + 1, fails = fails + 1,
+      lock_until = null, last_attempt_at = now(), student_name = p_name, level = p_level
+      where user_id = auth.uid() and course = p_course;
+    return jsonb_build_object('accepted', true, 'passed', false, 'score', pct, 'reason', 'authorize');
+  end if;
+end $$;

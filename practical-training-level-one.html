@@ -352,7 +352,7 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="school.js?v=6"></script>
+<script src="school.js?v=9"></script>
 <script>
 const COURSE = {
   title: "Practical Training, Level One",
@@ -430,7 +430,12 @@ function showLock(kind, until, fails){
   $("#lock").hidden=!locked; $("#examForm").hidden=locked; $("#submitExam").hidden=locked; $("#warn").hidden=true;
   if(!locked) return true;
   const h=$("#lock h3"), p=$("#lock p"), clock=$("#lockClock"), note=$("#lockNote");
-  if(kind==="signin"){
+  if(kind==="authorize"){
+    const d=until||{}; const taken=d.attempts||1; const sc=(d.best!=null)?d.best+"%":"";
+    h.textContent=d.status==="passed"?"This assessment has been passed":"This assessment has been taken";
+    p.textContent=(d.status==="passed"?"Your passing score of "+sc+" is recorded. ":"Your recorded score is "+sc+". ")+"Each assessment is taken once. A further attempt requires the authorization of Bishop Robert P. Smith, Sr.; when it is given, this page will open the assessment again.";
+    clock.textContent=""; note.textContent=taken>1?"Attempts taken: "+taken+".":"";
+  } else if(kind==="signin"){
     h.textContent="Sign in to take the assessment"; p.innerHTML='Your results and your certificate are recorded in your student profile. <a href="account.html">Sign in or create your account</a>, then return here and continue from the reading.'; clock.textContent=""; note.textContent="";
   } else {
     h.textContent="Return to the reading first"; p.textContent="The assessment was not passed. Go back through the reading, then come back. The assessment reopens in";
@@ -449,6 +454,7 @@ async function examGate(){
   if(error){ alert("Could not reach the student records: "+error.message); return false; }
   if(data.allowed) return showLock("ok");
   if(data.reason==="signin") return showLock("signin");
+  if(data.reason==="authorize") return showLock("authorize", data);
   return showLock("locked", data.until, data.fails);
 }
 let lastResult=null;
@@ -487,7 +493,7 @@ $("#submitExam").addEventListener("click",()=>{
   if(answers.includes(null)){ $("#warn").hidden=false; return; }
   $("#warn").hidden=true;
   const correct = answers.filter((a,i)=>a===EXAM[i].a).length;
-  recordResult(correct, EXAM.length).then(r=>{ if(r && r.accepted===false){ goto(3); showLock("locked", r.until, r.fails); return; } showResults(answers); goto(4); });
+  recordResult(correct, EXAM.length).then(r=>{ if(r && r.accepted===false){ goto(3); if(r.reason==="authorize") showLock("authorize", r); else showLock("locked", r.until, r.fails); return; } showResults(answers); goto(4); });
 });
 
 function showResults(answers){
@@ -566,6 +572,7 @@ document.querySelectorAll(".check").forEach((el,idx)=>{
 
 $("#printCert").addEventListener("click",()=>window.print());
 $("#retake").addEventListener("click",async()=>{ goto(3); if(await examGate()) buildExam(); });
+$("#retake").textContent="Assessment status";
 </script>
 </body>
 </html>
