@@ -22,6 +22,8 @@
     'practical-training-level-one':{title:'Practical Training Level One', built:true, practical:'level-one'},
     'practical-training-level-two':{title:'Practical Training Level Two', built:true, practical:'level-two'},
     'practical-training-level-three':{title:'Practical Training Level Three', built:true, practical:'level-three'},
+    'one-blood-one-body':{title:'One Blood, One Body', built:true},
+    'guitar':{title:'Guitar for Worship', built:true},
   };
   // mastery: the level of mastery (1–7, see MASTERY below) every activity of the diploma's practical training must reach
   const DIPLOMAS = {
@@ -30,6 +32,9 @@
     Pastor:    {courses:['old-testament','heresies','biblical-finances','practical-training-level-two'], practical:'level-two', mastery:7, requires:['Disciple']},
     Prophet:   {courses:['hearing-from-god'], practical:null, mastery:5, requires:['Pastor']},
     Bishop:    {courses:['practical-training-level-three'], practical:'level-three', mastery:7, requires:['Evangelist','Pastor']},
+    // The Minister path — a path beside the diplomas, for those called to serve the church in a ministry
+    'Minister of Music': {courses:['guitar'], practical:null, mastery:5, requires:['Disciple'], path:'Minister'},
+    'General Minister':  {courses:['one-blood-one-body'], practical:'level-one', mastery:5, requires:['Disciple'], path:'Minister'},
   };
   // The seven levels to mastery. Every activity of practical training is mastered level by level, in order,
   // and each level carries a title: Witness, then Disciple of the activity, then Minister of it, then Instructor of it.

@@ -244,6 +244,7 @@
     <nav aria-label="Sections">
       <ul id="menu">
         <li><a href="#diplomas">Diplomas</a></li>
+        <li><a href="#minister">Minister path</a></li>
         <li><a href="#courses">Courses</a></li>
         <li><a href="#exams">Examinations</a></li>
         <li><a href="#training">Practical training</a></li>
@@ -271,7 +272,7 @@
     </video>
     <h1>The School <em>of</em> The Prophets</h1>
     <div class="rule"></div>
-    <p>Study the Word, defend the faith, and be sent out. Five diplomas, earned through courses, examinations, and practical ministry under supervision.</p>
+    <p>Study the Word, defend the faith, and be sent out. Five diplomas and the Minister path, earned through courses, examinations, and practical ministry under supervision.</p>
     <div class="actions">
       <a class="btn" href="#enroll">Enroll now</a>
       <a class="btn ghost" href="#diplomas">See the diplomas</a>
@@ -352,6 +353,38 @@
   </div>
 </section>
 
+<section id="minister">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The Minister Path</h2>
+      <p>Beside the diplomas stands a second path, for those called to serve the church in a particular ministry. It begins from the Disciple diploma and is completed in the fifth level of mastery, Minister.</p>
+    </div>
+    <ol class="ladder">
+      <li>
+        <div>
+          <h3>Minister of Music</h3>
+          <p>Trained to lead the congregation in worship with skill and a right heart, beginning with the guitar.</p>
+          <div class="req">
+            <span>Disciple diploma</span>
+            <span><a href="guitar.html" style="color:var(--gold-soft)">Guitar for Worship</a></span>
+            <span>Music ministry practical training (coming soon)</span>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div>
+          <h3>General Minister</h3>
+          <p>Trained to serve wherever the church needs hands: helps, hospitality, counsel, and keeping the body at one table.</p>
+          <div class="req">
+            <span>Disciple diploma</span>
+            <span><a href="one-blood-one-body.html" style="color:var(--gold-soft)">One Blood, One Body</a></span>
+            <span><a href="practical-training-level-one.html" style="color:var(--gold-soft)">Practical training, level one, to Minister</a></span>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
 <section id="courses" class="on-paper">
   <div class="wrap">
     <div class="section-head">
@@ -376,6 +409,7 @@
       <article class="course open"><h3>Practical Training, Level Three</h3><p>The work of oversight: setting up a church, holding a miracle event, and ministering where the Church is persecuted.</p><p class="course-link"><a href="practical-training-level-three.html">Begin this course</a></p></article>
       <article class="course open"><h3>Martyrship</h3><p>The cost of discipleship: the witness of those who died for the faith, and what it means to count the cost today.</p><p class="course-link"><a href="martyrship.html">Begin this course</a></p></article>
       <article class="course open"><h3>One Blood, One Body</h3><p>Keeping race war out of the church: how the enemy uses race to divide, what Scripture says about one blood and one body, and how a church stands together when the nation around it is taking sides.</p><p class="course-link"><a href="one-blood-one-body.html">Begin this course</a></p></article>
+      <article class="course open"><h3>Guitar for Worship</h3><p>The guitar from the first chord to leading a song, taught by video, with an assessment at the end. For the Minister of Music.</p><p class="course-link"><a href="guitar.html">Begin this course</a></p></article>
     </div>
   </div>
 </section>
@@ -526,7 +560,7 @@ mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttr
 document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false');}));
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="school.js?v=8"></script>
+<script src="school.js?v=10"></script>
 <script>School.user().then(u=>{ const a=document.getElementById("navAccount"); a.textContent = u ? "My progress" : "Sign in";
   if(u){ const li=document.createElement("li"); const o=document.createElement("a"); o.href="#"; o.textContent="Sign out"; o.onclick=async e=>{ e.preventDefault(); await School.sb.auth.signOut(); location.reload(); }; li.appendChild(o); a.parentElement.after(li); } });</script>
 </body>
