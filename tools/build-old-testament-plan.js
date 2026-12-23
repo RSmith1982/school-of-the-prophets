@@ -95,7 +95,7 @@ function textFor(seg) {
   return out;
 }
 
-const lines = fs.readFileSync(path.join(__dirname, 'plan.txt'), 'utf8').split('\n');
+const lines = fs.readFileSync(path.join(__dirname, 'old-testament-plan.txt'), 'utf8').split('\n');
 const plan = []; let part = null, n = 0; const seen = new Map();
 for (let raw of lines) {
   raw = raw.trim(); if (!raw) continue;
@@ -125,5 +125,5 @@ for (const name of Object.keys(BOOKS)) {
 }
 fs.writeFileSync(path.join(__dirname, 'coverage.txt'), report.join('\n') || 'complete');
 const books = {}; for (const [name, B] of Object.entries(BOOKS)) books[B.code] = B.label;
-fs.writeFileSync(path.join(__dirname, 'old-testament-reading-plan-data.js'), 'const DATA=' + JSON.stringify({ books, plan }) + ';\n');
+fs.writeFileSync(path.join(__dirname, '..', 'old-testament-reading-plan-data.js'), 'const DATA=' + JSON.stringify({ books, plan }) + ';\n');
 console.log('readings:', plan.length, 'parts:', new Set(plan.map(p => p.part)).size, 'added:', plan.filter(p => p.added).length, 'coverage issues:', report.length);
