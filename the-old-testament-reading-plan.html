@@ -62,6 +62,22 @@
   .reader p.pr{color:var(--prophecy)}
   .reader p.pr .vn{color:var(--prophecy)}
   .prophecy-mark{color:var(--prophecy);font-weight:600}
+  .reader .pn{font-size:.9rem;color:var(--prophecy);margin:.9rem 0 .3rem;letter-spacing:.03em;max-width:var(--measure)}
+  .reader .pn b{font-weight:600;text-transform:uppercase;font-size:.8rem;letter-spacing:.12em}
+  .reader .pn a{color:var(--prophecy);text-decoration:underline dotted;margin-left:.2rem}
+  .reader .pn .sep{color:var(--gold);margin:0 .2rem}
+  .hw{position:relative;border-bottom:2px dotted var(--burgundy);cursor:help}
+  .hw .tip{display:none;position:absolute;left:0;top:1.6em;z-index:5;width:min(22rem,80vw);background:var(--navy);color:var(--parchment);font-size:.95rem;line-height:1.45;padding:.8rem 1rem;border:1px solid var(--gold);box-shadow:0 10px 24px rgba(0,0,0,.25);text-align:left;hyphens:none;font-style:normal}
+  .hw .tip .he{font-size:1.35rem;color:var(--gold-soft);display:block;margin-bottom:.2rem}
+  .hw .tip .sn{color:var(--gold-soft)}
+  .hw:hover .tip,.hw:focus .tip,.hw.on .tip{display:block}
+  .music{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:0 0 1rem;padding:.7rem 1rem;border:1px solid var(--gold);background:#FBF7EC;font-size:1rem}
+  .music .lbl{color:var(--navy);font-weight:500}
+  .music select{font:inherit;font-size:.98rem;padding:.3rem .5rem;border:1px solid var(--navy);background:#fff;color:var(--ink);max-width:16rem}
+  .music input[type=range]{width:7rem;accent-color:var(--burgundy)}
+  .music .now{font-size:.92rem;color:var(--ink-soft);font-style:italic}
+  .music .credit{font-size:.82rem;color:var(--ink-soft);margin-left:auto}
+  @media print{.music,.hw .tip{display:none!important}}
   ol.plan li.added .ref::before{content:"✦ ";color:var(--gold)}
   .reader .ch{font-size:1.1rem;color:var(--burgundy);margin:1rem 0 .4rem;font-weight:500}
   .reader .ch:first-of-type{margin-top:0}
@@ -104,7 +120,8 @@
 <p>The reading opens with Genesis 1:1 and 1:2, and then, before the third verse, the vision of Jeremiah 4:23–26 — the earth without form and void, the mountains trembling, and the birds of the heavens fled — which the prophet was shown of the ruin that lay between the first verse and the third. The six days follow.</p>
 <p>The order follows the course of history rather than the order of the books. Job is read in the age of the patriarchs. Leviticus and the first chapters of Numbers are read in the order the events took place at Sinai. From Samuel onward the books of Chronicles are read beside Samuel and Kings, and the Psalms are set where their titles place them — in the cave, in the wilderness of Judah, after Nathan came, when the Assyrian stood before Jerusalem, by the rivers of Babylon — with the psalms of no stated occasion gathered in the days of David, the days of Solomon, and the days of the return. Each prophet is read inside the reign of the kings he preached under, so that Isaiah is heard beside Hezekiah and Jeremiah beside Josiah and Zedekiah.</p>
 <p>Four books outside the Hebrew canon are set into their places and marked with a <span class="added-mark">✦</span>. <strong>1 Enoch</strong>, which Jude quotes, is read in the days of Enoch himself, at Genesis 5:21–24 — the Watchers, his journeys, the Parables, the courses of the sun and moon, the Dream Visions, and the Epistle — because that is when he was shown these things, whatever ages they speak of; only the birth of Noah, which Methuselah brought to him, is read at Genesis 5:25–32. <strong>2 Enoch</strong>, the Slavonic book of Enoch's ascent through the heavens, is read at his translation. <strong>3 Maccabees</strong> and the interleaved <strong>1 and 2 Maccabees</strong> fill the years between Malachi and the Gospel. Each of these readings carries a note on its source.</p>
-<p><span class="prophecy-mark">Prophecy is shown in purple.</span> Wherever God or His prophet foretells what is to come — from the first promise in Eden to the last word of Malachi, and the visions of Enoch and Daniel — the verses are printed in purple so that the prophetic word stands out from the history around it.</p>
+<p><span class="prophecy-mark">Prophecy is shown in purple.</span> Wherever God or His prophet foretells what is to come — from the first promise in Eden to the last word of Malachi, and the visions of Enoch and Daniel — the verses are printed in purple so that the prophetic word stands out from the history around it. Every prophecy is <strong>numbered</strong> in the order it is read — <span id="pcount"></span> in all — and where a prophecy has been fulfilled, its number is followed by the proof: the reading in this plan where it came to pass, the New Testament passage that records it, or the page of history that tells it. <span id="fcount"></span> prophecies are linked to their proof so far.</p>
+<p>In the second verse of Genesis the word <em>was</em> carries a note: touch or hover it to see the Hebrew word and what it can also mean.</p>
 <div class="source">The plan has <span id="count"></span> readings. Tick each one as you finish it; your place is remembered on this device and, when you are signed in, in your student record.</div>
 </section>
 
@@ -115,6 +132,14 @@
   <button class="btn ghost" type="button" id="closeAll">Close them</button>
   <button class="btn ghost" type="button" id="printAll">Print or save as PDF</button>
   <span class="msg" id="msg"></span>
+</div>
+<div class="music" id="music">
+  <span class="lbl">♪ Music</span>
+  <button class="btn" type="button" id="musicToggle">Turn on</button>
+  <select id="musicTrack" aria-label="Choose the music"><option value="auto">Follow the reading</option></select>
+  <label style="display:flex;align-items:center;gap:.4rem;font-size:.95rem">Volume <input type="range" id="musicVol" min="0" max="100" value="35"></label>
+  <span class="now" id="musicNow"></span>
+  <span class="credit">Music licensed from Melody Loops</span>
 </div>
 <div class="progress" id="progress"></div>
 <p class="intro" style="max-width:var(--measure);color:var(--ink-soft)">Shaded lines are Psalms; readings marked <span class="added-mark">✦</span> are from Enoch and the Maccabees; <span class="prophecy-mark">prophecy is in purple</span>. Readings are numbered in order; read one or several a day, as you are able.</p>
@@ -141,12 +166,21 @@ const NOTES={
  '2MA':'2 Maccabees is read from the Apocrypha of the King James Version (1611). It is a Greek abridgement of a five-volume history by Jason of Cyrene, written about 124 BC, and covers the same years as 1 Maccabees 1–7 from another hand.'
 };
 function refName(e){ return e.ref; }
+const PROPH={}; (DATA.prophecies||[]).forEach(p=>PROPH[p.n]=p);
+function prophecyLabel(n){ const p=PROPH[n]; if(!p) return ''; let s='<div class="pn"><b>Prophecy '+n+'</b>';
+  if(p.proof.length){ s+='<span class="sep">·</span>fulfilled:'; s+=p.proof.map(x=> x.n ? '<a href="#reading-'+x.n+'" data-open="'+x.n+'">'+x.t+' (reading '+x.n+')</a>' : '<a href="'+x.url+'" target="_blank" rel="noopener">'+x.t+'</a>').join('<span class="sep">·</span>'); }
+  return s+'</div>'; }
+const HEBREW={ 'GEN|1|2': { find:'And the earth was ', word:'was', he:'הָיְתָה (hāyeṯāh), from הָיָה hayah', sn:'Strong’s H1961', text:'“to be, to become, to come to pass.” The same word is translated <b>became</b> in Genesis 2:7 (“man became a living soul”) and Genesis 19:26 (“she became a pillar of salt”). Read so, the verse says <b>and the earth became without form and void</b> — the ruin Jeremiah was shown in the vision that follows.' } };
+function hebrewNotes(s,v,t){ const ch=(s.label.match(/\s(\d+):/)||[])[1]; const k=s.book+'|'+ch+'|'+v; const n=HEBREW[k]; if(!n||!t.startsWith(n.find)) return t;
+  return t.replace(n.find, n.find.replace(n.word,'<span class="hw" tabindex="0" role="button" aria-label="Note on the Hebrew word">'+n.word+'<span class="tip"><span class="he">'+n.he+'</span><span class="sn">'+n.sn+'</span> — '+n.text+'</span></span>')); }
+document.addEventListener('click',ev=>{ const w=ev.target.closest('.hw'); document.querySelectorAll('.hw.on').forEach(x=>{ if(x!==w) x.classList.remove('on'); }); if(w && !ev.target.closest('.tip')) w.classList.toggle('on');
+  const a=ev.target.closest('a[data-open]'); if(a){ ev.preventDefault(); const n=+a.dataset.open; const li=document.querySelector('ol.plan li[data-n="'+n+'"]'); if(li){ toggle(li,DATA.plan[n-1],true); li.scrollIntoView({behavior:'smooth',block:'start'}); } } });
 function renderText(e){
   const d=document.createElement('div'); d.className='reader';
   let html='<h4>'+e.ref+'</h4>';
   const srcs=new Set();
   e.sections.forEach(s=>{ srcs.add(s.src); if(e.sections.length>1) html+='<div class="ch">'+s.label+'</div>';
-    html+=s.text.map(([v,t,p])=> v==='c' ? '<div class="ch">'+t+'</div>' : '<p'+(p?' class="pr"':'')+'><span class="vn">'+v+'</span>'+t+'</p>').join(''); });
+    html+=s.text.map(([v,t,p,pn])=> v==='c' ? '<div class="ch">'+t+'</div>' : (pn?prophecyLabel(pn):'')+'<p'+(p?' class="pr"':'')+'><span class="vn">'+v+'</span>'+hebrewNotes(s,v,t)+'</p>').join(''); });
   const notes=[...new Set(e.sections.map(s=>s.book))].filter(b=>NOTES[b]).map(b=>NOTES[b]);
   if(notes.length) html+='<div class="srcnote">'+notes.join(' ')+'</div>';
   html+='<div class="kjv">'+[...srcs].join(' · ')+'</div>';
@@ -155,7 +189,7 @@ function renderText(e){
 let part=null, ol=null;
 DATA.plan.forEach(e=>{
   if(e.part!==part){part=e.part;const h=document.createElement('h3');h.textContent=part;root.appendChild(h);ol=document.createElement('ol');ol.className='plan';root.appendChild(ol);}
-  const li=document.createElement('li'); li.dataset.n=e.n; if(e.ps) li.classList.add('ps'); if(e.added) li.classList.add('added'); if(done.has(e.n)) li.classList.add('done');
+  const li=document.createElement('li'); li.dataset.n=e.n; li.id='reading-'+e.n; if(e.ps) li.classList.add('ps'); if(e.added) li.classList.add('added'); if(done.has(e.n)) li.classList.add('done');
   li.innerHTML=`<span class="num">${e.n}</span><input type="checkbox" aria-label="Mark reading ${e.n} as read" ${done.has(e.n)?'checked':''}>
   <div><span class="ref">${refName(e)}</span>${e.note?`<span class="note">${e.note}</span>`:''}</div>
   <div class="tools"><button class="btn" type="button">Read</button></div>`;
@@ -167,8 +201,33 @@ DATA.plan.forEach(e=>{
 function toggle(li,e,force){
   const open=li.querySelector('.reader'); const btn=li.querySelector('.tools button');
   if(open && force!==true){open.remove();btn.textContent='Read';return;}
-  if(!open){li.appendChild(renderText(e));btn.textContent='Close';}
+  if(!open){li.appendChild(renderText(e));btn.textContent='Close'; Music.reading(e);}
 }
+// ---- Music: loops from the school's Melody Loops library, chosen to follow the reading
+const TRACKS=[['air-of-mystery','Air Of Mystery'],['beautiful-guitar','Beautiful Guitar'],['cosmology','Cosmology'],['deeper-soul','Deeper Soul'],['destiny-awaits','Destiny Awaits'],['dramatic-episode','Dramatic Episode'],['family-day','Family Day'],['feel-good','Feel Good'],['getting-to-success','Getting To Success'],['heavenly-waters','Heavenly Waters'],['holy-trinity','Holy Trinity'],['love-and-inspire','Love And Inspire'],['o-holy-night','O Holy Night'],['rise-of-the-heroes','Rise Of The Heroes'],['shimmering-waters','Shimmering Waters'],['small-miracles','Small Miracles'],['space-epic','Space Epic'],['successful-business','Successful Business'],['summer-wedding','Summer Wedding'],['touching-and-intimate','Touching And Intimate'],['true-faith','True Faith']];
+const PART_TRACK={'I':'cosmology','II':'deeper-soul','III':'heavenly-waters','IV':'destiny-awaits','V':'shimmering-waters','VI':'rise-of-the-heroes','VII':'dramatic-episode','VIII':'holy-trinity','IX':'beautiful-guitar','X':'air-of-mystery','XI':'small-miracles','XII':'rise-of-the-heroes'};
+function trackFor(e){ if(e.ps) return 'shimmering-waters'; if(e.sections.some(s=>s.book==='1EN'||s.book==='2EN'||s.book==='DAN')) return 'air-of-mystery'; if(e.sections.some(s=>/MA$/.test(s.book))) return 'rise-of-the-heroes'; const m=e.part.match(/^Part ([IVX]+)/); return PART_TRACK[m?m[1]:'I']||'heavenly-waters'; }
+const Music=(()=>{
+  const KEYM='sotp-ot-music'; let st={on:false,track:'auto',vol:35}; try{Object.assign(st,JSON.parse(localStorage.getItem(KEYM)||'{}'))}catch(e){} st.on=false;
+  const a=new Audio(); a.loop=true; a.preload='none'; let cur=null, lastReading=null, fade=null;
+  const tg=document.getElementById('musicToggle'), sel=document.getElementById('musicTrack'), vol=document.getElementById('musicVol'), now=document.getElementById('musicNow');
+  TRACKS.forEach(([id,name])=>{ const o=document.createElement('option'); o.value=id; o.textContent=name; sel.appendChild(o); });
+  sel.value=st.track; vol.value=st.vol; a.volume=st.vol/100;
+  function keep(){ try{localStorage.setItem(KEYM,JSON.stringify(st))}catch(e){} }
+  function name(id){ const t=TRACKS.find(x=>x[0]===id); return t?t[1]:id; }
+  function want(){ return st.track==='auto' ? (lastReading?trackFor(lastReading):'heavenly-waters') : st.track; }
+  function play(id){ if(cur===id && !a.paused) return; clearInterval(fade); const start=()=>{ cur=id; a.src='music/'+id+'.mp3'; a.volume=0; a.play().catch(()=>{}); let v=0; fade=setInterval(()=>{ v=Math.min(st.vol/100,v+0.03); a.volume=v; if(v>=st.vol/100) clearInterval(fade); },120); now.textContent='Playing: '+name(id)+(st.track==='auto'&&lastReading?' — for reading '+lastReading.n:''); };
+    if(!a.paused && cur){ let v=a.volume; fade=setInterval(()=>{ v=Math.max(0,v-0.05); a.volume=v; if(v<=0){ clearInterval(fade); start(); } },80); } else start(); }
+  function stop(){ clearInterval(fade); a.pause(); now.textContent=''; }
+  function render(){ tg.textContent=st.on?'Turn off':'Turn on'; tg.classList.toggle('gold',st.on); if(!st.on) now.textContent=''; }
+  tg.addEventListener('click',()=>{ st.on=!st.on; if(st.on) play(want()); else stop(); render(); });
+  sel.addEventListener('change',()=>{ st.track=sel.value; keep(); if(st.on) play(want()); });
+  vol.addEventListener('input',()=>{ st.vol=+vol.value; keep(); clearInterval(fade); a.volume=st.vol/100; });
+  render();
+  return { reading(e){ lastReading=e; if(st.on && st.track==='auto') play(want()); } };
+})();
+document.getElementById('pcount').textContent=(DATA.prophecies||[]).length;
+document.getElementById('fcount').textContent=(DATA.prophecies||[]).filter(p=>p.proof.length).length;
 const items=[...document.querySelectorAll('ol.plan li')];
 document.getElementById('openAll').addEventListener('click',()=>{items.forEach(li=>toggle(li,DATA.plan[+li.dataset.n-1],true));document.getElementById('msg').textContent='Every reading is open. Use Print to save the whole plan.';});
 document.getElementById('closeAll').addEventListener('click',()=>{items.forEach(li=>{const r=li.querySelector('.reader');if(r){r.remove();li.querySelector('.tools button').textContent='Read';}});document.getElementById('msg').textContent='';});

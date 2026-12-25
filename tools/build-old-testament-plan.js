@@ -103,8 +103,7 @@ for (let raw of lines) {
   let added = false; if (raw.startsWith('* ')) { added = true; raw = raw.slice(2); }
   const [refs, note] = raw.split('|').map(s => s.trim());
   const segs = []; for (const r of refs.split(';')) { let t = r.trim(); if (!/[A-Za-z]/.test(t) && segs.length) t = segs[segs.length - 1].book + ' ' + t; segs.push(parseSeg(t)); }
-  const sections = segs.map(seg => ({ book: BOOKS[seg.book].code, label: label(seg), src: BOOKS[seg.book].src, text: textFor(seg) }));
-  for (const seg of segs) { let ch = seg.c1; for (const [v] of textFor(seg)) { if (v === 'c') { continue; } } }
+  const sections = segs.map(seg => ({ book: BOOKS[seg.book].code, label: label(seg), src: BOOKS[seg.book].src, text: textFor(seg), _seg: seg }));
   for (const seg of segs) { const B = BOOKS[seg.book]; for (let ch = seg.c1; ch <= seg.c2; ch++) { let vs = B.get(ch).map(([v]) => v); if (seg.v1 != null) { if (seg.c1 === seg.c2) vs = vs.filter(v => v >= seg.v1 && v <= seg.v2); else if (ch === seg.c1) vs = vs.filter(v => v >= seg.v1); else if (ch === seg.c2) vs = vs.filter(v => v <= seg.v2); } const S = seen.get(seg.book + ' ' + ch) || []; S.push(...vs); seen.set(seg.book + ' ' + ch, S); } }
   n++;
   const first = segs[0];
@@ -124,6 +123,22 @@ for (const name of Object.keys(BOOKS)) {
   }
 }
 fs.writeFileSync(path.join(__dirname, 'coverage.txt'), report.join('\n') || 'complete');
+// ---- Prophecy numbering and fulfilment links (Stage 2)
+const FUL = require('./old-testament-fulfilments.js');
+// verse index: "Book ch:v" -> reading n (first occurrence)
+const vindex = new Map();
+for (const e of plan) for (const sec of e.sections) { const seg = sec._seg; let ch = seg.c1; for (const it of sec.text) { if (it[0] === 'c') { ch = +String(it[1]).match(/(\d+)$/)[1]; continue; } const key = seg.book + ' ' + ch + ':' + it[0]; if (!vindex.has(key)) vindex.set(key, e.n); } }
+function parseRef(r) { const m = r.match(/^(.*?)\s+(\d+)(?::(\d+))?/); return m ? { book: m[1], ch: +m[2], v: m[3] ? +m[3] : 1 } : null; }
+function proofFor(pr) { if (pr.url) return { t: pr.t, url: pr.url }; const ref = pr.t || pr; const q = parseRef(ref); if (q && BOOKS[q.book]) { const n = vindex.get(q.book + ' ' + q.ch + ':' + q.v); if (n) return { t: ref, n }; } return { t: ref, url: 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(ref) + '&version=KJV' }; }
+const prophecies = []; let pn = 0;
+for (const e of plan) for (const sec of e.sections) { const seg = sec._seg; let ch = seg.c1, run = null;
+  for (const it of sec.text) { if (it[0] === 'c') { ch = +String(it[1]).match(/(\d+)$/)[1]; run = null; continue; }
+    if (!it[2]) { run = null; continue; }
+    if (!run) { pn++; run = { n: pn, r: e.n, ref: (seg.book === 'Psalm' ? 'Psalm' : BOOKS[seg.book].label) + ' ' + ch + ':' + it[0], proof: [] }; prophecies.push(run); it[3] = pn; }
+    run.last = it[0]; const f = FUL[seg.book + ' ' + ch + ':' + it[0]]; if (f) for (const pr of f) { const x = proofFor(pr); if (!run.proof.some(y => y.t === x.t)) run.proof.push(x); } } }
+for (const r of prophecies) { if (r.last && !r.ref.endsWith(':' + r.last)) r.ref += '–' + r.last; delete r.last; }
+for (const e of plan) for (const sec of e.sections) delete sec._seg;
+console.log('prophecies:', prophecies.length, 'with proof:', prophecies.filter(r => r.proof.length).length, 'fulfilment keys unused:', Object.keys(FUL).filter(k => !vindex.has(k)).join(', ') || 'none');
 const books = {}; for (const [name, B] of Object.entries(BOOKS)) books[B.code] = B.label;
-fs.writeFileSync(path.join(__dirname, '..', 'old-testament-reading-plan-data.js'), 'const DATA=' + JSON.stringify({ books, plan }) + ';\n');
+fs.writeFileSync(path.join(__dirname, '..', 'old-testament-reading-plan-data.js'), 'const DATA=' + JSON.stringify({ books, plan, prophecies }) + ';\n');
 console.log('readings:', plan.length, 'parts:', new Set(plan.map(p => p.part)).size, 'added:', plan.filter(p => p.added).length, 'coverage issues:', report.length);
