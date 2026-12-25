@@ -78,6 +78,17 @@
   .music .now{font-size:.92rem;color:var(--ink-soft);font-style:italic}
   .music .credit{font-size:.82rem;color:var(--ink-soft);margin-left:auto}
   @media print{.music,.hw .tip{display:none!important}}
+  .bnote{max-width:var(--measure);margin:.3rem 0 .9rem;padding:.7rem 1rem .7rem 1.1rem;border-left:4px solid var(--burgundy);background:#F3EBD9;font-size:1.02rem;line-height:1.5;text-align:left}
+  .bnote .who{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);font-weight:600;margin-bottom:.2rem}
+  .bnote .body{white-space:pre-wrap}
+  .bnote .adm{margin-top:.4rem;font-size:.85rem}.bnote .adm button{font:inherit;font-size:.85rem;background:none;border:0;color:var(--burgundy);cursor:pointer;text-decoration:underline;padding:0;margin-right:.8rem}
+  .addnote{font:inherit;font-size:.78rem;border:1px dashed var(--burgundy);background:none;color:var(--burgundy);padding:0 .35rem;margin-left:.4rem;cursor:pointer;vertical-align:middle;opacity:.55}
+  .reader p:hover .addnote,.addnote:focus{opacity:1}
+  .noteform{max-width:var(--measure);margin:.3rem 0 .9rem}
+  .noteform textarea{width:100%;min-height:5rem;font:inherit;font-size:1rem;padding:.5rem;border:1px solid var(--burgundy);background:#fff}
+  .noteform .row{display:flex;gap:.5rem;margin-top:.4rem}
+  ol.plan .nc{font-size:.85rem;color:var(--burgundy);margin-left:.5rem;white-space:nowrap}
+  @media print{.addnote,.noteform{display:none!important}}
   ol.plan li.added .ref::before{content:"✦ ";color:var(--gold)}
   .reader .ch{font-size:1.1rem;color:var(--burgundy);margin:1rem 0 .4rem;font-weight:500}
   .reader .ch:first-of-type{margin-top:0}
@@ -121,6 +132,7 @@
 <p>The order follows the course of history rather than the order of the books. Job is read in the age of the patriarchs. Leviticus and the first chapters of Numbers are read in the order the events took place at Sinai. From Samuel onward the books of Chronicles are read beside Samuel and Kings, and the Psalms are set where their titles place them — in the cave, in the wilderness of Judah, after Nathan came, when the Assyrian stood before Jerusalem, by the rivers of Babylon — with the psalms of no stated occasion gathered in the days of David, the days of Solomon, and the days of the return. Each prophet is read inside the reign of the kings he preached under, so that Isaiah is heard beside Hezekiah and Jeremiah beside Josiah and Zedekiah.</p>
 <p>Four books outside the Hebrew canon are set into their places and marked with a <span class="added-mark">✦</span>. <strong>1 Enoch</strong>, which Jude quotes, is read in the days of Enoch himself, at Genesis 5:21–24 — the Watchers, his journeys, the Parables, the courses of the sun and moon, the Dream Visions, and the Epistle — because that is when he was shown these things, whatever ages they speak of; only the birth of Noah, which Methuselah brought to him, is read at Genesis 5:25–32. <strong>2 Enoch</strong>, the Slavonic book of Enoch's ascent through the heavens, is read at his translation. <strong>3 Maccabees</strong> and the interleaved <strong>1 and 2 Maccabees</strong> fill the years between Malachi and the Gospel. Each of these readings carries a note on its source.</p>
 <p><span class="prophecy-mark">Prophecy is shown in purple.</span> Wherever God or His prophet foretells what is to come — from the first promise in Eden to the last word of Malachi, and the visions of Enoch and Daniel — the verses are printed in purple so that the prophetic word stands out from the history around it. Every prophecy is <strong>numbered</strong> in the order it is read — <span id="pcount"></span> in all — and where a prophecy has been fulfilled, its number is followed by the proof: the reading in this plan where it came to pass, the New Testament passage that records it, or the page of history that tells it. <span id="fcount"></span> prophecies are linked to their proof so far.</p>
+<p>Where <strong>Bishop R. P. Smith</strong> has added a note to a verse, it appears beneath the verse in a shaded box, and new notes appear the moment they are written.</p>
 <p>In the second verse of Genesis the word <em>was</em> carries a note: touch or hover it to see the Hebrew word and what it can also mean.</p>
 <div class="source">The plan has <span id="count"></span> readings. Tick each one as you finish it; your place is remembered on this device and, when you are signed in, in your student record.</div>
 </section>
@@ -157,7 +169,7 @@ const KEY='sotp-old-testament-plan-done';
 let done=new Set(); try{done=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
 const PLAN_ID='old-testament'; let USER=null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify([...done]))}catch(e){} if(USER) School.sb.from('reading_progress').upsert({user_id:USER.id,plan:PLAN_ID,done:[...done],updated_at:new Date().toISOString()}).then(r=>{ if(r.error) console.warn(r.error.message); });}
-async function syncFromServer(){ USER=await School.user(); if(!USER) return; const {data}=await School.sb.from('reading_progress').select('done').eq('user_id',USER.id).eq('plan',PLAN_ID).maybeSingle(); const before=done.size; (data&&data.done||[]).forEach(n=>done.add(n)); document.querySelectorAll('ol.plan li').forEach(li=>{ const n=+li.dataset.n; const c=li.querySelector('input'); if(done.has(n)){ c.checked=true; li.classList.add('done'); } }); progress(); if(done.size!==before || !data) save(); }
+async function syncFromServer(){ USER=await School.user(); ADMIN=School.isAdminUser(USER); if(ADMIN) refreshNotes(); if(!USER) return; const {data}=await School.sb.from('reading_progress').select('done').eq('user_id',USER.id).eq('plan',PLAN_ID).maybeSingle(); const before=done.size; (data&&data.done||[]).forEach(n=>done.add(n)); document.querySelectorAll('ol.plan li').forEach(li=>{ const n=+li.dataset.n; const c=li.querySelector('input'); if(done.has(n)){ c.checked=true; li.classList.add('done'); } }); progress(); if(done.size!==before || !data) save(); }
 const NOTES={
  '1EN':'1 Enoch is read in the translation of R. H. Charles (1917). The book was composed in stages between about 300 BC and the first century; Aramaic copies of most of it were found among the Dead Sea Scrolls, and the whole survives in the Ethiopic Bible. Jude 14–15 quotes 1 Enoch 1:9.',
  '2EN':'2 Enoch is read in the translation of W. R. Morfill and R. H. Charles (1896). It survives only in Old Church Slavonic manuscripts from the fourteenth century onward, in a longer and a shorter form; its date is uncertain. The chapters on Melchizedek found in some manuscripts have no public-domain English translation and are not printed here.',
@@ -170,6 +182,22 @@ const PROPH={}; (DATA.prophecies||[]).forEach(p=>PROPH[p.n]=p);
 function prophecyLabel(n){ const p=PROPH[n]; if(!p) return ''; let s='<div class="pn"><b>Prophecy '+n+'</b>';
   if(p.proof.length){ s+='<span class="sep">·</span>fulfilled:'; s+=p.proof.map(x=> x.n ? '<a href="#reading-'+x.n+'" data-open="'+x.n+'">'+x.t+' (reading '+x.n+')</a>' : '<a href="'+x.url+'" target="_blank" rel="noopener">'+x.t+'</a>').join('<span class="sep">·</span>'); }
   return s+'</div>'; }
+function chOf(s,v){ if(s._ch==null){ s._ch={}; let ch=+((s.label.match(/\s(\d+)/)||[])[1]||0); s.text.forEach(it=>{ if(it[0]==='c'){ ch=+String(it[1]).match(/(\d+)$/)[1]; return; } s._ch[it[0]]=ch; }); } return s._ch[v]||0; }
+// ---- Bishop's notes: everyone reads them, the administrator writes them, and they arrive live
+let ADMIN=false; const NOTES_BY={}; const NOTE_ID={};
+function nkey(n,book,ch,v){ return n+'|'+book+'|'+ch+'|'+v; }
+function noteBox(r){ return '<div class="bnote" data-id="'+r.id+'"><span class="who">'+School.escapeHtml(r.author)+' notes</span><div class="body">'+School.escapeHtml(r.body)+'</div>'+(ADMIN?'<div class="adm"><button type="button" data-edit="'+r.id+'">Edit</button><button type="button" data-del="'+r.id+'">Delete</button></div>':'')+'</div>'; }
+function notesHtml(n,book,ch,v){ const L=NOTES_BY[nkey(n,book,ch,v)]; return L&&L.length ? L.map(noteBox).join('') : ''; }
+function indexNotes(rows){ for(const k in NOTES_BY) delete NOTES_BY[k]; for(const k in NOTE_ID) delete NOTE_ID[k]; rows.forEach(r=>{ const k=nkey(r.n,r.book,r.ch,r.v); (NOTES_BY[k]=NOTES_BY[k]||[]).push(r); NOTE_ID[r.id]=r; }); }
+function refreshNotes(){ document.querySelectorAll('ol.plan li').forEach(li=>{ const n=+li.dataset.n; const c=Object.keys(NOTES_BY).filter(k=>k.startsWith(n+'|')).reduce((a,k)=>a+NOTES_BY[k].length,0); let b=li.querySelector('.nc'); if(c){ if(!b){ b=document.createElement('span'); b.className='nc'; li.querySelector('.ref').after(b); } b.textContent='✎ '+c+(c===1?' note':' notes'); } else if(b) b.remove(); if(li.querySelector('.reader')){ toggle(li,DATA.plan[n-1]); toggle(li,DATA.plan[n-1],true); } }); }
+async function loadNotes(){ try{ const {data,error}=await School.sb.from('plan_notes').select('*').eq('plan',PLAN_ID).order('created_at'); if(error){ console.warn(error.message); return; } indexNotes(data||[]); refreshNotes(); }catch(e){ console.warn(e); } }
+function liveNotes(){ try{ School.sb.channel('plan_notes_'+PLAN_ID).on('postgres_changes',{event:'*',schema:'public',table:'plan_notes',filter:'plan=eq.'+PLAN_ID},()=>loadNotes()).subscribe(); }catch(e){ console.warn(e); } }
+async function saveNote(key,body,id){ const [n,book,ch,v]=key.split('|'); const row={plan:PLAN_ID,n:+n,book,ch:+ch,v:+v,body,author:'Bishop R. P. Smith',updated_at:new Date().toISOString()}; const q= id ? School.sb.from('plan_notes').update({body:row.body,updated_at:row.updated_at}).eq('id',id) : School.sb.from('plan_notes').insert(row); const {error}=await q; if(error){ alert('The note could not be saved: '+error.message); return false; } await loadNotes(); return true; }
+function noteForm(anchor,key,existing){ document.querySelectorAll('.noteform').forEach(f=>f.remove()); const f=document.createElement('div'); f.className='noteform'; f.innerHTML='<textarea placeholder="Your note, as Bishop R. P. Smith"></textarea><div class="row"><button class="btn gold" type="button" data-save>Save note</button><button class="btn ghost" type="button" data-cancel>Cancel</button></div>'; const ta=f.querySelector('textarea'); if(existing) ta.value=existing.body; anchor.after(f); ta.focus();
+  f.querySelector('[data-cancel]').addEventListener('click',()=>f.remove()); f.querySelector('[data-save]').addEventListener('click',async()=>{ const body=ta.value.trim(); if(!body) return; f.querySelector('[data-save]').disabled=true; if(await saveNote(key,body,existing&&existing.id)) f.remove(); else f.querySelector('[data-save]').disabled=false; }); }
+document.addEventListener('click',async ev=>{ const add=ev.target.closest('.addnote'); if(add){ noteForm(add.closest('p,h4'),add.dataset.note); return; }
+  const ed=ev.target.closest('[data-edit]'); if(ed){ const r=NOTE_ID[+ed.dataset.edit]; if(r) noteForm(ed.closest('.bnote'),nkey(r.n,r.book,r.ch,r.v),r); return; }
+  const del=ev.target.closest('[data-del]'); if(del && confirm('Delete this note?')){ const {error}=await School.sb.from('plan_notes').delete().eq('id',+del.dataset.del); if(error) alert(error.message); else loadNotes(); } });
 const HEBREW={ 'GEN|1|2': { find:'And the earth was ', word:'was', he:'הָיְתָה (hāyeṯāh), from הָיָה hayah', sn:'Strong’s H1961', text:'“to be, to become, to come to pass.” The same word is translated <b>became</b> in Genesis 2:7 (“man became a living soul”) and Genesis 19:26 (“she became a pillar of salt”). Read so, the verse says <b>and the earth became without form and void</b> — the ruin Jeremiah was shown in the vision that follows.' } };
 function hebrewNotes(s,v,t){ const ch=(s.label.match(/\s(\d+):/)||[])[1]; const k=s.book+'|'+ch+'|'+v; const n=HEBREW[k]; if(!n||!t.startsWith(n.find)) return t;
   return t.replace(n.find, n.find.replace(n.word,'<span class="hw" tabindex="0" role="button" aria-label="Note on the Hebrew word">'+n.word+'<span class="tip"><span class="he">'+n.he+'</span><span class="sn">'+n.sn+'</span> — '+n.text+'</span></span>')); }
@@ -177,10 +205,10 @@ document.addEventListener('click',ev=>{ const w=ev.target.closest('.hw'); docume
   const a=ev.target.closest('a[data-open]'); if(a){ ev.preventDefault(); const n=+a.dataset.open; const li=document.querySelector('ol.plan li[data-n="'+n+'"]'); if(li){ toggle(li,DATA.plan[n-1],true); li.scrollIntoView({behavior:'smooth',block:'start'}); } } });
 function renderText(e){
   const d=document.createElement('div'); d.className='reader';
-  let html='<h4>'+e.ref+'</h4>';
+  let html='<h4>'+e.ref+(ADMIN?' <button class="addnote" type="button" data-note="'+e.n+'|||0|0" title="Add a note to this reading">+ note</button>':'')+'</h4>'+notesHtml(e.n,'',0,0);
   const srcs=new Set();
   e.sections.forEach(s=>{ srcs.add(s.src); if(e.sections.length>1) html+='<div class="ch">'+s.label+'</div>';
-    html+=s.text.map(([v,t,p,pn])=> v==='c' ? '<div class="ch">'+t+'</div>' : (pn?prophecyLabel(pn):'')+'<p'+(p?' class="pr"':'')+'><span class="vn">'+v+'</span>'+hebrewNotes(s,v,t)+'</p>').join(''); });
+    html+=s.text.map(([v,t,p,pn])=> v==='c' ? '<div class="ch">'+t+'</div>' : (pn?prophecyLabel(pn):'')+'<p'+(p?' class="pr"':'')+'><span class="vn">'+v+'</span>'+hebrewNotes(s,v,t)+(ADMIN?' <button class="addnote" type="button" data-note="'+e.n+'|'+s.book+'|'+chOf(s,v)+'|'+v+'" title="Add a note here">+ note</button>':'')+'</p>'+notesHtml(e.n,s.book,chOf(s,v),v)).join(''); });
   const notes=[...new Set(e.sections.map(s=>s.book))].filter(b=>NOTES[b]).map(b=>NOTES[b]);
   if(notes.length) html+='<div class="srcnote">'+notes.join(' ')+'</div>';
   html+='<div class="kjv">'+[...srcs].join(' · ')+'</div>';
@@ -236,7 +264,7 @@ function progress(){const n=DATA.plan.length,k=[...done].filter(x=>x>=1&&x<=n).l
 document.getElementById('count').textContent=DATA.plan.length;
 progress();
 document.getElementById('year').textContent=new Date().getFullYear();
-syncFromServer();
+syncFromServer(); loadNotes(); liveNotes();
 </script>
 </body>
 </html>
