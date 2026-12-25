@@ -89,7 +89,7 @@
 </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="school.js?v=10"></script>
+<script src="school.js?v=11"></script>
 <script>
 document.querySelectorAll('input[type=password]').forEach(i=>{ const w=document.createElement('div'); w.className='pw'; i.parentNode.insertBefore(w,i); w.appendChild(i); const b=document.createElement('button'); b.type='button'; b.textContent='Show'; b.setAttribute('aria-label','Show password'); b.onclick=()=>{ const s=i.type==='password'; i.type=s?'text':'password'; b.textContent=s?'Hide':'Show'; }; w.appendChild(b); });
 const S=window.School, sb=S.sb, $=s=>document.querySelector(s), esc=S.escapeHtml;

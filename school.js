@@ -143,7 +143,7 @@
 
   // Small account widget for page headers: <span data-school-account></span>
   async function mountWidget(){
-    const el=document.querySelector('[data-school-account]'); if(!el) return;
+    const el=document.querySelector('[data-school-account]'); if(!el) return; el.style.whiteSpace='nowrap';
     const u=await user();
     if(!u){ el.innerHTML='<a href="account.html">Sign in</a>'; return; }
     const p=await profile(); const name=(p&&p.name)||u.email;
