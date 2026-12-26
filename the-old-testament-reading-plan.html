@@ -238,7 +238,7 @@ function toggle(li,e,force){
   if(!open){li.appendChild(renderText(e));btn.textContent='Close'; Music.reading(e);}
 }
 // ---- Music: loops from the school's Melody Loops library. It is on or off, and it follows the reading on the screen.
-const TRACK_NAMES={'air-of-mystery':'Air Of Mystery','cosmology':'Cosmology','deeper-soul':'Deeper Soul','destiny-awaits':'Destiny Awaits','dramatic-episode':'Dramatic Episode','heavenly-waters':'Heavenly Waters','holy-trinity':'Holy Trinity','love-and-inspire':'Love And Inspire','rise-of-the-heroes':'Rise Of The Heroes','shimmering-waters':'Shimmering Waters','small-miracles':'Small Miracles','space-epic':'Space Epic','touching-and-intimate':'Touching And Intimate','true-faith':'True Faith','beautiful-guitar':'Beautiful Guitar'};
+const TRACK_NAMES={'air-of-mystery':'Air Of Mystery','cosmology':'Cosmology','destiny-awaits':'Destiny Awaits','dramatic-episode':'Dramatic Episode','heavenly-waters':'Heavenly Waters','holy-trinity':'Holy Trinity','love-and-inspire':'Love And Inspire','rise-of-the-heroes':'Rise Of The Heroes','shimmering-waters':'Shimmering Waters','small-miracles':'Small Miracles','space-epic':'Space Epic','touching-and-intimate':'Touching And Intimate','true-faith':'True Faith','beautiful-guitar':'Beautiful Guitar'};
 function chapRange(s){ const m=s.label.match(/\s(\d+)(?::\d+)?(?:–(\d+))?/); return m?[+m[1],+(m[2]||m[1])]:[0,0]; }
 function trackFor(e){
   if(!e) return 'heavenly-waters';
@@ -248,7 +248,7 @@ function trackFor(e){
   if(b==='1EN'||b==='2EN') return 'cosmology';
   if(b==='3MA') return 'dramatic-episode'; if(b==='1MA'||b==='2MA') return 'rise-of-the-heroes';
   if(b==='GEN'){ if(c1<=2) return 'cosmology'; if(c1>=6&&c1<=8) return 'dramatic-episode'; if(c1>=37) return 'love-and-inspire'; return 'heavenly-waters'; }
-  if(b==='JOB') return 'deeper-soul';
+  if(b==='JOB') return 'touching-and-intimate';
   if(b==='EXO'){ if(c1<=15) return 'destiny-awaits'; return 'holy-trinity'; }
   if(b==='LEV'||b==='DEU') return 'holy-trinity';
   if(b==='NUM'){ if(has(/battle|war|fought|smote|slew|midian|sihon|og\b|arad/)) return 'true-faith'; return 'holy-trinity'; }
