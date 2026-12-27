@@ -6,6 +6,7 @@
   const ADMIN_EMAIL='robertsmith.live4yeshua@outlook.com';
 
   const COURSES = {
+    'welcome':{title:'Welcome to The School of The Prophets', built:true},
     'scientific-evidence-of-god':{title:'Scientific Evidence of God', built:true},
     'full-gospel':{title:'The Full Gospel', built:true},
     'new-testament':{title:'The New Testament', built:true},

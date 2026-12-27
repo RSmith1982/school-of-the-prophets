@@ -253,6 +253,7 @@
             <li><a href="the-beautiful-reading-plan.html">The Beautiful Reading Plan</a></li>
             <li><a href="the-old-testament-reading-plan.html">The Old Testament Reading Plan</a></li>
             <li><a href="japanese-bible-study.html">日本語聖書研究 <span class="jp">Japanese Holy Bible Study</span></a></li>
+            <li><a href="debate-request.html">Request a Debate</a></li>
           </ul>
         </li>
         <li><a href="#enroll">Enroll</a></li>
@@ -392,6 +393,7 @@
       <p>Thirteen courses and three levels of practical training make up the full curriculum, and every course ends with an examination, and a passing score earns a certificate of completion.</p>
     </div>
     <div class="courses">
+      <article class="course open"><h3>Welcome to The School of The Prophets</h3><p>Start here. The whole program explained for every student: the paths and diplomas, how a course and its assessment work, practical training and the seven levels of mastery, the reading plans and the Bishop's notes, why we debate, and how to request a debate on any topic.</p><p class="course-link"><a href="welcome.html">Begin this course</a></p></article>
       <article class="course open"><h3>Scientific Evidence of God</h3><p>Creation, design, and the order of the universe as witnesses to their Maker.</p><p class="course-link"><a href="scientific-evidence-of-god.html">Begin this course</a></p></article>
       <article class="course open"><h3>The Full Gospel</h3><p>Salvation, repentance, the work of the Holy Spirit, healing, and the life of the believer.</p><p class="course-link"><a href="full-gospel.html">Begin this course</a></p></article>
       <article class="course open"><h3>The New Testament</h3><p>The Gospels, Acts, the Epistles, and Revelation, read book by book.</p><p class="course-link"><a href="new-testament.html">Begin this course</a></p></article>
@@ -560,7 +562,7 @@ mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttr
 document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false');}));
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="school.js?v=11"></script>
+<script src="school.js?v=12"></script>
 <script>School.user().then(u=>{ const a=document.getElementById("navAccount"); a.textContent = u ? "My progress" : "Sign in";
   if(u){ const li=document.createElement("li"); const o=document.createElement("a"); o.href="#"; o.textContent="Sign out"; o.onclick=async e=>{ e.preventDefault(); await School.sb.auth.signOut(); location.reload(); }; li.appendChild(o); a.parentElement.after(li); } });</script>
 </body>

@@ -84,6 +84,7 @@
   .bnote .body,.bnote .adm{display:none}
   .bnote.open .who{margin-bottom:.3rem}.bnote.open .who .arrow{transform:rotate(90deg)}
   .bnote.open .body{display:block;white-space:pre-wrap}.bnote.open .adm{display:block}
+  .bnote .adm a.dbl{font-size:.85rem;color:var(--burgundy);margin-right:.8rem}
   .bnote:not(.open){padding-top:.45rem;padding-bottom:.45rem}
   .bnote .adm{margin-top:.4rem;font-size:.85rem}.bnote .adm button{font:inherit;font-size:.85rem;background:none;border:0;color:var(--burgundy);cursor:pointer;text-decoration:underline;padding:0;margin-right:.8rem}
   .addnote{font:inherit;font-size:.78rem;border:1px dashed var(--burgundy);background:none;color:var(--burgundy);padding:0 .35rem;margin-left:.4rem;cursor:pointer;vertical-align:middle;opacity:.55}
@@ -160,7 +161,7 @@
 <footer><div class="wrap">“In the beginning God created the heaven and the earth.” — Genesis 1:1<br>© <span id="year"></span> The School of The Prophets · Bishop Robert P. Smith, Sr.</div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="school.js?v=11"></script>
+<script src="school.js?v=12"></script>
 <script src="old-testament-reading-plan-data.js"></script>
 <script>
 const root=document.getElementById('plan');
@@ -185,7 +186,7 @@ function chOf(s,v){ if(s._ch==null){ s._ch={}; let ch=+((s.label.match(/\s(\d+)/
 // ---- Bishop's notes: everyone reads them, the administrator writes them, and they arrive live
 let ADMIN=false; const NOTES_BY={}; const NOTE_ID={};
 function nkey(n,book,ch,v){ return n+'|'+book+'|'+ch+'|'+v; }
-function noteBox(r){ return '<div class="bnote" data-id="'+r.id+'"><a href="#" class="who" role="button" aria-expanded="false">✎ '+School.escapeHtml(r.author)+' notes <span class="arrow">▸</span></a><div class="body">'+School.escapeHtml(r.body)+'</div>'+(ADMIN?'<div class="adm"><button type="button" data-edit="'+r.id+'">Edit</button><button type="button" data-del="'+r.id+'">Delete</button></div>':'')+'</div>'; }
+function noteBox(r){ return '<div class="bnote" data-id="'+r.id+'"><a href="#" class="who" role="button" aria-expanded="false">✎ '+School.escapeHtml(r.author)+' notes <span class="arrow">▸</span></a><div class="body">'+School.escapeHtml(r.body)+'</div><div class="adm"><a href="debate-request.html?plan=old-testament&note='+encodeURIComponent((r.book?r.book+' '+r.ch+':'+r.v:'reading '+r.n)+' (note '+r.id+')')+'" class="dbl">Request a debate on this note</a>'+(ADMIN?'<button type="button" data-edit="'+r.id+'">Edit</button><button type="button" data-del="'+r.id+'">Delete</button>':'')+'</div></div>'; }
 function notesHtml(n,book,ch,v){ const L=NOTES_BY[nkey(n,book,ch,v)]; return L&&L.length ? L.map(noteBox).join('') : ''; }
 function indexNotes(rows){ for(const k in NOTES_BY) delete NOTES_BY[k]; for(const k in NOTE_ID) delete NOTE_ID[k]; rows.forEach(r=>{ const k=nkey(r.n,r.book,r.ch,r.v); (NOTES_BY[k]=NOTES_BY[k]||[]).push(r); NOTE_ID[r.id]=r; }); }
 function refreshNotes(){ document.querySelectorAll('ol.plan li').forEach(li=>{ const n=+li.dataset.n; if(!n) return; const c=Object.keys(NOTES_BY).filter(k=>k.startsWith(n+'|')).reduce((a,k)=>a+NOTES_BY[k].length,0); let b=li.querySelector('.nc'); if(c){ if(!b){ b=document.createElement('span'); b.className='nc'; li.querySelector('.ref').after(b); } b.textContent='✎ '+c+(c===1?' note':' notes'); } else if(b) b.remove(); if(li.querySelector('.reader')){ toggle(li,DATA.plan[n-1]); toggle(li,DATA.plan[n-1],true); } }); }

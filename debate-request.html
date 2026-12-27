@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="images/logo-64.png">
+<link rel="apple-touch-icon" href="images/logo-180.png">
+<title>Request a Debate — The School of The Prophets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#14213D;--navy-deep:#0E1830;--burgundy:#6B1F2E;--gold:#C9A24C;--gold-soft:#E4CE8E;--parchment:#F5EFE1;--parchment-dark:#E8DFC8;--ink:#221A14;--ink-soft:#5A4E42;--measure:42rem;--green:#2F5D3A}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"EB Garamond",Georgia,serif;font-size:1.12rem;line-height:1.6;color:var(--ink);background:var(--parchment-dark)}
+  a{color:var(--burgundy)}
+  h1,h2,h3,h4{font-weight:500;line-height:1.25;margin:0}
+  .wrap{width:min(100% - 2.5rem,60rem);margin-inline:auto}
+  header{background:var(--navy);color:var(--parchment);border-bottom:3px solid var(--gold)}
+  .top{display:flex;align-items:center;gap:.8rem;padding:1rem 0}
+  .top img{width:44px;height:44px;flex:none}
+  .top .name{font-size:1.25rem;font-weight:500}
+  .top .motto{font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft)}
+  .top a{color:var(--gold-soft);margin-left:auto;text-decoration:none}
+  .hero{color:var(--parchment);padding:2.4rem 0 2rem;text-align:center;background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(201,162,76,.16),transparent 70%),var(--navy)}
+  .hero h1{font-size:clamp(2rem,5vw,3rem);color:#fff}
+  .hero p{max-width:var(--measure);margin:.6rem auto 0;color:var(--gold-soft)}
+  .panel{background:var(--parchment);border:1px solid var(--gold);margin:2rem 0;padding:2rem clamp(1.2rem,4vw,3rem);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .panel h2{font-size:1.7rem;color:var(--navy);margin-bottom:.8rem}
+  .panel#queueBanner{border-color:var(--burgundy);background:#FBF3EE}
+  .panel h3{font-size:1.3rem;color:var(--burgundy);margin:1.6rem 0 .6rem;padding-bottom:.3rem;border-bottom:1px solid var(--gold)}
+  label{display:block;font-size:.95rem;color:var(--ink-soft);margin:.9rem 0 .25rem}
+  input[type=text],input[type=tel],input[type=email],input[type=password],select,textarea{font:inherit;width:100%;padding:.55rem .7rem;border:1px solid var(--gold);background:#FBF7EC;color:var(--ink);border-radius:2px}
+  textarea{min-height:5rem}
+  .btn{font:inherit;font-size:1rem;padding:.55rem 1.2rem;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:2px;cursor:pointer;text-decoration:none;display:inline-block}
+  .btn.gold{background:var(--gold);border-color:var(--gold);color:var(--navy-deep)}
+  .btn.ghost{background:transparent;color:var(--navy)}
+  .btn.small{font-size:.9rem;padding:.3rem .8rem}
+  .row{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+  .msg{color:var(--burgundy);font-style:italic;margin-top:.6rem;min-height:1.4em}
+  .tabs{display:flex;gap:.5rem;margin-bottom:1rem}
+  .tabs button{font:inherit;background:none;border:1px solid var(--gold);padding:.4rem 1rem;cursor:pointer;color:var(--navy);border-radius:2px}
+  .tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+  @media (max-width:640px){.two{grid-template-columns:1fr}}
+  .bar{height:.7rem;background:#E3D9BF;border:1px solid var(--gold);border-radius:2px;overflow:hidden;margin:.4rem 0 1rem}
+  .bar b{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--burgundy))}
+  table{width:100%;border-collapse:collapse;font-size:1.02rem}
+  th,td{text-align:left;padding:.5rem .4rem;border-top:1px solid var(--parchment-dark);vertical-align:top}
+  th{font-weight:500;color:var(--ink-soft);font-size:.92rem;letter-spacing:.04em;text-transform:uppercase}
+  .st{display:inline-block;padding:.1rem .55rem;border-radius:2px;font-size:.9rem;white-space:nowrap}
+  .st.none{background:#E3D9BF;color:var(--ink-soft)}
+  .st.reading{background:#F1E6C8;color:var(--navy)}
+  .st.passed{background:#DCE8DC;color:var(--green)}
+  .st.approved{background:var(--green);color:#fff}
+  .st.requested{background:#F3DFD0;color:var(--burgundy)}
+  .st.soon{background:transparent;border:1px dashed var(--gold);color:var(--ink-soft)}
+  .note{font-size:.95rem;color:var(--ink-soft)}
+  .title{font-size:.95rem;color:var(--burgundy);font-style:italic}
+  .check{display:flex;gap:.6rem;align-items:flex-start;margin:.6rem 0}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<img src="images/logo.svg" alt="" width="44" height="44">
+<div><div class="name">The School of The Prophets</div><div class="motto">Veritas · Fides</div></div>
+<span data-school-account style="margin-left:auto;font-size:.95rem"></span><a href="index.html" style="margin-left:1rem">Home</a>
+</div></header>
+
+<section class="hero"><div class="wrap"><h1>Request a Debate</h1><p>Iron sharpeneth iron. Any topic in any course, any lesson, or any note — state your thesis, bring your Scriptures, and the School will meet you.</p></div></section>
+
+<main class="wrap">
+<section class="panel" id="why">
+  <h2>Why the School asks for this</h2>
+  <p>Here the Scripture is the theology. There is no doctrine above the text to defend, so if a course or a note is wrong, the Bishop changes it when the Scripture proves it; and if you are wrong, you have lost nothing and gained a truth. To see an error and say nothing is sin (James 4:17). So the School encourages you to debate — and asks that it be done in order. The whole of this is taught in the course <a href="welcome.html">Welcome to The School of The Prophets</a>.</p>
+  <p class="note">“Iron sharpeneth iron; so a man sharpeneth the countenance of his friend.” — Proverbs 27:17</p>
+</section>
+
+<section class="panel" id="gate" hidden>
+  <h2>Before you request</h2>
+  <div id="gateMsg"></div>
+</section>
+
+<section class="panel" id="form" hidden>
+  <h2>Your request</h2>
+  <p class="note">Requirement met: Robert's Rules of Debate passed. Fill in the five parts below; the request goes to Bishop Robert P. Smith, Sr. and is kept in your student record.</p>
+  <label for="topic">1. The topic — one sentence stating what you believe the Scripture says, so plainly that it can be proved or disproved</label>
+  <input type="text" id="topic" placeholder="For example: The gift of healing did not cease with the apostles">
+  <label for="place">2. The place — which course and lesson, or which reading plan and note</label>
+  <input type="text" id="place" placeholder="For example: Healing and Miracles, lesson 3 — or: Old Testament Reading Plan, note on Genesis 1:2">
+  <label for="position">3. Your position — a short paragraph of what you hold and why</label>
+  <textarea id="position" rows="5"></textarea>
+  <label for="scriptures">4. The Scriptures you rest on — book, chapter and verse</label>
+  <textarea id="scriptures" rows="3" placeholder="For example: Mark 16:17–18; James 5:14–15; 1 Corinthians 12:9"></textarea>
+  <label for="format">5. The form you prefer</label>
+  <select id="format"><option value="written">In writing</option><option value="video">Live by video</option><option value="in person">In person</option></select>
+  <label for="availability">When you are available (days and hours, with your time zone)</label>
+  <input type="text" id="availability" placeholder="For example: evenings after 7 pm, Mexico City time">
+  <div class="row"><button class="btn gold" type="button" id="send">Send the request</button></div>
+  <p class="msg" id="msg"></p>
+</section>
+
+<section class="panel" id="mine" hidden>
+  <h2>My debate requests</h2>
+  <div id="list"></div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="school.js?v=12"></script>
+<script>
+const S=window.School, sb=S.sb, $=s=>document.querySelector(s), esc=S.escapeHtml;
+const Q=new URLSearchParams(location.search);
+const STATUS={received:'Received',scheduled:'Scheduled',answered:'Answered in writing',returned:'Returned — state the thesis more clearly',held:'Debate held',declined:'Declined'};
+function prefill(){ const c=Q.get('course'); const plan=Q.get('plan'); const note=Q.get('note'); const lesson=Q.get('lesson');
+  if(c){ const t=(S.COURSES[c]||{}).title||c; $('#place').value=t+(lesson?', lesson '+lesson:''); }
+  if(plan){ const p={ 'old-testament':'The Old Testament Reading Plan', english:'The Beautiful Reading Plan', japanese:'日本語聖書研究' }[plan]||plan; $('#place').value=p+(note?', the Bishop\u2019s note on '+note:''); } }
+async function start(){
+  prefill();
+  const u=await S.user();
+  if(!u){ $('#gate').hidden=false; $('#gateMsg').innerHTML='<p>Sign in to request a debate; your request is kept in your student record. <a href="account.html">Sign in or create your account</a>, then return here.</p>'; return; }
+  const {data:passed,error}=await sb.rpc('has_passed',{p_course:'roberts-rules-of-debate'});
+  if(error){ $('#gate').hidden=false; $('#gateMsg').innerHTML='<p class="msg">The student records could not be reached: '+esc(error.message)+'</p>'; return; }
+  if(!passed){ $('#gate').hidden=false; $('#gateMsg').innerHTML='<p>A debate without rules is a quarrel, and a quarrel sharpens nobody. Before a request is accepted, complete the course <strong>Robert\u2019s Rules of Debate</strong> with a passing score; once it is passed, this form opens for you.</p><p><a class="btn gold" href="roberts-rules-of-debate.html">Go to Robert\u2019s Rules of Debate</a></p>'; }
+  else { $('#form').hidden=false; }
+  await mine(u);
+}
+async function mine(u){ const {data}=await sb.from('debate_requests').select('*').eq('user_id',u.id).order('requested_at',{ascending:false}); if(!data||!data.length) return; $('#mine').hidden=false;
+  $('#list').innerHTML='<table><thead><tr><th>Sent</th><th>Topic</th><th>Where</th><th>Status</th></tr></thead><tbody>'+data.map(r=>`<tr><td>${S.fmtDate(r.requested_at)}</td><td>${esc(r.topic)}<div class="note">${esc(r.scriptures)}</div></td><td>${esc(r.place)}</td><td><span class="st ${r.status==='held'||r.status==='scheduled'?'approved':'requested'}">${STATUS[r.status]||esc(r.status)}</span>${r.scheduled_for?'<div class="note">'+esc(r.scheduled_for)+'</div>':''}${r.reply?'<div class="note">'+esc(r.reply)+'</div>':''}</td></tr>`).join('')+'</tbody></table>'; }
+$('#send').addEventListener('click',async()=>{
+  const u=await S.user(); if(!u) return; const p=await S.profile();
+  const row={user_id:u.id, student_name:(p&&p.name)||'', email:u.email||'', topic:$('#topic').value.trim(), place:$('#place').value.trim(), position_text:$('#position').value.trim(), scriptures:$('#scriptures').value.trim(), format:$('#format').value, availability:$('#availability').value.trim()};
+  if(!row.topic){ $('#msg').textContent='State the topic as one sentence that can be proved or disproved.'; return; }
+  if(!row.scriptures){ $('#msg').textContent='A debate here is settled by the text: give the Scriptures you rest on.'; return; }
+  $('#send').disabled=true; const {error}=await sb.from('debate_requests').insert(row); $('#send').disabled=false;
+  if(error){ $('#msg').textContent='The request could not be sent: '+error.message; return; }
+  $('#msg').textContent='Sent. The Bishop will schedule the debate, answer it in writing, or send it back for a clearer thesis; you will see the answer here and on your account page.'; ['topic','position','scriptures','availability'].forEach(id=>$('#'+id).value=''); mine(u);
+});
+start();
+</script>
+</body>
+</html>

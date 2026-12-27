@@ -74,6 +74,11 @@
   <p class="note">Every report a student has sent, whoever they named. The person named confirms it from their own sign-in; you may confirm or reject any of them here. Confirming approves that level of mastery.</p>
   <div id="pending"></div>
 </section>
+<section class="panel" id="debatePanel" hidden>
+  <h2>Debate Requests <span class="note" id="debateCount"></span></h2>
+  <p class="note">Any student who has passed Robert's Rules of Debate may request a debate on any course, lesson or note. Schedule it, answer it in writing, or return it for a clearer thesis; the student sees your answer on the request page and on their account page.</p>
+  <div id="debates"></div>
+</section>
 <section class="panel" id="authPanel" hidden>
   <h2>Authorized Instructors and Witnesses</h2>
   <p class="note">Students may name any authorized person (or you) as the instructor or witness for a level of mastery, and that person then confirms or rejects the report from their own sign-in.</p>
@@ -89,7 +94,7 @@
 </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="school.js?v=11"></script>
+<script src="school.js?v=12"></script>
 <script>
 document.querySelectorAll('input[type=password]').forEach(i=>{ const w=document.createElement('div'); w.className='pw'; i.parentNode.insertBefore(w,i); w.appendChild(i); const b=document.createElement('button'); b.type='button'; b.textContent='Show'; b.setAttribute('aria-label','Show password'); b.onclick=()=>{ const s=i.type==='password'; i.type=s?'text':'password'; b.textContent=s?'Hide':'Show'; }; w.appendChild(b); });
 const S=window.School, sb=S.sb, $=s=>document.querySelector(s), esc=S.escapeHtml;
@@ -103,15 +108,20 @@ async function start(){
   if(!u){ $('#gate').hidden=false; $('#board').hidden=true; $('#pendingPanel').hidden=true; $('#authPanel').hidden=true; return; }
   if(!S.isAdminUser(u)){ $('#gate').hidden=false; $('#board').hidden=true; $('#m').textContent='This page is for the Bishop only. You are signed in as '+u.email+'.'; return; }
   $('#gate').hidden=true; $('#board').hidden=false; $('#navOut').hidden=false;
-  const [st,ap,cp,rp,pr,at,au,ct]=await Promise.all([
+  const [st,ap,cp,rp,pr,at,au,ct,dr]=await Promise.all([
     sb.rpc('admin_students'), sb.from('approvals').select('*'), sb.from('course_progress').select('*'),
     sb.from('reading_progress').select('*'), sb.from('practical_requests').select('*').order('requested_at'), sb.from('exam_attempts').select('*').order('taken_at'),
-    sb.from('authorized').select('*'), sb.from('course_time').select('*')
+    sb.from('authorized').select('*'), sb.from('course_time').select('*'), sb.from('debate_requests').select('*').order('requested_at',{ascending:false})
   ]);
-  DATA={students:st.data||[],ap:ap.data||[],cp:cp.data||[],rp:rp.data||[],pr:pr.data||[],at:at.data||[],au:au.data||[],ct:ct.data||[]};
-  $('#pendingPanel').hidden=false; $('#authPanel').hidden=false;
+  DATA={students:st.data||[],ap:ap.data||[],cp:cp.data||[],rp:rp.data||[],pr:pr.data||[],at:at.data||[],au:au.data||[],ct:ct.data||[],dr:dr.data||[]};
+  $('#pendingPanel').hidden=false; $('#authPanel').hidden=false; $('#debatePanel').hidden=false; drawDebates();
   if(st.error) $('#list').innerHTML='<p class="msg">'+esc(st.error.message)+'</p>';
   draw();
+}
+const DSTAT=['received','scheduled','answered','returned','held','declined'];
+function drawDebates(){ const L=DATA.dr||[]; const open=L.filter(r=>r.status==='received').length; $('#debateCount').textContent='('+L.length+(open?', '+open+' new':'')+')';
+  $('#debates').innerHTML= L.length? '<table><thead><tr><td><b>Student</b></td><td><b>Topic · place · Scriptures</b></td><td><b>Position</b></td><td><b>Form · availability</b></td><td><b>Answer</b></td></tr></thead><tbody>'+L.map(r=>`<tr><td>${esc(r.student_name||r.email)}<div class="note">${esc(r.email)}<br>sent ${S.fmtDate(r.requested_at)}</div></td><td><b>${esc(r.topic)}</b><div class="note">${esc(r.place)}</div><div class="note">${esc(r.scriptures)}</div></td><td class="note" style="max-width:18rem">${esc(r.position_text)}</td><td class="note">${esc(r.format)}<br>${esc(r.availability)}</td><td style="min-width:16rem"><select data-dst="${r.id}">${DSTAT.map(x=>'<option value="'+x+'"'+(r.status===x?' selected':'')+'>'+x+'</option>').join('')}</select><input type="text" data-dwhen="${r.id}" placeholder="When and where (if scheduled)" value="${esc(r.scheduled_for||'')}" style="font:inherit;font-size:.9rem;width:100%;margin:.3rem 0;padding:.25rem .4rem;border:1px solid var(--gold);background:#FBF7EC"><textarea data-dreply="${r.id}" placeholder="Your answer to the student" style="font:inherit;font-size:.9rem;width:100%;min-height:3.5rem;padding:.25rem .4rem;border:1px solid var(--gold);background:#FBF7EC">${esc(r.reply||'')}</textarea><button class="btn ok" data-dsave="${r.id}">Save</button></td></tr>`).join('')+'</tbody></table>' : '<p class="note">No requests yet.</p>';
+  document.querySelectorAll('[data-dsave]').forEach(b=>b.onclick=async()=>{ const id=+b.dataset.dsave; const row={status:document.querySelector('[data-dst="'+id+'"]').value, scheduled_for:document.querySelector('[data-dwhen="'+id+'"]').value, reply:document.querySelector('[data-dreply="'+id+'"]').value, updated_at:new Date().toISOString()}; const {error}=await sb.from('debate_requests').update(row).eq('id',id); if(error) alert(error.message); else { b.textContent='Saved'; setTimeout(()=>b.textContent='Save',1500); } });
 }
 function hm(sec){ sec=sec||0; const h=Math.floor(sec/3600), m=Math.round(sec%3600/60); return h?h+"h "+m+"m":m+"m"; }
 function stt(c,t){return `<span class="st ${c}">${t}</span>`;}
