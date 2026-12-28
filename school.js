@@ -3,7 +3,7 @@
   const URL='https://hcalagkylxllmiyrsyuj.supabase.co';
   const KEY='sb_publishable_oB3fMpXhFY5FXsomDn6w0A_NwfBmrvg';
   const sb = window.supabase.createClient(URL, KEY);
-  const ADMIN_EMAIL='robertsmith.live4yeshua@outlook.com';
+  const ADMIN_EMAILS=['robertsmith.live4yeshua@outlook.com','dosomething4yeshua@icloud.com']; const ADMIN_EMAIL=ADMIN_EMAILS[0];
 
   const COURSES = {
     'welcome':{title:'Welcome to The School of The Prophets', built:true},
@@ -134,7 +134,7 @@
   }
 
   async function user(){ const {data}=await sb.auth.getSession(); return data.session?data.session.user:null; }
-  function isAdminUser(u){ return !!u && (u.email||'').toLowerCase()===ADMIN_EMAIL; }
+  function isAdminUser(u){ return !!u && ADMIN_EMAILS.includes((u.email||'').toLowerCase()); }
   async function profile(){ const u=await user(); if(!u) return null; const {data}=await sb.from('profiles').select('*').eq('id',u.id).maybeSingle(); return data; }
   // Competencies: the authorized people a student may send a report to, whether I am one, and the reports waiting for me
   async function authorizedPeople(){ const {data}=await sb.rpc('authorized_people'); return data||[]; }
