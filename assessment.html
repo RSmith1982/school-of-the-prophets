@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="images/logo-64.png">
+<link rel="apple-touch-icon" href="images/logo-180.png">
+<title>Placement Assessment — The School of The Prophets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14213D;--navy-deep:#0E1830;--burgundy:#6B1F2E;--gold:#C9A24C;--gold-soft:#E4CE8E;
+    --parchment:#F5EFE1;--parchment-dark:#E8DFC8;--ink:#221A14;--ink-soft:#5A4E42;--green:#2F6B3A;--red:#8C2B2B;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"EB Garamond",Garamond,"Times New Roman",serif;font-size:1.2rem;line-height:1.6;color:var(--ink);background:var(--parchment-dark)}
+  a{color:var(--burgundy)}
+  button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  h1,h2,h3{font-weight:500;line-height:1.15;margin:0}
+  p{margin:0 0 1em}
+  .wrap{width:min(100% - 2rem,52rem);margin-inline:auto}
+  header{background:var(--navy);color:var(--parchment);border-bottom:3px solid var(--gold)}
+  .top{display:flex;align-items:center;gap:.8rem;padding:1rem 0}
+  .top img{width:44px;height:44px;flex:none}
+  .top .name{font-size:1.25rem;font-weight:500}
+  .top .motto{font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft)}
+  .panel{background:var(--parchment);border:1px solid var(--gold);margin:1.6rem 0;padding:2rem clamp(1.1rem,4vw,2.8rem);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .panel[hidden]{display:none}
+  .eyebrow{font-style:italic;color:var(--ink-soft);font-size:1rem}
+  h1{font-size:clamp(2rem,5vw,2.7rem);color:var(--navy);margin:.2rem 0 1rem}
+  h2{font-size:1.6rem;color:var(--navy);margin:1.6rem 0 .6rem}
+  h3{font-size:1.25rem;color:var(--burgundy);margin:1.1rem 0 .3rem}
+  ul{margin:0 0 1em;padding-left:1.3rem}
+  label{display:block;font-weight:500;margin:.9rem 0 .25rem}
+  input[type=text],input[type=number]{width:100%;font:inherit;padding:.65rem .8rem;border:1px solid var(--gold);background:#fff;color:var(--ink);border-radius:2px}
+  .btn{font:inherit;font-weight:500;background:var(--navy);color:#fff;border:1px solid var(--navy);padding:.7rem 1.5rem;cursor:pointer;border-radius:2px;min-height:48px}
+  .btn:hover{background:var(--navy-deep)}
+  .btn.ghost{background:transparent;color:var(--navy)}
+  .btn.small{padding:.3rem .8rem;min-height:0;font-size:1rem}
+  .btn[disabled]{opacity:.5;cursor:default}
+  .err{color:var(--red);font-weight:500;min-height:1.6em;margin:.6rem 0 0}
+  .rules li{margin:.25rem 0}
+  .bar{height:8px;background:var(--parchment-dark);border:1px solid var(--gold);margin:.4rem 0 1.4rem}
+  .bar i{display:block;height:100%;background:var(--gold);width:0}
+  .qtext{font-size:1.45rem;color:var(--navy);margin:0 0 1.1rem;line-height:1.35}
+  .opts{display:grid;gap:.6rem}
+  .opt{font:inherit;text-align:left;background:#fff;border:1px solid var(--gold);padding:.75rem 1rem;cursor:pointer;color:var(--ink);border-radius:2px;min-height:52px}
+  .opt:hover{background:#FBF7EC}
+  .opt.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .opt.idk{font-style:italic;color:var(--ink-soft);background:transparent;border-style:dashed}
+  .opt.idk.sel{color:#fff;background:var(--ink-soft);border-color:var(--ink-soft)}
+  .row{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-top:1.4rem}
+
+  /* report */
+  .rhead{display:flex;gap:1rem;align-items:center;border-bottom:2px solid var(--gold);padding-bottom:1rem;margin-bottom:1rem}
+  .rhead img{width:64px;height:64px}
+  .rhead .school{font-size:1.5rem;color:var(--navy);font-weight:500}
+  .who{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.3rem 1.5rem;margin:0 0 1.2rem}
+  .who div span{display:block;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+  .who div b{font-weight:500;font-size:1.25rem}
+  .scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+  .score{border:1px solid var(--gold);background:#fff;padding:1rem 1.2rem}
+  .score .lab{font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;color:var(--burgundy)}
+  .score .num{font-size:3rem;line-height:1.1;color:var(--navy);font-weight:500}
+  .score .num small{font-size:1.1rem;color:var(--ink-soft);font-weight:400}
+  .score .gl{font-size:1.2rem;font-weight:500}
+  .score .note{font-size:1rem;color:var(--ink-soft);margin:0}
+  .tablewrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:1.02rem}
+  th,td{border:1px solid var(--gold-soft);padding:.3rem .55rem;text-align:left;vertical-align:top}
+  th{background:var(--navy);color:#fff;font-weight:500}
+  .ok{color:var(--green);font-weight:600}.no{color:var(--red);font-weight:600}.na{color:var(--ink-soft);font-style:italic}
+  .day{border:1px solid var(--gold);background:#fff;padding:.9rem 1.2rem;margin:.8rem 0;break-inside:avoid}
+  .day .d{font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy)}
+  .day ul{margin:.2rem 0 .6rem}
+  .verse{border-left:3px solid var(--gold);padding:.2rem .9rem;font-style:italic;color:var(--ink-soft);margin:.4rem 0}
+  .verse cite{font-style:normal;display:block;font-size:.95rem}
+  .foot{font-size:.95rem;color:var(--ink-soft);border-top:1px solid var(--gold);padding-top:.7rem;margin-top:1.4rem}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media print{
+    body{background:#fff;font-size:11.5pt}
+    header,.noprint,#admin{display:none!important}
+    .panel{border:none;box-shadow:none;margin:0;padding:0;background:#fff}
+    .score,.day{background:#fff}
+    th{background:#fff!important;color:#000;border-bottom:2px solid #000}
+    .score .num{font-size:2.2rem}
+    h2{break-after:avoid}
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <img src="images/logo.svg" alt="">
+  <div><div class="name">The School of The Prophets</div><div class="motto">Veritas · Fides</div></div>
+</div></header>
+
+<main class="wrap">
+
+<section class="panel" id="intro" hidden>
+  <div class="eyebrow">Placement Assessment</div>
+  <h1>Mathematics and the King James New Testament</h1>
+  <p>This assessment shows your grade level in mathematics and in the New Testament of the Holy Bible (King James Version). At the end you receive a report to print, with two scores from 0 to 3300 and your study plan for the next seven days.</p>
+  <h2>Before You Begin</h2>
+  <ul class="rules">
+    <li><b>You may take this assessment only one time.</b> Once you press Begin, it cannot be started over.</li>
+    <li>Work alone. Do not use a calculator, the Holy Bible, a phone, or help from anyone. You may use pencil and paper.</li>
+    <li>The questions grow harder as you go. If you do not know an answer, choose “I Do Not Know Yet.” Guessing makes your study plan less useful to you.</li>
+    <li>Once you move to the next question you cannot go back.</li>
+    <li>Set aside up to one hour in a quiet place.</li>
+  </ul>
+  <form id="startForm" autocomplete="off">
+    <label for="fullName">Full Name</label>
+    <input type="text" id="fullName" maxlength="80" required placeholder="First and last name">
+    <label for="age">Age</label>
+    <input type="number" id="age" min="4" max="110" required inputmode="numeric" style="max-width:9rem">
+    <p class="err" id="startErr" role="alert"></p>
+    <button class="btn" id="startBtn" type="submit">Begin the Assessment</button>
+  </form>
+</section>
+
+<section class="panel" id="blocked" hidden>
+  <div class="eyebrow">Placement Assessment</div>
+  <h1>This Assessment Has Already Been Taken</h1>
+  <p id="blockedMsg">An assessment has already been recorded under this name and age. It may be taken only one time.</p>
+  <p>If you believe this is a mistake, speak with the Bishop. Only the Bishop can authorize another attempt.</p>
+</section>
+
+<section class="panel" id="quiz" hidden>
+  <div class="eyebrow" id="qSection"></div>
+  <div class="bar" aria-hidden="true"><i id="qBar"></i></div>
+  <p class="qtext" id="qText"></p>
+  <div class="opts" id="qOpts"></div>
+  <div class="row"><button class="btn" id="nextBtn" disabled>Next Question</button><span class="eyebrow" id="qCount"></span></div>
+</section>
+
+<section class="panel" id="between" hidden>
+  <div class="eyebrow">Part One Complete</div>
+  <h1>Next: The King James New Testament</h1>
+  <p>You have finished the mathematics part. The second part asks about the New Testament of the Holy Bible. Answer from what you know — do not open the Holy Bible during the assessment.</p>
+  <button class="btn" id="contBtn">Continue</button>
+</section>
+
+<section class="panel" id="report" hidden></section>
+
+<section class="panel noprint" id="admin" hidden>
+  <div class="eyebrow">Administration</div>
+  <h2 style="margin-top:.2rem">Assessment Results</h2>
+  <p class="eyebrow" id="adminNote"></p>
+  <div class="tablewrap"><table id="adminTable"></table></div>
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="school.js?v=13"></script>
+<script>
+"use strict";
+const GRADES=['Kindergarten','Grade 1','Grade 2','Grade 3','Grade 4','Grade 5','Grade 6','Grade 7','Grade 8','Grade 9','Grade 10','Grade 11','Grade 12'];
+// each question: [question, correct answer, wrong, wrong, wrong, skill]
+const MATH=[
+ [['What number comes right after 7?','8','6','9','10','counting in order'],
+  ['3 + 2 = ?','5','4','6','1','adding small numbers'],
+  ['Which number is the biggest?','9','4','6','2','comparing numbers']],
+ [['8 + 7 = ?','15','14','16','13','addition facts to 20'],
+  ['14 − 6 = ?','8','7','9','6','subtraction facts to 20'],
+  ['Which number has 3 tens and 5 ones?','35','53','8','305','tens and ones']],
+ [['46 + 37 = ?','83','73','713','81','adding with regrouping'],
+  ['82 − 45 = ?','37','47','43','33','subtracting with regrouping'],
+  ['A quarter, a dime, and a nickel together are how many cents?','40 cents','35 cents','45 cents','30 cents','counting money']],
+ [['7 × 8 = ?','56','54','48','64','multiplication facts'],
+  ['63 ÷ 9 = ?','7','6','8','9','division facts'],
+  ['Which fraction is equal to 1/2?','3/6','2/3','1/4','3/5','equal fractions']],
+ [['34 × 12 = ?','408','398','102','68','multiplying by two digits'],
+  ['3/8 + 2/8 = ?','5/8','5/16','6/8','1/8','adding fractions with the same denominator'],
+  ['A rectangle is 9 units long and 6 units wide. What is its area?','54 square units','30 square units','15 square units','45 square units','area of a rectangle']],
+ [['2/3 + 1/4 = ?','11/12','3/7','3/12','5/6','adding fractions with different denominators'],
+  ['3.6 × 0.5 = ?','1.8','18','0.18','4.1','multiplying decimals'],
+  ['A box is 4 units long, 3 units wide, and 5 units high. What is its volume?','60 cubic units','12 cubic units','35 cubic units','47 cubic units','volume of a box']],
+ [['3 pencils cost $0.75. At the same price, how much do 8 pencils cost?','$2.00','$1.75','$2.25','$6.00','ratios and unit price'],
+  ['3/4 ÷ 1/8 = ?','6','3/32','4','3/2','dividing fractions'],
+  ['What is 25% of 80?','20','25','32','2','percent of a number']],
+ [['−8 + 5 − (−6) = ?','3','−9','−3','19','adding and subtracting negative numbers'],
+  ['Solve for x:  3x − 7 = 20','x = 9','x = 13/3','x = 27','x = 6','two-step equations'],
+  ['A $40 shirt is on sale for 15% off. What is the sale price?','$34','$25','$36','$6','percent discount']],
+ [['What is the slope of the line through (1, 2) and (4, 11)?','3','9','1/3','13/5','slope of a line'],
+  ['A right triangle has legs of 6 and 8. How long is the hypotenuse?','10','14','100','48','the Pythagorean theorem'],
+  ['2³ × 2⁴ = ?','128','4096','14','49','laws of exponents']],
+ [['Solve the system:  x + y = 10  and  x − y = 4','x = 7, y = 3','x = 6, y = 4','x = 3, y = 7','x = 8, y = 2','systems of equations'],
+  ['Factor:  x² + 5x + 6','(x + 2)(x + 3)','(x + 1)(x + 6)','(x − 2)(x − 3)','(x + 5)(x + 1)','factoring quadratics'],
+  ['Solve:  2(x − 3) > 8','x > 7','x > 5.5','x < 7','x > 1','solving inequalities']],
+ [['What is the sum of the interior angles of a hexagon (six sides)?','720°','360°','540°','1080°','angles of polygons'],
+  ['What is the area of a circle with radius 5?','25π','10π','5π','100π','area of a circle'],
+  ['Two triangles are similar. The first has sides 3, 4, and 5. The shortest side of the second is 9. How long is its longest side?','15','11','12','45','similar triangles']],
+ [['Solve:  x² − 4x − 5 = 0','x = 5 or x = −1','x = −5 or x = 1','x = 4 or x = 5','x = 1 or x = 5','solving quadratic equations'],
+  ['log₂ 32 = ?','5','16','6','4','logarithms'],
+  ['If f(x) = 2x + 1 and g(x) = x², what is f(g(3))?','19','49','13','18','composition of functions']],
+ [['sin 30° = ?','1/2','√3/2','1','√2/2','trigonometric values'],
+  ['What is the limit of (x² − 4)/(x − 2) as x approaches 2?','4','0','2','It does not exist','limits'],
+  ['What is the sum of the first 20 terms of the sequence 3, 7, 11, 15, …?','820','79','1640','800','arithmetic series']]
+];
+const NT=[
+ [['In what town was the Lord Jesus Christ born?','Bethlehem','Nazareth','Jerusalem','Rome','the birth of the Lord Jesus Christ'],
+  ['Who was the mother of the Lord Jesus Christ?','Mary','Martha','Elisabeth','Ruth','the family of the Lord Jesus Christ'],
+  ['How many disciples did the Lord Jesus Christ choose to be his apostles?','Twelve','Seven','Ten','Three','the twelve apostles']],
+ [['With what did the Lord Jesus Christ feed about five thousand men?','Five loaves and two fishes','Seven loaves and one fish','Twelve baskets of bread','Manna from heaven','the feeding of the five thousand'],
+  ['Who baptized the Lord Jesus Christ in the river Jordan?','John the Baptist','Peter','Paul','Andrew','the baptism of the Lord Jesus Christ'],
+  ['When the disciples were in a ship at night, how did the Lord Jesus Christ come to them?','Walking on the sea','In another ship','Swimming','Riding on a cloud','the miracles on the sea']],
+ [['Which man, little of stature, climbed a sycomore tree to see the Lord Jesus Christ?','Zacchaeus','Nicodemus','Bartimaeus','Lazarus','Zacchaeus'],
+  ['How did the Lord Jesus Christ die?','He was crucified on a cross','He was stoned','He died of sickness','He was thrown to lions','the crucifixion'],
+  ['On which day did the Lord Jesus Christ rise from the dead?','The third day','The first day after he died','The seventh day','The fortieth day','the resurrection']],
+ [['Which are the four Gospels?','Matthew, Mark, Luke, and John','Matthew, Mark, Luke, and Acts','Peter, James, John, and Jude','Mark, Luke, John, and Romans','the four Gospels'],
+  ['Which disciple betrayed the Lord Jesus Christ for thirty pieces of silver?','Judas Iscariot','Peter','Thomas','Matthew','the betrayal'],
+  ['In the parable, who stopped to help the man who fell among thieves?','A Samaritan','A priest','A Levite','A Pharisee','the parable of the good Samaritan']],
+ [['Who denied the Lord Jesus Christ three times before the cock crew?','Peter','John','Judas','Thomas','Peter’s denial'],
+  ['Finish John 3:16: “For God so loved the world, that he gave his only begotten ___.”','Son','Word','Spirit','Law','John 3:16'],
+  ['What happened to the disciples on the day of Pentecost?','They were filled with the Holy Ghost and spoke with other tongues','They were all put in prison','They saw the Lord ascend into Heaven','They chose seven deacons','the day of Pentecost']],
+ [['Who was called Saul and met the Lord on the road to Damascus?','Paul','Barnabas','Silas','Timothy','the conversion of Paul'],
+  ['Who was stoned to death in Acts 7, the first to die for his faith after the Lord ascended?','Stephen','James','Philip','Peter','Stephen'],
+  ['Where is the Sermon on the Mount found?','Matthew chapters 5 to 7','Mark chapters 1 to 3','John chapters 14 to 17','Acts chapters 1 and 2','the Sermon on the Mount']],
+ [['Who wrote the Acts of the Apostles?','Luke','Paul','Peter','John','the writers of the New Testament'],
+  ['Which book lists the fruit of the Spirit — love, joy, peace, longsuffering, gentleness, goodness, faith, meekness, temperance?','Galatians','Ephesians','Romans','James','the fruit of the Spirit'],
+  ['Whom did the Lord Jesus Christ raise from the dead after he had been in the grave four days?','Lazarus','The daughter of Jairus','The widow’s son at Nain','Eutychus','the raising of Lazarus']],
+ [['Which chapter begins, “Now faith is the substance of things hoped for, the evidence of things not seen”?','Hebrews 11','Romans 8','James 2','1 Corinthians 13','Hebrews 11, the faith chapter'],
+  ['Which Roman governor delivered the Lord Jesus Christ to be crucified?','Pontius Pilate','Herod','Felix','Caesar Augustus','the trial before Pilate'],
+  ['Which apostle received the Revelation on the isle called Patmos?','John','Peter','Paul','James','the book of Revelation']],
+ [['Finish Ephesians 2:8: “For by grace are ye saved through ___.”','faith','works','the law','baptism','salvation by grace through faith'],
+  ['To whose house was Peter sent in Acts 10, where the Holy Ghost fell on the Gentiles?','Cornelius','Simon the tanner','Lydia','The Philippian jailer','the Gospel going to the Gentiles'],
+  ['Which chapter teaches that without charity “I am nothing”?','1 Corinthians 13','Romans 12','Galatians 5','1 John 4','1 Corinthians 13, the charity chapter']],
+ [['Which book says, “For all have sinned, and come short of the glory of God”?','Romans','Hebrews','Galatians','1 John','the letter to the Romans'],
+  ['Which Pharisee came to the Lord Jesus Christ by night and was told, “Ye must be born again”?','Nicodemus','Gamaliel','Joseph of Arimathaea','Simon','the new birth'],
+  ['Who went with Paul on his first missionary journey?','Barnabas','Silas','Timothy','Titus','Paul’s missionary journeys']],
+ [['In which city were the disciples first called Christians?','Antioch','Jerusalem','Ephesus','Corinth','the church at Antioch'],
+  ['How many churches in Asia are addressed in Revelation chapters 2 and 3?','Seven','Three','Twelve','Ten','the seven churches'],
+  ['In the armour of God in Ephesians 6, what is “the sword of the Spirit”?','The word of God','Faith','Righteousness','Prayer','the armour of God']],
+ [['Which book explains the priesthood of the Lord Jesus Christ “after the order of Melchisedec”?','Hebrews','Romans','Revelation','1 Peter','the letter to the Hebrews'],
+  ['Which book says, “faith without works is dead”?','James','Romans','Galatians','Jude','the letter of James'],
+  ['What question did the apostles and elders settle at Jerusalem in Acts 15?','Whether Gentile believers must be circumcised and keep the law of Moses','Who should replace Judas as an apostle','Whether Paul was a true apostle','Where the Gospel should be preached first','the council at Jerusalem']],
+ [['Which letter did Paul write about a servant named Onesimus?','Philemon','Titus','Colossians','2 Timothy','the letter to Philemon'],
+  ['In 1 Corinthians 15, the risen Lord Jesus Christ is called “the firstfruits of” whom?','Them that slept','The Gentiles','The twelve','The harvest of the earth','the resurrection of the dead'],
+  ['Finish 2 Timothy 3:16: all scripture “is profitable for doctrine, for reproof, for correction, for ___.”','instruction in righteousness','the saving of the soul','the edifying of the church','wisdom and knowledge','the inspiration of scripture']]
+];
+// one lesson per grade: [title, goal, steps]
+const MATH_L=[
+ ['Counting and Comparing','Count to 20, tell which number is more, and add small numbers.',['Count 20 objects aloud, then count backward from 10.','Lay out two groups of objects and say which has more.','Solve ten sums to 5 with objects, then write them.']],
+ ['Addition and Subtraction to 20','Know addition and subtraction facts to 20 and read tens and ones.',['Make flash cards for the facts you missed and drill them twice today.','Build five two-digit numbers with bundles of ten and single sticks.','Write and solve 15 mixed problems to 20.']],
+ ['Regrouping and Money','Add and subtract two-digit numbers with regrouping and count coins.',['Work 10 addition problems that carry a ten.','Work 10 subtraction problems that borrow a ten.','Count out five different amounts of coins under one dollar.']],
+ ['Multiplication, Division, and Fractions','Know the times tables to 9, divide, and find equal fractions.',['Write the 6, 7, 8, and 9 times tables from memory; drill what you miss.','Turn 12 multiplication facts into division facts.','Fold paper to show that 1/2 = 2/4 = 3/6; write five more equal pairs.']],
+ ['Larger Multiplication, Fractions, and Area','Multiply by two digits, add like fractions, and find area.',['Work 8 two-digit by two-digit multiplications; check by estimating.','Add and subtract 10 pairs of fractions with the same denominator.','Measure three rectangles at home and find the area of each.']],
+ ['Fractions, Decimals, and Volume','Add unlike fractions, multiply decimals, and find volume.',['Find a common denominator and add 10 pairs of unlike fractions.','Multiply 10 decimal problems; place the decimal point by counting places.','Measure two boxes and find the volume of each.']],
+ ['Ratios, Dividing Fractions, and Percent','Solve unit-price problems, divide fractions, and find a percent of a number.',['Find the unit price of five items, then the price of a different amount.','Divide 10 pairs of fractions by multiplying by the reciprocal.','Find 10%, 25%, and 50% of ten different numbers.']],
+ ['Negative Numbers and Equations','Work with negative numbers and solve two-step equations.',['Use a number line to work 15 problems with negative numbers.','Solve 10 two-step equations; check each answer by substituting.','Work 5 sale-price problems with a percent discount.']],
+ ['Slope, the Pythagorean Theorem, and Exponents','Find slope, use a² + b² = c², and apply the laws of exponents.',['Find the slope between 8 pairs of points; graph two of them.','Find the missing side of 8 right triangles.','Simplify 12 expressions using the product and quotient laws of exponents.']],
+ ['Algebra: Systems, Factoring, and Inequalities','Solve systems of two equations, factor quadratics, and solve inequalities.',['Solve 6 systems, three by adding the equations and three by substitution.','Factor 10 quadratics of the form x² + bx + c; multiply back to check.','Solve and graph 8 inequalities on a number line.']],
+ ['Geometry: Polygons, Circles, and Similar Figures','Find angle sums, areas of circles, and missing sides of similar figures.',['Use (n − 2) × 180° to find the angle sum of polygons with 3 to 10 sides.','Find the area and circumference of 6 circles.','Set up proportions to find missing sides in 6 pairs of similar triangles.']],
+ ['Advanced Algebra: Quadratics, Logarithms, and Functions','Solve quadratic equations, evaluate logarithms, and compose functions.',['Solve 8 quadratics by factoring and by the quadratic formula.','Rewrite 10 logarithms as exponents and evaluate them.','Find f(g(x)) and g(f(x)) for 6 pairs of functions.']],
+ ['Trigonometry, Limits, and Series','Know the trigonometric values, find simple limits, and sum arithmetic series.',['Draw the 30-60-90 and 45-45-90 triangles; memorize sin, cos, and tan of 30°, 45°, and 60°.','Find 8 limits by factoring and cancelling.','Find the nth term and the sum of 6 arithmetic series.']]
+];
+// one lesson per grade: [title, readings, memory verse, reference, steps]
+const NT_L=[
+ ['The Birth of the Lord Jesus Christ','Luke 2:1–20 and Matthew 2:1–12','For unto you is born this day in the city of David a Saviour, which is Christ the Lord.','Luke 2:11',['Hear the readings aloud and tell the story back in your own words.','Name the town, the mother, and who came to see the child.','Say the memory verse five times.']],
+ ['His Baptism and His Miracles','Matthew 3:13–17 and Matthew 14:13–33','Suffer little children, and forbid them not, to come unto me: for of such is the kingdom of heaven.','Matthew 19:14',['Read both passages aloud.','Tell who baptized him, how the five thousand were fed, and what happened on the sea.','Draw one of the miracles and explain your picture.']],
+ ['The Cross and the Empty Tomb','Luke 19:1–10, Luke 23:33–49, and Luke 24:1–12','He is not here: for he is risen, as he said. Come, see the place where the Lord lay.','Matthew 28:6',['Read the three passages.','Tell the story of Zacchaeus, then tell what happened at the cross and on the third day.','Write the memory verse from memory.']],
+ ['The Gospels, the Twelve, and the Parables','Matthew 10:1–4, Matthew 26:14–16, and Luke 10:25–37','And as ye would that men should do to you, do ye also to them likewise.','Luke 6:31',['Write the names of the four Gospels in order and the names of the twelve apostles.','Read the parable of the good Samaritan and tell who was the neighbour.','Tell how one of the twelve betrayed the Lord, and for what price.']],
+ ['Peter, John 3:16, and Pentecost','Luke 22:54–62, John 3:1–21, and Acts 2:1–41','For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.','John 3:16',['Read the three passages.','Tell how Peter denied the Lord and how the same Peter preached at Pentecost.','Write John 3:16 from memory.']],
+ ['Stephen, Paul, and the Sermon on the Mount','Acts 6:8–7:60, Acts 9:1–22, and Matthew 5','But ye shall receive power, after that the Holy Ghost is come upon you: and ye shall be witnesses unto me both in Jerusalem, and in all Judaea, and in Samaria, and unto the uttermost part of the earth.','Acts 1:8',['Read the passages and write three sentences about Stephen and three about Saul.','List the Beatitudes from Matthew 5.','Find where the Sermon on the Mount begins and ends.']],
+ ['Acts, the Fruit of the Spirit, and Lazarus','Acts 1:1–11, Galatians 5:16–26, and John 11:1–45','But the fruit of the Spirit is love, joy, peace, longsuffering, gentleness, goodness, faith, Meekness, temperance: against such there is no law.','Galatians 5:22–23',['Read the passages; note who wrote Acts and to whom.','Write the nine parts of the fruit of the Spirit from memory.','Tell the account of Lazarus in order.']],
+ ['Faith, the Trial, and the Revelation','Hebrews 11, John 18:28–19:16, and Revelation 1','Now faith is the substance of things hoped for, the evidence of things not seen.','Hebrews 11:1',['Read Hebrews 11 and list ten people named for their faith.','Read the trial and write what Pilate said and did.','Read Revelation 1 and note who wrote it and where he was.']],
+ ['Grace, the Gentiles, and Charity','Ephesians 2, Acts 10, and 1 Corinthians 13','For by grace are ye saved through faith; and that not of yourselves: it is the gift of God: Not of works, lest any man should boast.','Ephesians 2:8–9',['Read Ephesians 2 and explain verses 8 and 9 in writing.','Read Acts 10 and tell what happened at the house of Cornelius.','Read 1 Corinthians 13 and list what charity does and does not do.']],
+ ['Romans, the New Birth, and the First Journey','Romans 3, John 3:1–21, and Acts 13–14','For the wages of sin is death; but the gift of God is eternal life through Jesus Christ our Lord.','Romans 6:23',['Read Romans 3 and outline its argument in five points.','Explain in a paragraph what “Ye must be born again” means from John 3.','Trace Paul and Barnabas through Acts 13–14 and list the cities.']],
+ ['Antioch, the Seven Churches, and the Armour of God','Acts 11:19–30, Revelation 2–3, and Ephesians 6:10–20','Put on the whole armour of God, that ye may be able to stand against the wiles of the devil.','Ephesians 6:11',['Read Acts 11:19–30 and note what first happened at Antioch.','Make a chart of the seven churches: what is praised and what is rebuked.','List each piece of the armour of God and what it stands for.']],
+ ['Hebrews, James, and the Council at Jerusalem','Hebrews 7, James 2, and Acts 15','For as the body without the spirit is dead, so faith without works is dead also.','James 2:26',['Read Hebrews 7 and explain the order of Melchisedec in a paragraph.','Read James 2 and explain how faith and works go together.','Read Acts 15 and write the question, the debate, and the decision.']],
+ ['Philemon, the Resurrection, and the Scripture','Philemon, 1 Corinthians 15, and 2 Timothy 3','All scripture is given by inspiration of God, and is profitable for doctrine, for reproof, for correction, for instruction in righteousness:','2 Timothy 3:16',['Read Philemon and explain what Paul asks concerning Onesimus.','Read 1 Corinthians 15 and outline its teaching on the resurrection.','Read 2 Timothy 3 and write what scripture is profitable for.']]
+];
+
+const KEY='sotp-assessment-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S=null, picked=null;
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+function show(id){ ['intro','blocked','quiz','between','report'].forEach(p=>{ $(p).hidden=(p!==id); }); window.scrollTo(0,0); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const sb=()=> (window.School&&School.sb)||null;
+async function rpc(name,args){ // null when the records service cannot answer
+  try{ const c=sb(); if(!c) return null; const r=await c.rpc(name,args||{}); if(r.error) return null; return r.data; }catch(e){ return null; }
+}
+
+/* ---------- starting ---------- */
+$('startForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('fullName').value.trim().replace(/\s+/g,' '); const age=parseInt($('age').value,10);
+  if(name.split(' ').length<2||name.length<5){ $('startErr').textContent='Please enter your full name — first and last.'; return; }
+  if(!(age>=4&&age<=110)){ $('startErr').textContent='Please enter your age.'; return; }
+  $('startBtn').disabled=true; $('startErr').textContent='';
+  const r=await rpc('assessment_start',{p_name:name,p_age:age});
+  if(r&&r.allowed===false){ show('blocked'); return; }
+  S={name,age,started:Date.now(),sid:r&&r.id||null,token:r&&r.token||null,
+     part:'math',g:0,q:0,order:{},ans:{math:[],nt:[]},stop:{},done:false};
+  save(); renderQ();
+});
+
+/* ---------- questions ---------- */
+const bank=()=> S.part==='math'?MATH:NT;
+function renderQ(){
+  show('quiz'); picked=null; $('nextBtn').disabled=true;
+  const k=S.part+'-'+S.g+'-'+S.q;
+  if(!S.order[k]){ S.order[k]=shuffle([1,2,3,4]); save(); }
+  if(!S.order[S.part+'-'+S.g]){ S.order[S.part+'-'+S.g]=shuffle([0,1,2]); save(); }
+  const item=bank()[S.g][S.order[S.part+'-'+S.g][S.q]];
+  $('qSection').textContent=(S.part==='math'?'Part One — Mathematics':'Part Two — The King James New Testament');
+  $('qText').textContent=item[0];
+  const done=S.g*3+S.q; $('qBar').style.width=(done/39*100)+'%';
+  $('qCount').textContent='Question '+(done+1);
+  const box=$('qOpts'); box.innerHTML='';
+  S.order[k].forEach(i=>{ const b=document.createElement('button'); b.type='button'; b.className='opt'; b.textContent=item[i]; b.onclick=()=>pick(b,i===1); box.appendChild(b); });
+  const d=document.createElement('button'); d.type='button'; d.className='opt idk'; d.textContent='I Do Not Know Yet'; d.onclick=()=>pick(d,false); box.appendChild(d);
+}
+function pick(b,right){ document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); picked=right; $('nextBtn').disabled=false; }
+$('nextBtn').addEventListener('click',()=>{
+  if(picked===null) return;
+  const a=S.ans[S.part]; a[S.g]=a[S.g]||[]; a[S.g][S.order[S.part+'-'+S.g][S.q]]=picked?1:0;
+  S.q++;
+  if(S.q>=3){ S.q=0; S.g++;
+    // the part ends after two grades in a row are not passed, or at the end of Grade 12
+    const pass=g=>a[g].reduce((x,y)=>x+y,0)>=2;
+    if(S.g>=13||(S.g>=2&&!pass(S.g-1)&&!pass(S.g-2))){ S.stop[S.part]=S.g; return endPart(); }
+  }
+  save(); renderQ();
+});
+function endPart(){
+  if(S.part==='math'){ S.part='nt'; S.g=0; S.q=0; S.between=true; save(); show('between'); }
+  else finish();
+}
+$('contBtn').addEventListener('click',()=>{ S.between=false; save(); renderQ(); });
+
+/* ---------- scoring ---------- */
+function scorePart(part){
+  const a=S.ans[part], tested=S.stop[part]; let earned=0,total=0,level=-1,miss=0,open=true; const rows=[];
+  for(let g=0;g<13;g++){
+    const w=1+g*0.25; total+=3*w;
+    if(g<tested){ const c=a[g].reduce((x,y)=>x+y,0); earned+=c*w; rows.push(c);
+      if(open){ if(c>=2) level=g; else if(++miss>=2) open=false; } }
+    else rows.push(null);
+  }
+  return {score:Math.round(3300*earned/total/10)*10, level, rows};
+}
+function gradeName(l){ return l<0?'Beginning (Before Kindergarten)':GRADES[l]; }
+function plan(part,res){ // six lessons: the lowest grades with something missed first, then review of the grades already passed
+  const B=part==='math'?MATH:NT, a=S.ans[part], out=[];
+  for(let g=0;g<13&&out.length<6;g++){ const c=res.rows[g]; if(c!==null&&c<3) out.push({g,missed:B[g].filter((q,i)=>!a[g][i]).map(q=>q[5]),kind:'Study'}); }
+  for(let g=12;g>=0&&out.length<6;g--){ if(res.rows[g]!==null&&!out.some(o=>o.g===g)) out.push({g,missed:[],kind:'Review'}); }
+  for(let g=0;g<13&&out.length<6;g++){ if(!out.some(o=>o.g===g)) out.push({g,missed:[],kind:'New Material'}); }
+  return out;
+}
+async function finish(){
+  const m=scorePart('math'), n=scorePart('nt');
+  S.done=true; S.finished=Date.now(); S.result={m,n,mPlan:plan('math',m),nPlan:plan('nt',n)};
+  save(); renderReport();
+  await rpc('assessment_finish',{p_id:S.sid,p_token:S.token,p_math:m.score,p_nt:n.score,p_math_grade:gradeName(m.level),p_nt_grade:gradeName(n.level),
+    p_minutes:Math.round((S.finished-S.started)/60000),p_report:{math:m.rows,nt:n.rows}});
+}
+
+/* ---------- report ---------- */
+function renderReport(){
+  const R=S.result, d=new Date(S.finished);
+  const date=d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+  const usual=Math.min(12,Math.max(0,S.age-5));
+  const cmp=l=> S.age>18?'':(l>usual?'Above the usual grade for age '+S.age+'.':l===usual?'At the usual grade for age '+S.age+'.':'The usual grade for age '+S.age+' is '+GRADES[usual]+'.');
+  const cell=c=>c===null?'<td class="na">Not reached</td>':'<td class="'+(c>=2?'ok':'no')+'">'+c+' of 3</td>';
+  let rows=''; for(let g=0;g<13;g++) rows+='<tr><td>'+GRADES[g]+'</td>'+cell(R.m.rows[g])+cell(R.n.rows[g])+'</tr>';
+  const miss=o=>o.missed.length?'<p style="margin:0 0 .3em"><b>Needs study:</b> '+esc(o.missed.join('; '))+'.</p>':'';
+  let days='';
+  for(let i=0;i<6;i++){
+    const mo=R.mPlan[i], no=R.nPlan[i], ML=MATH_L[mo.g], NL=NT_L[no.g];
+    const when=new Date(S.finished+(i+1)*86400000).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+    days+='<div class="day"><div class="d">Day '+(i+1)+' — '+when+'</div>'+
+      '<h3>Mathematics: '+esc(ML[0])+' <span class="eyebrow">('+GRADES[mo.g]+' · '+mo.kind+')</span></h3>'+
+      '<p style="margin:0 0 .3em"><b>Goal:</b> '+esc(ML[1])+'</p>'+miss(mo)+'<ul>'+ML[2].map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>'+
+      '<h3>New Testament: '+esc(NL[0])+' <span class="eyebrow">('+GRADES[no.g]+' · '+no.kind+')</span></h3>'+
+      '<p style="margin:0 0 .3em"><b>Read in the Holy Bible (King James Version):</b> '+esc(NL[1])+'</p>'+miss(no)+'<ul>'+NL[4].map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>'+
+      '<div class="verse">“'+esc(NL[2])+'”<cite>'+esc(NL[3])+' — Memory Verse</cite></div></div>';
+  }
+  const d7=new Date(S.finished+7*86400000).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  days+='<div class="day"><div class="d">Day 7 — '+d7+'</div><h3>Review and Rest</h3><ul>'+
+    '<li>Rework every mathematics problem you missed during the week until each is correct.</li>'+
+    '<li>Say all six memory verses aloud from memory to a parent or teacher.</li>'+
+    '<li>Tell someone the most important thing you learned from the New Testament this week.</li>'+
+    '<li>Give thanks to God, and rest.</li></ul></div>';
+  $('report').innerHTML=
+    '<div class="rhead"><img src="images/logo.svg" alt=""><div><div class="school">The School of The Prophets</div><div class="eyebrow">Placement Assessment Report — Mathematics and the King James New Testament</div></div></div>'+
+    '<div class="who"><div><span>Name</span><b>'+esc(S.name)+'</b></div><div><span>Age</span><b>'+S.age+'</b></div><div><span>Date</span><b>'+date+'</b></div></div>'+
+    '<div class="scores">'+
+      '<div class="score"><div class="lab">Mathematics</div><div class="num">'+R.m.score+' <small>of 3300</small></div><div class="gl">Grade Level: '+gradeName(R.m.level)+'</div><p class="note">'+cmp(R.m.level)+'</p></div>'+
+      '<div class="score"><div class="lab">King James New Testament</div><div class="num">'+R.n.score+' <small>of 3300</small></div><div class="gl">Grade Level: '+gradeName(R.n.level)+'</div><p class="note">'+cmp(R.n.level)+'</p></div>'+
+    '</div>'+
+    '<div class="row noprint"><button class="btn" id="printBtn">Print This Report</button><span class="eyebrow">Print or save it now and give it to your parent or teacher.</span></div>'+
+    '<h2>Results by Grade</h2><div class="tablewrap"><table><tr><th>Grade</th><th>Mathematics</th><th>New Testament</th></tr>'+rows+'</table></div>'+
+    '<p class="eyebrow" style="margin-top:.5rem">A grade is passed with 2 of 3 correct. Each part ends after two grades in a row are not passed. Harder questions count more toward the score.</p>'+
+    '<h2>Study Plan for the Next Seven Days</h2>'+days+
+    '<div class="foot">'+esc(S.name)+' · Age '+S.age+' · '+date+' · This assessment may be taken only one time.</div>';
+  show('report');
+  $('printBtn').onclick=()=>window.print();
+}
+
+/* ---------- administration ---------- */
+async function adminPanel(){
+  try{ const u=await School.user(); if(!School.isAdminUser||!School.isAdminUser(u)) return; }catch(e){ return; }
+  $('admin').hidden=false;
+  const data=await rpc('assessment_results');
+  if(data===null){ $('adminNote').textContent='Results are not being saved to the school records yet.'; return; }
+  $('adminNote').textContent=data.length?data.length+' assessment'+(data.length===1?'':'s')+' on record.':'No assessments on record yet.';
+  $('adminTable').innerHTML='<tr><th>Name</th><th>Age</th><th>Date</th><th>Mathematics</th><th>New Testament</th><th>Minutes</th><th></th></tr>'+
+    data.map(r=>'<tr><td>'+esc(r.name)+'</td><td>'+r.age+'</td><td>'+new Date(r.started_at).toLocaleDateString()+'</td>'+
+      (r.finished_at?'<td>'+r.math_score+' · '+esc(r.math_grade)+'</td><td>'+r.nt_score+' · '+esc(r.nt_grade)+'</td><td>'+r.minutes+'</td>':'<td colspan="3" class="na">Started, not finished</td>')+
+      '<td><button class="btn ghost small" data-retake="'+r.id+'">Authorize Retake</button></td></tr>').join('');
+  $('adminTable').querySelectorAll('[data-retake]').forEach(b=>b.onclick=async()=>{ b.disabled=true; await rpc('assessment_authorize_retake',{p_id:b.dataset.retake}); adminPanel(); });
+}
+
+/* ---------- boot ---------- */
+(async function(){
+  S=load();
+  if(S&&S.sid){ const st=await rpc('assessment_status',{p_id:S.sid,p_token:S.token}); if(st==='retake'){ try{localStorage.removeItem(KEY);}catch(e){} S=null; } }
+  if(!S) show('intro');
+  else if(S.done) renderReport();
+  else if(S.between) show('between');
+  else renderQ();
+  adminPanel();
+})();
+</script>
+</body>
+</html>
