@@ -77,7 +77,14 @@
   .music input[type=range]{width:7rem;accent-color:var(--burgundy)}
   .music .now{font-size:.92rem;color:var(--ink-soft);font-style:italic}
   .music .credit{font-size:.82rem;color:var(--ink-soft);margin-left:auto}
-  @media print{.music,.hw .tip{display:none!important}}
+  .voice{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:0 0 1rem;padding:.7rem 1rem;border:1px solid var(--gold);background:#FBF7EC;font-size:1rem}
+  .voice .lbl{color:var(--navy);font-weight:500}
+  .voice .now{font-size:.92rem;color:var(--ink-soft);font-style:italic}
+  .voice progress{width:9rem;height:.5rem;accent-color:var(--burgundy)}
+  .tools .listen{white-space:nowrap}
+  .tools .listen.soon{opacity:.55;cursor:default}
+  .tools .listen.playing{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
+  @media print{.music,.voice,.hw .tip{display:none!important}}
   .bnote{max-width:var(--measure);margin:.3rem 0 .9rem;padding:.7rem 1rem .7rem 1.1rem;border-left:4px solid var(--burgundy);background:#F3EBD9;font-size:1.02rem;line-height:1.5;text-align:left}
   .bnote .who{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);font-weight:600;text-decoration:none}
   .bnote .who .arrow{display:inline-block;transition:transform .15s}
@@ -152,6 +159,14 @@
   <label style="display:flex;align-items:center;gap:.4rem;font-size:.95rem">Volume <input type="range" id="musicVol" min="0" max="100" value="35"></label>
   <span class="now" id="musicNow">The music follows the reading on your screen.</span>
   <span class="credit">Music licensed from Melody Loops</span>
+</div>
+<div class="voice" id="voice">
+  <span class="lbl">🔊 Listen</span>
+  <button class="btn" type="button" id="voicePlay">Play from the top</button>
+  <button class="btn ghost" type="button" id="voiceStop">Stop</button>
+  <label style="display:flex;align-items:center;gap:.4rem;font-size:.95rem">Speed <select id="voiceRate"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.15">Quick</option><option value="1.3">Fast</option></select></label>
+  <progress id="voiceBar" value="0" max="1" hidden></progress>
+  <span class="now" id="voiceNow">One voice reads the plan to you; press Listen on any reading, and it goes on to the next by itself.</span>
 </div>
 <div class="progress" id="progress"></div>
 <p class="intro" style="max-width:var(--measure);color:var(--ink-soft)">Shaded lines are Psalms; readings marked <span class="added-mark">✦</span> are from Enoch and the Maccabees; <span class="prophecy-mark">prophecy is in purple</span>. Readings are numbered in order; read one or several a day, as you are able.</p>
@@ -240,7 +255,7 @@ DATA.plan.forEach(e=>{
   const li=document.createElement('li'); li.dataset.n=e.n; li.id='reading-'+e.n; if(e.ps) li.classList.add('ps'); if(e.added) li.classList.add('added'); if(done.has(e.n)) li.classList.add('done');
   li.innerHTML=`<span class="num">${e.n}</span><input type="checkbox" aria-label="Mark reading ${e.n} as read" ${done.has(e.n)?'checked':''}>
   <div><span class="ref">${refName(e)}</span>${e.note?`<span class="note">${e.note}</span>`:''}</div>
-  <div class="tools"><button class="btn" type="button">Read</button></div>`;
+  <div class="tools"><button class="btn" type="button">Read</button><button class="btn ghost listen" type="button" data-listen="${e.n}">▶ Listen</button></div>`;
   const btn=li.querySelector('button');
   btn.addEventListener('click',()=>toggle(li,e));
   li.querySelector('input').addEventListener('change',ev=>{ if(ev.target.checked){done.add(e.n);li.classList.add('done')} else {done.delete(e.n);li.classList.remove('done')} save(); progress(); });
@@ -292,7 +307,7 @@ const Music=(()=>{
   const tg=document.getElementById('musicToggle'), vol=document.getElementById('musicVol'), now=document.getElementById('musicNow');
   vol.value=st.vol; a.volume=st.vol/100;
   function keep(){ try{localStorage.setItem(KEYM,JSON.stringify(st))}catch(e){} }
-  function play(id){ if(cur===id && !a.paused) return; clearInterval(fade); const start=()=>{ cur=id; a.src='music/'+id+'.mp3'; a.volume=0; a.play().catch(()=>{}); let v=0; fade=setInterval(()=>{ v=Math.min(st.vol/100,v+0.03); a.volume=v; if(v>=st.vol/100) clearInterval(fade); },120); now.textContent='Playing: '+TRACK_NAMES[id]+(current?' — reading '+current.n:''); };
+  function play(id){ if(cur===id && !a.paused) return; clearInterval(fade); const start=()=>{ cur=id; a.src='music/'+id+'.mp3'; a.volume=0; a.play().catch(()=>{}); let v=0; fade=setInterval(()=>{ v=Math.min(level(),v+0.03); a.volume=v; if(v>=level()) clearInterval(fade); },120); now.textContent='Playing: '+TRACK_NAMES[id]+(current?' — reading '+current.n:''); };
     if(!a.paused && cur){ let v=a.volume; fade=setInterval(()=>{ v=Math.max(0,v-0.05); a.volume=v; if(v<=0){ clearInterval(fade); start(); } },80); } else start(); }
   function stop(){ clearInterval(fade); clearTimeout(pending); a.pause(); now.textContent='The music follows the reading on your screen.'; }
   function render(){ tg.textContent=on?'Turn off':'Turn on'; tg.classList.toggle('gold',on); }
@@ -303,12 +318,37 @@ const Music=(()=>{
   // the page opens with the music on; where the browser will not start sound by itself, it starts at the first touch or key
   if(on){ const first=()=>{ document.removeEventListener('pointerdown',first); document.removeEventListener('keydown',first); if(on && a.paused) follow(0); };
     follow(0); setTimeout(()=>{ if(on && a.paused){ now.textContent='Touch the page and the music begins.'; document.addEventListener('pointerdown',first); document.addEventListener('keydown',first); } },1500); }
-  vol.addEventListener('input',()=>{ st.vol=+vol.value; keep(); clearInterval(fade); a.volume=st.vol/100; });
+  vol.addEventListener('input',()=>{ st.vol=+vol.value; keep(); clearInterval(fade); a.volume=level(); });
   let tick=null; window.addEventListener('scroll',()=>{ if(!on) return; clearTimeout(tick); tick=setTimeout(()=>follow(),250); },{passive:true});
   render();
-  return { reading(e){ if(on){ current=e; clearTimeout(pending); play(trackFor(e)); } } };
+  let ducked=false; function level(){ return (st.vol/100)*(ducked?0.25:1); }
+  return { reading(e){ if(on){ current=e; clearTimeout(pending); play(trackFor(e)); } }, duck(d){ ducked=!!d; if(!a.paused){ clearInterval(fade); a.volume=level(); } } };
 })();
 
+// ---- One Voice: a single natural voice reads each reading aloud (audio/ot/rNNN.mp3), and goes on to the next reading by itself.
+const Voice=(()=>{
+  const KEYV='sotp-ot-voice'; let st={rate:1}; try{Object.assign(st,JSON.parse(localStorage.getItem(KEYV)||'{}'))}catch(e){}
+  const a=new Audio(); a.preload='none'; let have={}, cur=0;
+  const play=document.getElementById('voicePlay'), stopB=document.getElementById('voiceStop'), rate=document.getElementById('voiceRate'), bar=document.getElementById('voiceBar'), now=document.getElementById('voiceNow');
+  rate.value=String(st.rate); a.playbackRate=st.rate;
+  function keep(){ try{localStorage.setItem(KEYV,JSON.stringify(st))}catch(e){} }
+  function file(n){ return 'audio/ot/r'+String(n).padStart(3,'0')+'.mp3'; }
+  function btnOf(n){ return document.querySelector('button[data-listen="'+n+'"]'); }
+  function mark(){ document.querySelectorAll('button.listen').forEach(b=>{ const n=+b.dataset.listen; b.classList.toggle('playing', n===cur && !a.paused); if(!have[n]){ b.classList.add('soon'); b.textContent='Audio soon'; b.title='This reading is being recorded; it will appear here when it is ready.'; } else if(n!==cur || a.paused){ b.classList.remove('soon'); b.textContent='▶ Listen'; b.title='Listen to reading '+n; } else b.textContent='❚❚ Pause'; }); }
+  function nextWith(n){ for(let k=n+1;k<=DATA.plan.length;k++) if(have[k]) return k; return 0; }
+  function start(n){ if(!have[n]) return; cur=n; const li=document.querySelector('ol.plan li[data-n="'+n+'"]'); if(li){ if(!li.querySelector('.reader')) toggle(li,DATA.plan[n-1],true); li.scrollIntoView({behavior:'smooth',block:'start'}); }
+    a.src=file(n); a.playbackRate=st.rate; a.play().catch(()=>{ now.textContent='Touch the page, then press Listen.'; }); Music.duck(true); bar.hidden=false; now.textContent='Reading '+n+' — '+refName(DATA.plan[n-1]); mark(); }
+  function stop(){ a.pause(); Music.duck(false); bar.hidden=true; now.textContent='One voice reads the plan to you; press Listen on any reading, and it goes on to the next by itself.'; mark(); }
+  a.addEventListener('timeupdate',()=>{ if(a.duration) bar.value=a.currentTime/a.duration; });
+  a.addEventListener('ended',()=>{ const k=nextWith(cur); if(k){ done.add(cur); const li=document.querySelector('ol.plan li[data-n="'+cur+'"]'); if(li){ li.classList.add('done'); li.querySelector('input').checked=true; } save(); progress(); start(k); } else { stop(); now.textContent='That is the last reading recorded so far; more are being added.'; } });
+  a.addEventListener('pause',mark); a.addEventListener('play',mark);
+  document.addEventListener('click',ev=>{ const b=ev.target.closest('button[data-listen]'); if(!b) return; const n=+b.dataset.listen; if(!have[n]) return; if(n===cur && !a.paused){ a.pause(); Music.duck(false); return; } if(n===cur && a.src){ a.play(); Music.duck(true); return; } start(n); });
+  play.addEventListener('click',()=>{ if(cur && a.paused && a.src){ a.play(); Music.duck(true); return; } const k=nextWith(0); if(k) start(k); });
+  stopB.addEventListener('click',stop);
+  rate.addEventListener('change',()=>{ st.rate=+rate.value; keep(); a.playbackRate=st.rate; });
+  fetch('audio/ot/index.json?v='+Date.now()).then(r=>r.ok?r.json():{readings:{}}).then(j=>{ have=j.readings||{}; const k=Object.keys(have).length; if(k<DATA.plan.length) now.textContent='One voice reads the plan to you. '+k+' of '+DATA.plan.length+' readings are recorded so far; the rest are being added.'; mark(); }).catch(()=>{ mark(); });
+  return { stop };
+})();
 const items=[...document.querySelectorAll('ol.plan li')].filter(li=>+li.dataset.n>0);
 document.getElementById('openAll').addEventListener('click',()=>{items.forEach(li=>toggle(li,DATA.plan[+li.dataset.n-1],true));document.getElementById('msg').textContent='Every reading is open. Use Print to save the whole plan.';});
 document.getElementById('closeAll').addEventListener('click',()=>{items.forEach(li=>{const r=li.querySelector('.reader');if(r){r.remove();li.querySelector('.tools button').textContent='Read';}});document.getElementById('msg').textContent='';});
