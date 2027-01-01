@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="images/logo-64.png">
+<link rel="apple-touch-icon" href="images/logo-180.png">
+<title>These Little Ones Homeschool — The School of The Prophets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14213D;--navy-deep:#0E1830;--burgundy:#6B1F2E;--gold:#C9A24C;--gold-soft:#E4CE8E;
+    --parchment:#F5EFE1;--parchment-dark:#E8DFC8;--ink:#221A14;--ink-soft:#5A4E42;--green:#2F6B3A;--red:#8C2B2B;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"EB Garamond",Garamond,"Times New Roman",serif;font-size:1.2rem;line-height:1.6;color:var(--ink);background:var(--parchment-dark)}
+  a{color:var(--burgundy)}
+  button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  h1,h2,h3{font-weight:500;line-height:1.15;margin:0}
+  p{margin:0 0 1em}
+  .wrap{width:min(100% - 2rem,52rem);margin-inline:auto}
+  header{background:var(--navy);color:var(--parchment);border-bottom:3px solid var(--gold)}
+  .top{display:flex;align-items:center;gap:.8rem;padding:1rem 0}
+  .top img{width:44px;height:44px;flex:none}
+  .top .name{font-size:1.25rem;font-weight:500}
+  .top .motto{font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft)}
+  .panel{background:var(--parchment);border:1px solid var(--gold);margin:1.6rem 0;padding:2rem clamp(1.1rem,4vw,2.8rem);box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .panel[hidden]{display:none}
+  .eyebrow{font-style:italic;color:var(--ink-soft);font-size:1rem}
+  h1{font-size:clamp(2rem,5vw,2.7rem);color:var(--navy);margin:.2rem 0 1rem}
+  h2{font-size:1.6rem;color:var(--navy);margin:1.6rem 0 .6rem}
+  h3{font-size:1.25rem;color:var(--burgundy);margin:1.1rem 0 .3rem}
+  ul{margin:0 0 1em;padding-left:1.3rem}
+  label{display:block;font-weight:500;margin:.9rem 0 .25rem}
+  input[type=text],input[type=number]{width:100%;font:inherit;padding:.65rem .8rem;border:1px solid var(--gold);background:#fff;color:var(--ink);border-radius:2px}
+  .btn{font:inherit;font-weight:500;background:var(--navy);color:#fff;border:1px solid var(--navy);padding:.7rem 1.5rem;cursor:pointer;border-radius:2px;min-height:48px}
+  .btn:hover{background:var(--navy-deep)}
+  .btn.ghost{background:transparent;color:var(--navy)}
+  .btn.small{padding:.3rem .8rem;min-height:0;font-size:1rem}
+  .btn[disabled]{opacity:.5;cursor:default}
+  .err{color:var(--red);font-weight:500;min-height:1.6em;margin:.6rem 0 0}
+  .rules li{margin:.25rem 0}
+  .bar{height:8px;background:var(--parchment-dark);border:1px solid var(--gold);margin:.4rem 0 1.4rem}
+  .bar i{display:block;height:100%;background:var(--gold);width:0}
+  .qtext{font-size:1.45rem;color:var(--navy);margin:0 0 1.1rem;line-height:1.35}
+  .opts{display:grid;gap:.6rem}
+  .opt{font:inherit;text-align:left;background:#fff;border:1px solid var(--gold);padding:.75rem 1rem;cursor:pointer;color:var(--ink);border-radius:2px;min-height:52px}
+  .opt:hover{background:#FBF7EC}
+  .opt.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .opt.idk{font-style:italic;color:var(--ink-soft);background:transparent;border-style:dashed}
+  .opt.idk.sel{color:#fff;background:var(--ink-soft);border-color:var(--ink-soft)}
+  .row{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;margin-top:1.4rem}
+
+  /* report */
+  .rhead{display:flex;gap:1rem;align-items:center;border-bottom:2px solid var(--gold);padding-bottom:1rem;margin-bottom:1rem}
+  .rhead img{width:64px;height:64px}
+  .rhead .school{font-size:1.5rem;color:var(--navy);font-weight:500}
+  .who{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.3rem 1.5rem;margin:0 0 1.2rem}
+  .who div span{display:block;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+  .who div b{font-weight:500;font-size:1.25rem}
+  .scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+  .score{border:1px solid var(--gold);background:#fff;padding:1rem 1.2rem}
+  .score .lab{font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;color:var(--burgundy)}
+  .score .num{font-size:3rem;line-height:1.1;color:var(--navy);font-weight:500}
+  .score .num small{font-size:1.1rem;color:var(--ink-soft);font-weight:400}
+  .score .gl{font-size:1.2rem;font-weight:500}
+  .score .note{font-size:1rem;color:var(--ink-soft);margin:0}
+  .tablewrap{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:1.02rem}
+  th,td{border:1px solid var(--gold-soft);padding:.3rem .55rem;text-align:left;vertical-align:top}
+  th{background:var(--navy);color:#fff;font-weight:500}
+  .ok{color:var(--green);font-weight:600}.no{color:var(--red);font-weight:600}.na{color:var(--ink-soft);font-style:italic}
+  .day{border:1px solid var(--gold);background:#fff;padding:.9rem 1.2rem;margin:.8rem 0;break-inside:avoid}
+  .day .d{font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy)}
+  .day ul{margin:.2rem 0 .6rem}
+  .verse{border-left:3px solid var(--gold);padding:.2rem .9rem;font-style:italic;color:var(--ink-soft);margin:.4rem 0}
+  .verse cite{font-style:normal;display:block;font-size:.95rem}
+  .teacher textarea{width:100%;height:11rem;font:0.85rem/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--gold);background:#fff;color:var(--ink);padding:.6rem}
+  .top a{color:var(--gold-soft);margin-left:auto;font-size:1rem;text-decoration:none}
+  .steps{counter-reset:s;list-style:none;padding:0}
+  .steps li{counter-increment:s;position:relative;padding:.2rem 0 .7rem 3rem}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:.1rem;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:1rem}
+  .stu{border:1px solid var(--gold);background:#fff;padding:1rem 1.2rem;margin:.8rem 0}
+  .stu h3{margin-top:0}
+  .soon{color:var(--ink-soft);font-style:italic}
+  .foot{font-size:.95rem;color:var(--ink-soft);border-top:1px solid var(--gold);padding-top:.7rem;margin-top:1.4rem}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media print{
+    body{background:#fff;font-size:11.5pt}
+    header,.noprint,#admin{display:none!important}
+    .panel{border:none;box-shadow:none;margin:0;padding:0;background:#fff}
+    .score,.day{background:#fff}
+    th{background:#fff!important;color:#000;border-bottom:2px solid #000}
+    .score .num{font-size:2.2rem}
+    h2{break-after:avoid}
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <img src="images/logo.svg" alt="">
+  <div><div class="name">These Little Ones Homeschool</div><div class="motto">The School of The Prophets</div></div>
+  <a href="index.html">The School of The Prophets</a>
+</div></header>
+
+<main class="wrap">
+
+<section class="panel">
+  <div class="eyebrow">The School of The Prophets</div>
+  <h1>These Little Ones Homeschool</h1>
+  <div class="verse">“Take heed that ye despise not one of these little ones; for I say unto you, That in heaven their angels do always behold the face of my Father which is in heaven.”<cite>Matthew 18:10 — From the Holy Bible</cite></div>
+  <div class="verse">“Verily I say unto you, Except ye be converted, and become as little children, ye shall not enter into the kingdom of heaven.”<cite>Matthew 18:3 — From the Holy Bible</cite></div>
+  <p>A homeschool in mathematics and the New Testament of the Holy Bible (King James Version), from Kindergarten through Grade 12. Each student is placed by assessment, studies what the assessment shows is needed, and is assessed again with new questions.</p>
+  <h2>How It Works</h2>
+  <ol class="steps">
+    <li><b>Take the Assessment.</b> Enter your full name and age. The questions grow harder until your grade level is found in each subject.</li>
+    <li><b>Receive Your Report.</b> Two scores from 0 to 3300, your grade level in each subject, and a report to print with your name, age, and the date.</li>
+    <li><b>Follow the Seven-Day Study Plan.</b> Six days of lessons in mathematics and the New Testament, built from what you missed, and a seventh day of review and rest.</li>
+    <li><b>Take Your Courses.</b> The report names the courses you need. Each course has video explainers and knowledge checks.</li>
+    <li><b>Be Assessed Again.</b> There are seven assessments, each with new questions. The next one opens seven days after the last.</li>
+  </ol>
+  <div class="row"><a class="btn" href="assessment.html" style="text-decoration:none">Take the Assessment</a></div>
+</section>
+
+<section class="panel" id="students" hidden>
+  <h2 style="margin-top:0">Students on This Device</h2>
+  <div id="stuList"></div>
+</section>
+
+<section class="panel">
+  <h2 style="margin-top:0">Courses</h2>
+  <p class="eyebrow">One course in each subject for every grade. Your report shows which ones you need.</p>
+  <div class="tablewrap"><table id="courseTable"></table></div>
+</section>
+
+</main>
+
+<script src="homeschool-data.js?v=1"></script>
+<script>
+"use strict";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const courseCell=(part,g,L)=>{ const page=TLO.COURSES_BUILT[part+'-'+g]; return '<td>'+(page?'<a href="'+page+'">'+esc(L[g][0])+'</a>':esc(L[g][0])+' <span class="soon">— Coming Soon</span>')+'</td>'; };
+document.getElementById('courseTable').innerHTML='<tr><th>Grade</th><th>Mathematics</th><th>King James New Testament</th></tr>'+
+  TLO.GRADES.map((n,g)=>'<tr><td>'+n+'</td>'+courseCell('math',g,TLO.MATH_L)+courseCell('nt',g,TLO.NT_L)+'</tr>').join('');
+const store=TLO.load(), keys=Object.keys(store.students), wd={weekday:'long',month:'long',day:'numeric'};
+if(keys.length){
+  document.getElementById('students').hidden=false;
+  document.getElementById('stuList').innerHTML=keys.map(k=>{ const s=store.students[k], n=s.attempts.length; let h='<div class="stu"><h3>'+esc(s.name)+' <span class="eyebrow">· Age '+s.age+'</span></h3>';
+    if(s.cur) h+='<p>Assessment '+(s.cur.f+1)+' of '+TLO.FORMS+' is in progress. <a href="assessment.html">Continue</a></p>';
+    if(n){ const rec=s.attempts[n-1], A=TLO.analyze(rec), CR=TLO.courseRequest(rec);
+      h+='<p style="margin:0 0 .4em"><b>Assessment '+n+' of '+TLO.FORMS+'</b> · '+TLO.fmtDate(rec.t)+'<br>Mathematics: '+A.m.score+' of 3300 · '+TLO.gradeName(A.m.level)+'<br>King James New Testament: '+A.n.score+' of 3300 · '+TLO.gradeName(A.n.level)+'</p>'+
+        '<p style="margin:0 0 .2em"><b>Courses Needed</b></p><ul>'+CR.courses.map(c=>'<li>'+esc(c.subject)+' · '+c.grade+': '+(c.page?'<a href="'+c.page+'">'+esc(c.title)+'</a>':esc(c.title)+' <span class="soon">— Coming Soon</span>')+'</li>').join('')+'</ul>'+
+        (n<TLO.FORMS?'<p class="eyebrow">Assessment '+(n+1)+' opens on '+TLO.fmtDate(TLO.nextOpen(s),wd)+'.</p>':'<p class="eyebrow">All seven assessments are complete.</p>')+
+        '<button class="btn ghost small" data-view="'+esc(k)+'">View the Latest Report</button>'; }
+    return h+'</div>'; }).join('');
+  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{ store.view=b.dataset.view; TLO.save(store); location.href='assessment.html'; });
+}
+</script>
+</body>
+</html>
