@@ -63,14 +63,20 @@ function getTts() {
 // Synthesize in chunks of ~600 characters at sentence boundaries, concatenate, write mp3.
 function synth(text, mp3) {
   const t = getTts();
-  const sentences = text.match(/[^.!?]+[.!?]+["’”)]?\s*|[^.!?]+$/g) || [text];
+  let sentences = text.match(/[^.!?]+[.!?]+["’”)]?\s*|[^.!?]+$/g) || [text];
+  // a sentence the model cannot take in one piece (about 500 tokens) is split at its last comma, semicolon or colon before 300 characters
+  const split = s => { const out = []; while (s.length > 300) { let k = Math.max(s.lastIndexOf(', ', 300), s.lastIndexOf('; ', 300), s.lastIndexOf(': ', 300)); if (k < 80) k = s.lastIndexOf(' ', 300); if (k < 1) k = 300; out.push(s.slice(0, k + 1)); s = s.slice(k + 1); } out.push(s); return out; };
+  sentences = sentences.flatMap(split);
   const chunks = []; let cur = '';
-  for (const s of sentences) { if ((cur + s).length > 600 && cur) { chunks.push(cur); cur = ''; } cur += s; }
+  for (const s of sentences) { if ((cur + s).length > 400 && cur) { chunks.push(cur); cur = ''; } cur += s; }
   if (cur.trim()) chunks.push(cur);
   const wavs = [];
   chunks.forEach((c, i) => {
+    const w = `${mp3}.${i}.wav`; wavs.push(w);
+    if (fs.existsSync(w) && fs.statSync(w).size > 1000) return; // resume: chunk already made by an earlier run
+    if (Date.now() > deadline) throw new Error('deadline');
     const a = t.generate({ text: c.trim(), sid: 6, speed: 0.95 });
-    const w = `${mp3}.${i}.wav`; t._sherpa.writeWave(w, { samples: a.samples, sampleRate: a.sampleRate }); wavs.push(w);
+    t._sherpa.writeWave(w + '.part', { samples: a.samples, sampleRate: a.sampleRate }); fs.renameSync(w + '.part', w);
   });
   const list = `${mp3}.list`; fs.writeFileSync(list, wavs.map(w => `file '${w}'`).join('\n'));
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-af', 'loudnorm=I=-18:TP=-2:LRA=9,apad=pad_dur=0.6', '-ac', '1', '-ar', '22050', '-c:a', 'libmp3lame', '-b:a', '32k', mp3 + '.tmp.mp3']);
@@ -89,7 +95,7 @@ for (const d of DATA.plan) {
   if (fs.existsSync(mp3) && index.readings[d.n]) continue;
   if (Date.now() > deadline) break;
   const t0 = Date.now();
-  const dur = synth(narration(d), mp3);
+  let dur; try { dur = synth(narration(d), mp3); } catch (e) { if (e.message === 'deadline') break; throw e; }
   index.readings[d.n] = { d: Math.round(dur), b: fs.statSync(mp3).size };
   fs.writeFileSync(indexPath, JSON.stringify(index));
   made++;
